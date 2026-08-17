@@ -5,7 +5,7 @@ describe('hasSystemIndex', () => {
 	test('should return true when collection and field match an indexed field', () => {
 		// Test with a field that should be indexed (based on typical Directus schema)
 		// We're testing the function behavior, not specific data
-		const result = hasSystemIndex('directus_users', 'id');
+		const result = hasSystemIndex('axis_users', 'id');
 		expect(typeof result).toBe('boolean');
 	});
 
@@ -14,12 +14,12 @@ describe('hasSystemIndex', () => {
 	});
 
 	test('should return false for non-existent field in a valid collection', () => {
-		expect(hasSystemIndex('directus_users', 'totally_fake_field_xyz_123')).toBe(false);
+		expect(hasSystemIndex('axis_users', 'totally_fake_field_xyz_123')).toBe(false);
 	});
 
 	test('should return false for empty strings', () => {
 		expect(hasSystemIndex('', '')).toBe(false);
-		expect(hasSystemIndex('directus_users', '')).toBe(false);
+		expect(hasSystemIndex('axis_users', '')).toBe(false);
 		expect(hasSystemIndex('', 'id')).toBe(false);
 	});
 
@@ -29,41 +29,41 @@ describe('hasSystemIndex', () => {
 	});
 
 	test('should be case-sensitive for field names', () => {
-		expect(hasSystemIndex('directus_users', 'ID')).toBe(false);
-		expect(hasSystemIndex('directus_users', 'EMAIL')).toBe(false);
+		expect(hasSystemIndex('axis_users', 'ID')).toBe(false);
+		expect(hasSystemIndex('axis_users', 'EMAIL')).toBe(false);
 	});
 
 	test('should handle looking up the same field twice consistently', () => {
-		const result1 = hasSystemIndex('directus_users', 'id');
-		const result2 = hasSystemIndex('directus_users', 'id');
+		const result1 = hasSystemIndex('axis_users', 'id');
+		const result2 = hasSystemIndex('axis_users', 'id');
 		expect(result1).toBe(result2);
 	});
 
 	test('should return boolean value', () => {
-		const result = hasSystemIndex('directus_users', 'id');
+		const result = hasSystemIndex('axis_users', 'id');
 		expect(typeof result).toBe('boolean');
 	});
 });
 
 describe('isSystemField', () => {
-	test('should return false when collection does not start with directus_', () => {
+	test('should return false when collection does not start with axis_', () => {
 		expect(isSystemField('users', 'id')).toBe(false);
 		expect(isSystemField('articles', 'title')).toBe(false);
 		expect(isSystemField('custom_table', 'field')).toBe(false);
 	});
 
-	test('should return false when collection starts with directus_ but field does not exist', () => {
-		expect(isSystemField('directus_users', 'totally_fake_field_xyz_123')).toBe(false);
-		expect(isSystemField('directus_files', 'invalid_field_xyz_456')).toBe(false);
+	test('should return false when collection starts with axis_ but field does not exist', () => {
+		expect(isSystemField('axis_users', 'totally_fake_field_xyz_123')).toBe(false);
+		expect(isSystemField('axis_files', 'invalid_field_xyz_456')).toBe(false);
 	});
 
-	test('should return false when collection is directus_ prefixed but does not exist', () => {
-		expect(isSystemField('directus_nonexistent_xyz_collection', 'id')).toBe(false);
+	test('should return false when collection is axis_ prefixed but does not exist', () => {
+		expect(isSystemField('axis_nonexistent_xyz_collection', 'id')).toBe(false);
 	});
 
 	test('should return false for empty strings', () => {
 		expect(isSystemField('', '')).toBe(false);
-		expect(isSystemField('directus_users', '')).toBe(false);
+		expect(isSystemField('axis_users', '')).toBe(false);
 		expect(isSystemField('', 'id')).toBe(false);
 	});
 
@@ -73,15 +73,15 @@ describe('isSystemField', () => {
 	});
 
 	test('should be case-sensitive for field names', () => {
-		expect(isSystemField('directus_users', 'ID')).toBe(false);
-		expect(isSystemField('directus_users', 'EMAIL')).toBe(false);
+		expect(isSystemField('axis_users', 'ID')).toBe(false);
+		expect(isSystemField('axis_users', 'EMAIL')).toBe(false);
 	});
 
-	test('should return false for collection names that almost start with directus_', () => {
+	test('should return false for collection names that almost start with axis_', () => {
 		expect(isSystemField('directus', 'id')).toBe(false);
 		expect(isSystemField('directu_users', 'email')).toBe(false);
-		expect(isSystemField('xdirectus_users', 'id')).toBe(false);
-		expect(isSystemField(' directus_users', 'id')).toBe(false);
+		expect(isSystemField('xaxis_users', 'id')).toBe(false);
+		expect(isSystemField(' axis_users', 'id')).toBe(false);
 	});
 
 	test('should return false for non-directus collection even with common field names', () => {
@@ -90,19 +90,19 @@ describe('isSystemField', () => {
 	});
 
 	test('should return boolean value', () => {
-		const result = isSystemField('directus_users', 'id');
+		const result = isSystemField('axis_users', 'id');
 		expect(typeof result).toBe('boolean');
 	});
 
 	test('should handle looking up the same field twice consistently', () => {
-		const result1 = isSystemField('directus_users', 'id');
-		const result2 = isSystemField('directus_users', 'id');
+		const result1 = isSystemField('axis_users', 'id');
+		const result2 = isSystemField('axis_users', 'id');
 		expect(result1).toBe(result2);
 	});
 
 	test('should early return false without checking array for non-directus collections', () => {
 		// Test that the function correctly implements the early return optimization
-		// by checking that non-directus_ collections always return false
+		// by checking that non-axis_ collections always return false
 		expect(isSystemField('my_collection', 'any_field')).toBe(false);
 		expect(isSystemField('test', 'test')).toBe(false);
 		expect(isSystemField('a', 'b')).toBe(false);

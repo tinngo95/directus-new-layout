@@ -1,24 +1,24 @@
-import type { Diff } from 'deep-diff';
-import { afterEach, beforeEach, describe, expect, it, vi, type MockedFunction } from 'vitest';
 import type {
-	SnapshotField,
 	Snapshot,
-	SnapshotDiff,
-	SnapshotRelation,
 	SnapshotCollection,
+	SnapshotDiff,
+	SnapshotField,
+	SnapshotRelation,
 	SnapshotSystemField,
 } from '@directus/types';
 import { DiffKind } from '@directus/types';
+import type { Diff } from 'deep-diff';
 import type { Knex } from 'knex';
 import knex from 'knex';
 import { createTracker, MockClient, Tracker } from 'knex-mock-client';
-import { applyDiff, isNestedMetaUpdate } from './apply-diff.js';
+import { afterEach, beforeEach, describe, expect, it, type MockedFunction, vi } from 'vitest';
+import { snapshotApplyTestSchema } from '../__utils__/schemas.js';
 import { CollectionsService } from '../services/collections.js';
 import { FieldsService } from '../services/fields.js';
 import { RelationsService } from '../services/relations.js';
-import * as getSchema from './get-schema.js';
-import { snapshotApplyTestSchema } from '../__utils__/schemas.js';
 import type { Collection } from '../types/collection.js';
+import { applyDiff, isNestedMetaUpdate } from './apply-diff.js';
+import * as getSchema from './get-schema.js';
 
 vi.mock('../cache.js', () => ({
 	flushCaches: vi.fn(),
@@ -563,7 +563,7 @@ describe('applyDiff', () => {
 				fields: [],
 				systemFields: [
 					{
-						collection: 'directus_users',
+						collection: 'axis_users',
 						field: 'id',
 						meta: {},
 						schema: { is_indexed: false },
@@ -577,7 +577,7 @@ describe('applyDiff', () => {
 				fields: [],
 				systemFields: [
 					{
-						collection: 'directus_users',
+						collection: 'axis_users',
 						field: 'id',
 						diff: [
 							{
@@ -599,7 +599,7 @@ describe('applyDiff', () => {
 			expect(updateFieldSpy).toHaveBeenCalledTimes(1);
 
 			expect(updateFieldSpy).toHaveBeenCalledWith(
-				'directus_users',
+				'axis_users',
 				expect.objectContaining({
 					schema: expect.objectContaining({ is_indexed: true }),
 				}),

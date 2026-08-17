@@ -132,7 +132,6 @@ create_role: Rol yarat
 create_user: İstifadəçi yarat
 message: Mesaj
 delete_panel: Panel sil
-create_webhook: Webhook yarat
 create_custom_translation: Tərcümə yarat
 edit_custom_translation: Tərcüməni tənzimlə
 no_custom_translations: Tərcümə olmasın
@@ -212,21 +211,29 @@ creating_in: 'Əlavə et: {collection}'
 editing_in: 'Redaktə et: {collection}'
 source_registry: Marketplace
 fields:
-  directus_activity:
+  axis_activity:
     revisions: Dəyişikliklər
-  directus_settings:
+  axis_settings:
     module_bar: Modul çərçivəsi
-  directus_fields:
+  axis_fields:
     translation: Sütun adlarının tərcüməsi
-  directus_roles:
+  axis_roles:
     name: Rol adı
-  directus_policies:
+  axis_policies:
     name:
 shares: Paylaşımlar
+ai:
+  unknown: Naməlum
+  items: məlumat
+ai_tools:
+  items: məlumat
+  operations: Əməliyyatlar
 revisions: Dəyişikliklər
 no_revisions: Daha öncə dəyişiklik edilməyib
 table: Cədvəl
 interfaces:
+  group-tabs:
+    fill_width: Tam en
   presentation-links:
     primary: Əsas
   input-block-editor:
@@ -241,10 +248,15 @@ displays:
 layouts:
   tabular:
     tabular: Cədvəl
+triggers:
+  webhook:
+    method: Metod
 operations:
   log:
     message: Mesaj
   notification:
     message: Mesaj
     subject: Mövzü
+  request:
+    method: Metod
 standard: Standart

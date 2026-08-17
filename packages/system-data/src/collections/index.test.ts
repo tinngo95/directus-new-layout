@@ -24,17 +24,17 @@ describe('systemCollectionRows', () => {
 	});
 
 	test('should allow data rows to override defaults', () => {
-		// Find directus_settings which should have singleton: true (override from defaults)
-		const settingsCollection = systemCollectionRows.find((row) => row.collection === 'directus_settings');
+		// Find axis_settings which should have singleton: true (override from defaults)
+		const settingsCollection = systemCollectionRows.find((row) => row.collection === 'axis_settings');
 
 		if (settingsCollection) {
 			expect(settingsCollection.singleton).toBe(true);
 		}
 	});
 
-	test('should have all collections start with directus_', () => {
+	test('should have all collections start with axis_', () => {
 		systemCollectionRows.forEach((row) => {
-			expect(row.collection?.startsWith('directus_')).toBe(true);
+			expect(row.collection?.startsWith('axis_')).toBe(true);
 		});
 	});
 
@@ -65,11 +65,11 @@ describe('systemCollectionNames', () => {
 
 describe('isSystemCollection', () => {
 	test('should return true for valid system collections', () => {
-		expect(isSystemCollection('directus_users')).toBe(true);
-		expect(isSystemCollection('directus_files')).toBe(true);
-		expect(isSystemCollection('directus_collections')).toBe(true);
-		expect(isSystemCollection('directus_fields')).toBe(true);
-		expect(isSystemCollection('directus_activity')).toBe(true);
+		expect(isSystemCollection('axis_users')).toBe(true);
+		expect(isSystemCollection('axis_files')).toBe(true);
+		expect(isSystemCollection('axis_collections')).toBe(true);
+		expect(isSystemCollection('axis_fields')).toBe(true);
+		expect(isSystemCollection('axis_activity')).toBe(true);
 	});
 
 	test('should return false for non-directus collections', () => {
@@ -79,10 +79,10 @@ describe('isSystemCollection', () => {
 		expect(isSystemCollection('my_collection')).toBe(false);
 	});
 
-	test('should return false for collections that start with directus_ but are not system collections', () => {
-		expect(isSystemCollection('directus_custom')).toBe(false);
-		expect(isSystemCollection('directus_my_table')).toBe(false);
-		expect(isSystemCollection('directus_nonexistent_xyz_collection')).toBe(false);
+	test('should return false for collections that start with axis_ but are not system collections', () => {
+		expect(isSystemCollection('axis_custom')).toBe(false);
+		expect(isSystemCollection('axis_my_table')).toBe(false);
+		expect(isSystemCollection('axis_nonexistent_xyz_collection')).toBe(false);
 	});
 
 	test('should return false for empty strings', () => {
@@ -95,30 +95,30 @@ describe('isSystemCollection', () => {
 		expect(isSystemCollection('DirectUs_users')).toBe(false);
 	});
 
-	test('should return false for collection names that almost start with directus_', () => {
+	test('should return false for collection names that almost start with axis_', () => {
 		expect(isSystemCollection('directus')).toBe(false);
 		expect(isSystemCollection('directu_users')).toBe(false);
-		expect(isSystemCollection('xdirectus_users')).toBe(false);
-		expect(isSystemCollection(' directus_users')).toBe(false);
-		expect(isSystemCollection('directus_users ')).toBe(false);
+		expect(isSystemCollection('xaxis_users')).toBe(false);
+		expect(isSystemCollection(' axis_users')).toBe(false);
+		expect(isSystemCollection('axis_users ')).toBe(false);
 	});
 
-	test('should early return false when collection does not start with directus_', () => {
+	test('should early return false when collection does not start with axis_', () => {
 		// Test that the function correctly implements the early return optimization
-		// by checking that non-directus_ collections always return false
+		// by checking that non-axis_ collections always return false
 		expect(isSystemCollection('my_collection')).toBe(false);
 		expect(isSystemCollection('test')).toBe(false);
 		expect(isSystemCollection('a')).toBe(false);
 	});
 
-	test('should return false for strings with directus_ in the middle', () => {
-		expect(isSystemCollection('my_directus_collection')).toBe(false);
-		expect(isSystemCollection('prefix_directus_users')).toBe(false);
+	test('should return false for strings with axis_ in the middle', () => {
+		expect(isSystemCollection('my_axis_collection')).toBe(false);
+		expect(isSystemCollection('prefix_axis_users')).toBe(false);
 	});
 
 	test('should handle special characters', () => {
-		expect(isSystemCollection('directus_')).toBe(false);
-		expect(isSystemCollection('directus_\n')).toBe(false);
-		expect(isSystemCollection('directus_\t')).toBe(false);
+		expect(isSystemCollection('axis_')).toBe(false);
+		expect(isSystemCollection('axis_\n')).toBe(false);
+		expect(isSystemCollection('axis_\t')).toBe(false);
 	});
 });

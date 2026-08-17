@@ -1,24 +1,31 @@
+import type { ReadStream, Stats } from 'node:fs';
+import { readdir, readFile } from 'node:fs/promises';
+import os from 'node:os';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import path from 'path';
+import { HYBRID_EXTENSION_TYPES } from '@directus/constants';
 import { useEnv } from '@directus/env';
 import { APP_SHARED_DEPS } from '@directus/extensions';
-import { HYBRID_EXTENSION_TYPES } from '@directus/constants';
 import { generateExtensionsEntrypoint } from '@directus/extensions/node';
+import DriverLocal from '@directus/storage-driver-local';
 import type {
 	ActionHandler,
-	EmbedHandler,
-	FilterHandler,
-	InitHandler,
-	PromiseCallback,
-	ScheduleHandler,
 	ApiExtension,
+	BundleConfig,
 	BundleExtension,
+	EmbedHandler,
 	EndpointConfig,
 	Extension,
+	ExtensionManagerOptions,
 	ExtensionSettings,
+	FilterHandler,
 	HookConfig,
 	HybridExtension,
+	InitHandler,
 	OperationApiConfig,
-	BundleConfig,
-	ExtensionManagerOptions,
+	PromiseCallback,
+	ScheduleHandler,
 } from '@directus/types';
 import { isTypeIn, toBoolean } from '@directus/utils';
 import { pathToRelativeUrl, processId } from '@directus/utils/node';
@@ -29,12 +36,7 @@ import chokidar, { FSWatcher } from 'chokidar';
 import express, { Router } from 'express';
 import ivm from 'isolated-vm';
 import { clone, debounce, isPlainObject } from 'lodash-es';
-import { readFile, readdir } from 'node:fs/promises';
-import os from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import type { ReadStream } from 'node:fs';
-import path from 'path';
+import PQueue from 'p-queue';
 import { rolldown } from 'rolldown';
 import { rollup } from 'rollup';
 import { useBus } from '../bus/index.js';
@@ -47,7 +49,6 @@ import { deleteFromRequireCache } from '../utils/delete-from-require-cache.js';
 import getModuleDefault from '../utils/get-module-default.js';
 import { getSchema } from '../utils/get-schema.js';
 import { importFileUrl } from '../utils/import-file-url.js';
-import { JobQueue } from '../utils/job-queue.js';
 import { scheduleSynchronizedJob, validateCron } from '../utils/schedule.js';
 import { getExtensionsPath } from './lib/get-extensions-path.js';
 import { getExtensionsSettings } from './lib/get-extensions-settings.js';
@@ -57,9 +58,8 @@ import { getInstallationManager } from './lib/installation/index.js';
 import type { InstallationManager } from './lib/installation/manager.js';
 import { generateApiExtensionsSandboxEntrypoint } from './lib/sandbox/generate-api-extensions-sandbox-entrypoint.js';
 import { instantiateSandboxSdk } from './lib/sandbox/sdk/instantiate.js';
-import { syncExtensions } from './lib/sync-extensions.js';
+import { type ExtensionSyncOptions, syncExtensions } from './lib/sync/sync.js';
 import { wrapEmbeds } from './lib/wrap-embeds.js';
-import DriverLocal from '@directus/storage-driver-local';
 
 // Workaround for https://github.com/rollup/plugins/issues/1329
 const virtual = virtualDefault as unknown as typeof virtualDefault.default;
@@ -135,7 +135,12 @@ export class ExtensionManager {
 	 * Used to prevent race conditions when reloading extensions. Forces each reload to happen in
 	 * sequence.
 	 */
-	private reloadQueue: JobQueue = new JobQueue();
+	private reloadQueue: PQueue = new PQueue({ concurrency: 1 });
+
+	/**
+	 * Used to prevent race condition when reading extension data while reloading extensions
+	 */
+	private reloadPromise: Promise<void> = Promise.resolve();
 
 	/**
 	 * Optional file system watcher to auto-reload extensions when the local file system changes
@@ -198,7 +203,7 @@ export class ExtensionManager {
 		}
 
 		if (!this.isLoaded) {
-			await this.load();
+			await this.load({ forceSync: true });
 
 			if (this.extensions.length > 0) {
 				logger.info(`Loaded extensions: ${this.extensions.map((ext) => ext.name).join(', ')}`);
@@ -212,7 +217,11 @@ export class ExtensionManager {
 		this.messenger.subscribe(this.reloadChannel, (payload: Record<string, unknown>) => {
 			// Ignore requests for reloading that were published by the current process
 			if (isPlainObject(payload) && 'origin' in payload && payload['origin'] === this.processId) return;
-			this.reload();
+			// Reload extensions with event options
+			const options: ExtensionSyncOptions = {};
+			if (typeof payload['forceSync'] === 'boolean') options.forceSync = payload['forceSync'];
+			if (typeof payload['partialSync'] === 'string') options.partialSync = payload['partialSync'];
+			this.reload(options);
 		});
 	}
 
@@ -223,7 +232,12 @@ export class ExtensionManager {
 		const logger = useLogger();
 
 		await this.installationManager.install(versionId);
-		await this.reload({ forceSync: true });
+
+		const resolvedFolder = relative(sep, resolve(sep, versionId));
+		const syncFolder = join('.registry', resolvedFolder);
+
+		await this.broadcastReloadNotification({ partialSync: syncFolder });
+		await this.reload({ skipSync: true });
 
 		emitter.emitAction('extensions.installed', {
 			extensions: this.extensions,
@@ -231,15 +245,18 @@ export class ExtensionManager {
 		});
 
 		logger.info(`Installed extension: ${versionId}`);
-
-		await this.broadcastReloadNotification();
 	}
 
 	public async uninstall(folder: string) {
 		const logger = useLogger();
 
 		await this.installationManager.uninstall(folder);
-		await this.reload({ forceSync: true });
+
+		const resolvedFolder = relative(sep, resolve(sep, folder));
+		const syncFolder = join('.registry', resolvedFolder);
+
+		await this.broadcastReloadNotification({ partialSync: syncFolder });
+		await this.reload({ skipSync: true });
 
 		emitter.emitAction('extensions.uninstalled', {
 			extensions: this.extensions,
@@ -247,23 +264,21 @@ export class ExtensionManager {
 		});
 
 		logger.info(`Uninstalled extension: ${folder}`);
-
-		await this.broadcastReloadNotification();
 	}
 
-	public async broadcastReloadNotification() {
-		await this.messenger.publish(this.reloadChannel, { origin: this.processId });
+	public async broadcastReloadNotification(options?: ExtensionSyncOptions) {
+		await this.messenger.publish(this.reloadChannel, { ...options, origin: this.processId });
 	}
 
 	/**
 	 * Load all extensions from disk and register them in their respective places
 	 */
-	private async load(options?: { forceSync: boolean }): Promise<void> {
+	private async load(options?: ExtensionSyncOptions): Promise<void> {
 		const logger = useLogger();
 
 		if (env['EXTENSIONS_LOCATION']) {
 			try {
-				await syncExtensions({ force: options?.forceSync ?? false });
+				await syncExtensions(options);
 			} catch (error) {
 				logger.error(`Failed to sync extensions`);
 				logger.error(error);
@@ -320,7 +335,7 @@ export class ExtensionManager {
 	/**
 	 * Reload all the extensions. Will unload if extensions have already been loaded
 	 */
-	public reload(options?: { forceSync: boolean }): Promise<unknown> {
+	public reload(options?: ExtensionSyncOptions): Promise<unknown> {
 		if (this.reloadQueue.size > 0) {
 			// The pending job in the queue will already handle the additional changes
 			return Promise.resolve();
@@ -328,15 +343,15 @@ export class ExtensionManager {
 
 		const logger = useLogger();
 
-		let resolve: (val?: unknown) => void;
+		let resolve: () => void;
 		let reject: (val?: unknown) => void;
 
-		const promise = new Promise((res, rej) => {
+		this.reloadPromise = new Promise((res, rej) => {
 			resolve = res;
 			reject = rej;
 		});
 
-		this.reloadQueue.enqueue(async () => {
+		this.reloadQueue.add(async () => {
 			if (this.isLoaded) {
 				const prevExtensions = clone(this.extensions);
 
@@ -379,7 +394,11 @@ export class ExtensionManager {
 			}
 		});
 
-		return promise;
+		return this.reloadPromise;
+	}
+
+	public isReloading(): Promise<void> {
+		return this.reloadPromise;
 	}
 
 	/**
@@ -423,6 +442,33 @@ export class ExtensionManager {
 	}
 
 	/**
+	 * Check if a file path matches a watched extension's dist entrypoint
+	 * by looking up the folder name in the existing extension maps
+	 */
+	private isWatchedExtensionPath(filePath: string): boolean {
+		const extensionDir = path.resolve(getExtensionsPath());
+
+		const folderName = path.relative(extensionDir, filePath).split(path.sep).shift();
+
+		if (!folderName) return false;
+
+		const extension = this.localExtensions.get(folderName);
+
+		if (!extension) return false;
+
+		const resolvedPath = path.resolve(filePath);
+
+		if (isTypeIn(extension, HYBRID_EXTENSION_TYPES) || extension.type === 'bundle') {
+			return (
+				path.resolve(extension.path, extension.entrypoint.app) === resolvedPath ||
+				path.resolve(extension.path, extension.entrypoint.api) === resolvedPath
+			);
+		}
+
+		return path.resolve(extension.path, extension.entrypoint) === resolvedPath;
+	}
+
+	/**
 	 * Start the chokidar watcher for extensions on the local filesystem
 	 */
 	private initializeWatcher(): void {
@@ -430,18 +476,39 @@ export class ExtensionManager {
 
 		logger.info('Watching extensions for changes...');
 
-		const extensionDirUrl = pathToRelativeUrl(getExtensionsPath());
+		const extensionDirPath = pathToRelativeUrl(getExtensionsPath());
 
-		this.watcher = chokidar.watch(
-			[path.resolve('package.json'), path.posix.join(extensionDirUrl, '*', 'package.json')],
-			{
-				ignoreInitial: true,
-				// dotdirs are watched by default and frequently found in 'node_modules'
-				ignored: `${extensionDirUrl}/**/node_modules/**`,
-				// on macOS dotdirs in linked extensions are watched too
-				followSymlinks: os.platform() === 'darwin' ? false : true,
+		const resolvedExtDir = path.resolve(extensionDirPath);
+
+		this.watcher = chokidar.watch([path.resolve('package.json'), extensionDirPath], {
+			ignoreInitial: true,
+			// Only top level watch inside extensions folder is necessary, "dist" paths are added via updateWatchedExtensions
+			depth: 1,
+			ignored: (val: string, stats?: Stats) => {
+				if (val.includes('node_modules')) return true;
+
+				// allow directory traversal so chokidar can reach nested package.json files
+				if (!stats || stats.isDirectory()) return false;
+
+				// allow root package.json and package.json in direct extension dirs (extensionsDir/*/package.json)
+				if (val.endsWith('package.json')) {
+					const resolvedVal = path.resolve(val);
+
+					// root package.json
+					if (!resolvedVal.startsWith(resolvedExtDir + path.sep)) return false;
+
+					// allow if within an extension folder dir
+					return path.dirname(resolvedVal) === resolvedExtDir;
+				}
+
+				// allow "dist" entrypoints added via updateWatchedExtensions
+				if (this.isWatchedExtensionPath(val)) return false;
+
+				return true;
 			},
-		);
+			// on macOS dotdirs in linked extensions are watched too
+			followSymlinks: os.platform() === 'darwin' ? false : true,
+		});
 
 		this.watcher
 			.on(

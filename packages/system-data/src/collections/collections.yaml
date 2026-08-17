@@ -84,9 +84,6 @@ data:
     note: $t:axis_collection.axis_users
     display_template: '{{ first_name }} {{ last_name }}'
 
-  - collection: axis_webhooks
-    note: $t:axis_collection.axis_webhooks
-
   - collection: axis_dashboards
     note: $t:axis_collection.axis_dashboards
 
@@ -114,3 +111,13 @@ data:
 
   - collection: axis_extensions
     note: $t:axis_collection.axis_extensions
+
+  - collection: axis_deployments
+    icon: cloud_upload
+    note: $t:axis_collection.axis_deployments
+
+  - collection: axis_deployment_projects
+    note: $t:axis_collection.axis_deployment_projects
+
+  - collection: axis_deployment_runs
+    note: $t:axis_collection.axis_deployment_runs

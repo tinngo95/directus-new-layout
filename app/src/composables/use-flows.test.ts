@@ -1,10 +1,10 @@
-import { describe, beforeEach, expect, test, vi, afterEach } from 'vitest';
 import { createTestingPinia } from '@pinia/testing';
 import { setActivePinia } from 'pinia';
-import { useFlows } from './use-flows';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { nextTick, ref } from 'vue';
-import { useFlowsStore } from '@/stores/flows';
+import { useFlows } from './use-flows';
 import api from '@/api';
+import { useFlowsStore } from '@/stores/flows';
 
 vi.mock('@/stores/flows');
 
@@ -397,6 +397,93 @@ describe('runManualFlow', () => {
 		await runManualFlow(mockFlows[3]!.id);
 
 		expect(mockOnRefresh).toHaveBeenCalledOnce();
+	});
+
+	test('clears selection after successfully running flow', async () => {
+		const mockFlowsStore = {
+			getManualFlowsForCollection: vi.fn().mockReturnValue(mockFlows),
+		};
+
+		vi.mocked(useFlowsStore).mockReturnValue(mockFlowsStore as any);
+
+		vi.mocked(api.post).mockResolvedValue({});
+
+		const selection = ref([{ id: 'item1' }, { id: 'item2' }]);
+
+		const testOptions = {
+			...useFlowsOptions,
+			primaryKey: undefined,
+			selection,
+			hasEdits: ref(false),
+		};
+
+		const { runManualFlow } = useFlows(testOptions);
+
+		await runManualFlow(mockFlows[4]!.id);
+
+		expect(selection.value).toEqual([]);
+	});
+
+	test('does not clear selection if flow API call fails', async () => {
+		const mockFlowsStore = {
+			getManualFlowsForCollection: vi.fn().mockReturnValue(mockFlows),
+		};
+
+		vi.mocked(useFlowsStore).mockReturnValue(mockFlowsStore as any);
+
+		vi.mocked(api.post).mockRejectedValue(new Error('flow failed'));
+
+		const selection = ref([{ id: 'item1' }, { id: 'item2' }]);
+
+		const testOptions = {
+			...useFlowsOptions,
+			primaryKey: undefined,
+			selection,
+			hasEdits: ref(false),
+		};
+
+		const { runManualFlow } = useFlows(testOptions);
+
+		await runManualFlow(mockFlows[4]!.id);
+
+		expect(selection.value).toEqual([{ id: 'item1' }, { id: 'item2' }]);
+	});
+
+	test('resets confirm state after flow API error, showing dialog again on next trigger', async () => {
+		const flowWithConfirm = {
+			id: 'flow-confirm',
+			name: 'Flow Confirm',
+			trigger: 'manual',
+			status: 'active',
+			options: {
+				collections: ['test_collection'],
+				location: 'collection',
+				requireConfirmation: true,
+				confirmationDescription: 'Are you sure?',
+				fields: [],
+			},
+		};
+
+		const mockFlowsStore = {
+			getManualFlowsForCollection: vi.fn().mockReturnValue([flowWithConfirm]),
+		};
+
+		vi.mocked(useFlowsStore).mockReturnValue(mockFlowsStore as any);
+		vi.mocked(api.post).mockRejectedValue(new Error('Flow step error'));
+
+		const testOptions = { ...useFlowsOptions, hasEdits: ref(false) };
+		const { runManualFlow, flowDialogsContext } = useFlows(testOptions);
+
+		await runManualFlow(flowWithConfirm.id);
+		expect(flowDialogsContext.value.displayCustomConfirmDialog).toBe(true);
+
+		flowDialogsContext.value.confirmCustomDialog(flowWithConfirm.id);
+		await nextTick();
+
+		expect(flowDialogsContext.value.currentFlowId).toBeNull();
+
+		await runManualFlow(flowWithConfirm.id);
+		expect(flowDialogsContext.value.displayCustomConfirmDialog).toBe(true);
 	});
 
 	test('calls runFlow with reactive primaryKey', async () => {

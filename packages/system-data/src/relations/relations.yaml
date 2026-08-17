@@ -252,7 +252,27 @@ data:
     one_collection: axis_roles
     one_field: children
 
-  ### Webhooks
-  - many_collection: axis_webhooks
-    many_field: migrated_flow
-    one_collection: axis_flows
+  ### Deployment
+  - many_collection: axis_deployment_projects
+    many_field: deployment
+    one_collection: axis_deployments
+    one_field: projects
+    one_deselect_action: delete
+
+  - many_collection: axis_deployments
+    many_field: user_created
+    one_collection: axis_users
+
+  - many_collection: axis_deployment_projects
+    many_field: user_created
+    one_collection: axis_users
+
+  - many_collection: axis_deployment_runs
+    many_field: project
+    one_collection: axis_deployment_projects
+    one_field: runs
+    one_deselect_action: delete
+
+  - many_collection: axis_deployment_runs
+    many_field: user_created
+    one_collection: axis_users

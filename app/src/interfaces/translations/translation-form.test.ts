@@ -1,11 +1,15 @@
-import { mount } from '@vue/test-utils';
-import type { GlobalMountOptions } from '@/__utils__/types';
+import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, test, vi } from 'vitest';
+import { computed } from 'vue';
 import TranslationForm from './translation-form.vue';
+import type { GlobalMountOptions } from '@/__utils__/types';
 
 vi.mock('@/composables/use-permissions', () => ({
 	usePermissions: () => ({
-		itemPermissions: {},
+		itemPermissions: {
+			saveAllowed: computed(() => true),
+			deleteAllowed: computed(() => true),
+		},
 	}),
 }));
 
@@ -43,7 +47,7 @@ describe('translation-form', () => {
 		});
 
 		await wrapper.setProps({ lang: 'en' });
-		await wrapper.vm.$nextTick();
+		await flushPromises();
 
 		const vForm = wrapper.find('[data-testid="v-form"]');
 
@@ -70,7 +74,7 @@ describe('translation-form', () => {
 		});
 
 		await wrapper.setProps({ lang: 'en' });
-		await wrapper.vm.$nextTick();
+		await flushPromises();
 
 		const vForm = wrapper.find('[data-testid="v-form"]');
 

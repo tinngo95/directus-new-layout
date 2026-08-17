@@ -1,12 +1,13 @@
-import { generateRouter } from '@/__utils__/router';
-import type { GlobalMountOptions } from '@/__utils__/types';
+import { FlowRaw } from '@directus/types';
+import { createTestingPinia } from '@pinia/testing';
 import { mount } from '@vue/test-utils';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { Router } from 'vue-router';
-import { FlowRaw } from '@directus/types';
-import { i18n } from '@/lang';
-import { createTestingPinia } from '@pinia/testing';
 import FlowsOverview from './overview.vue';
+import { generateRouter } from '@/__utils__/router';
+import { Tooltip } from '@/__utils__/tooltip';
+import type { GlobalMountOptions } from '@/__utils__/types';
+import { i18n } from '@/lang';
 
 vi.mock('@/api', () => ({
 	default: {
@@ -65,6 +66,7 @@ beforeEach(async () => {
 			component: { template: '<div>Flows Overview</div>' },
 		},
 		{
+			name: 'settings-flows-item',
 			path: '/settings/flows/:primaryKey',
 			component: { template: '<div>Flow Detail</div>' },
 		},
@@ -106,6 +108,9 @@ beforeEach(async () => {
 			'router-view',
 		],
 		plugins: [router, i18n, createTestingPinia({ createSpy: vi.fn, stubActions: false })],
+		directives: {
+			tooltip: Tooltip,
+		},
 	};
 
 	// Mock i18n.t to return the key to avoid translation warnings
@@ -136,7 +141,7 @@ describe('FlowsOverview - navigateToFlow', () => {
 		const vm = wrapper.vm as any;
 		vm.navigateToFlow({ item: mockFlow, event: mockEvent });
 
-		expect(routerPushSpy).toHaveBeenCalledWith('/settings/flows/flow-1');
+		expect(routerPushSpy).toHaveBeenCalledWith({ name: 'settings-flows-item', params: { primaryKey: 'flow-1' } });
 		expect(windowOpenSpy).not.toHaveBeenCalled();
 	});
 

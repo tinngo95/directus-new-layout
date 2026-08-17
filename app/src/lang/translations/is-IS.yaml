@@ -41,7 +41,6 @@ required: Nauðsynlegt
 create_role: Búa til Hlutverk
 create_user: Búa til Notanda
 message: Skilaboð
-create_webhook: Búa til Vefkrækju
 invite_users: Bjóða notendum
 invite: Bjóða
 subject: Viðfangsefni
@@ -245,6 +244,9 @@ start_flow: Byrja Flæði
 stop_flow: Stoppa Flæði
 code: Kóði
 insights: Innsýnir
+deployment:
+  target_value:
+    preview: Forskoða
 visible: Sýnilegt
 no_data: Engin G0gn
 center_align: Miðju Jöfnun
@@ -306,16 +308,16 @@ none: Ekkert
 cancel: Hætta við
 content: Efni
 fields:
-  directus_activity:
+  axis_activity:
     comment: Athugasemd
     origin: Uppruni
-  directus_collections:
+  axis_collections:
     collection: Safn
     icon: Íkon
     note: Minnispunktur
     color: Litur
     hidden: Falið
-  directus_files:
+  axis_files:
     title: Titill
     description: Lýsing
     tags: Merki
@@ -330,7 +332,7 @@ fields:
     uploaded_on: Upphlaðið Þann
     height: Hæð
     duration: Tímalengd
-  directus_users:
+  axis_users:
     first_name: Fornafn
     last_name: Eftirnafn
     email: Tölvupóstur
@@ -349,64 +351,61 @@ fields:
     role: Hlutverk
     last_page: Síðasta Síða
     last_access: Síðasta Aðgengi
-  directus_settings:
+  axis_settings:
     project_name: Verkefni Nafn
     custom_css: Sérsniðið CSS
-  directus_shares:
+    ai_header_name: Haus
+  axis_shares:
     name: Nafn
     role: Hlutverk
     password: Lykilorð
-  directus_fields:
+  axis_fields:
     note: Minnispunktur
     display_template: Sniðmát
-  directus_roles:
+  axis_roles:
     name: Hlutverks Nafn
     description: Lýsing
-  directus_policies:
+  axis_policies:
     description: Lýsing
-  directus_webhooks:
-    name: Nafn
-    status: Staða
-    header: Haus
-    value: Gildi
 field_options:
-  directus_settings:
+  axis_settings:
     security_divider_title: Öryggi
-  directus_activity:
+  axis_activity:
     login: Skrá inn
     create: Búa til
     update: Uppfæra
     delete: Eyða
-  directus_collections:
+  axis_collections:
     collection_setup: Safn Uppstilling
     language: Tungumál
     collection_name: Safn Nafn
     archive_divider: Geymsla
     sort_divider: Flokka
     preview_divider: Forskoða
-  directus_roles:
+  axis_roles:
     fields:
       icon_name: Íkon
       name_name: Nafn
       name_placeholder: Skráðu titil...
       link_name: Hlekkur
-  directus_users:
+  axis_users:
     preferences_divider: Notandi Stillingar
     status_dropdown_draft: Drög
     status_dropdown_active: Virkt
-  directus_webhooks:
-    status_options_active: Virkt
-    status_options_inactive: Óvirkt
-    actions_create: Búa til
-    actions_update: Uppfæra
-    actions_delete: Eyða
-    actions_login: Skrá inn
-    headers:
-      header: Haus
 do_nothing: Gera Ekkert
 comment: Athugasemd
 live_preview:
   new_window: Opna í Nýjum Glugga
+ai:
+  content: Efni
+  settings: Stillingar
+  tool_approval:
+    disabled: Óvirkt
+  ask_user_submit: Senda inn
+  ask_user_next: Næst
+ai_tools:
+  files: Skrár
+  flows: Flæðir
 mcp_prompts_collection_schema:
   messages_role_user: Notandi
 share_copy_link: Afrita Hlekk
@@ -425,6 +424,8 @@ interfaces:
     name: Sía
     add_filter: Bæta við Síu
     all: Allt
+  group-tabs:
+    fill_width: Fylla Breidd
   presentation-links:
     primary: Aðal
   select-multiple-checkbox:
@@ -485,6 +486,8 @@ interfaces:
       code: Kóði
       image: Mynd
       table: Tafla
+  header:
+    header: Haus
 displays:
   translations:
     translations: Þýðingar
@@ -613,6 +616,7 @@ operations:
     to: Til
     body: Líkami
     template: Sniðmát
+    data: Gögn
   notification:
     name: Senda Tilkynningu
     recipient: Notandi

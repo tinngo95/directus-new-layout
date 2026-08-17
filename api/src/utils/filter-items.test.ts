@@ -1,5 +1,5 @@
+import { describe, expect, test } from 'vitest';
 import { filterItems } from './filter-items.js';
-import { describe, test, expect } from 'vitest';
 
 const items = [
 	{
@@ -9,7 +9,7 @@ const items = [
 		presets: null,
 		fields: ['*'],
 		system: true,
-		collection: 'directus_settings',
+		collection: 'axis_settings',
 		action: 'read',
 	},
 	{
@@ -23,7 +23,7 @@ const items = [
 		presets: null,
 		fields: ['*'],
 		system: true,
-		collection: 'directus_presets',
+		collection: 'axis_presets',
 		action: 'delete',
 	},
 ];

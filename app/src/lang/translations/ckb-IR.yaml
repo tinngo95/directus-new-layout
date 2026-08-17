@@ -134,7 +134,6 @@ create_policy: دروستکردنی سیاسەت
 create_user: دروستکردنی بەکارهێنەر
 message: پەیام
 delete_panel: سڕینەوەی پانێڵ
-create_webhook: دروستکردنی وێبهووک
 create_custom_translation: دروستکردنی وەرگێڕانی تایبەت
 edit_custom_translation: دەستکاری وەرگێڕانی تایبەت
 no_custom_translations: هیچ وەرگێڕانێکی تایبەتمەند نییە
@@ -341,9 +340,9 @@ geometry:
 theme_auto: خۆکار (بەپێی سیستەم)
 theme_light: دۆخی ڕوناک
 theme_dark: دۆخی تاریک
-theme_directus_default: بنەڕەتی دایرێکتەس
-theme_directus_minimal: دایرێکتەسی سادە
-theme_directus_colormatch: گونجاندنی ڕەنگی دایرێکتەس
+theme_axis_default: بنەڕەتی دایرێکتەس
+theme_axis_minimal: دایرێکتەسی سادە
+theme_axis_colormatch: گونجاندنی ڕەنگی دایرێکتەس
 not_available_for_type: بەردەست نییە بۆ ئەم جۆرە
 create_translations: دروستکردنی وەرگێڕان
 auto_refresh: نوێبونەوەی خۆکاری
@@ -439,6 +438,7 @@ confirm_revert_body: ئەمە مادەکە دەگەڕێنێتەوە بۆ دۆخ�
 display: پیشاندان
 settings_update_success: ڕێکخستنەکان نوێکراونەتەوە
 title: ناونیشان
+subtitle: ژێرنوس
 revision_delta_created: دروستکرا
 revision_delta_created_externally: لە دەرەوە دروست کرا
 revision_delta_updated: 'یەک خانە نوێکرایەوە | {count} خانە نوێکرانەوە'
@@ -465,6 +465,8 @@ related_collection: کۆمەڵەی پەیوەندیدار
 related_collections: کۆمەڵە پەیوەندیدارەکان
 translations_collection: کۆمەڵەی وەرگێران
 languages_collection: کۆمەڵەی زمانەکان
+translations_preview_collections: کۆمەڵەکان
+translations_preview_fields: خانەکان
 import_data_input_placeholder: CSV یان JSON...
 import_data_button: دەستکردن بە هاوردەکردن
 import_data_indeterminate: هاوردەکردنی داتا...
@@ -630,12 +632,6 @@ file_count: 'هیچ پەڕگەیەک نییە | یەک پەڕگە | {count} پە
 no_files_copy: هیچ پەڕگەیەک نییە لێرە.
 user_count: 'هیچ بەکارهێنەرێک نییە | یەک بەکارهێنەر | {count} بەکارهێنەر'
 no_users_copy: هێشتا هیچ بەکارهێنەرێک نییە لەم پلەیەدا.
-webhooks_count: 'هیچ وێبهووکێک نییە | یەک وێبهووک | {count} وێبهووک'
-webhooks_deprecation_notice: |
-  وێبهۆکەکان بەکارنەهێنراون و بەکارهێنانی زیاتر هان نادرێت.
-
-  تکایە لە جیاتی ئەوە **Flows** بەکاربهێنە لەگەڵ [وێبهوک / داواکاری کارپێکردنی URL](https://docs.directus.io/app/flows/operations.html#webhook-request-url).
-no_webhooks_copy: هێشتا هیچ وێبهوکێک ڕێکنەخراوە. بە دروستکردنی دانەیەک لە خوارەوە دەستپێ بکە.
 no_notifications: هیچ ئاگادارکردنەوەیەک نییە
 no_notifications_copy: هەمووتان گیراون!
 activity_log: تۆماری کردار
@@ -646,7 +642,6 @@ no_collections: هیچ کۆمەڵەیەک نییە
 create_collection: دروستکردنی کۆمەڵە
 no_collections_copy_admin: هیچ کۆمەڵەیەکت نییە هێشتا. کرتە لەو دوگمەیەی خوارەوە بکە بۆ دەستپێکردن.
 no_collections_copy: هیچ کۆمەڵەیەکت نییە هێشتا. تکایە پەیوەندی بکە بە بەڕێوبەری سیستەم.
-relationship_not_setup: پەیوەندی بە شێوەیەکی دروست ڕێکنەخراوە
 no_singleton_relations: پەیوەندیەکان لەگەڵ سینگڵتۆنەکان پشتگیری نەکراون
 display_template_not_setup: بژاردەی نیشاندانی قاڵب هەڵەڕێکخراوە
 collection_field_not_setup: بژاردەی خانەی کۆمەڵە هەڵەڕێکخراوە
@@ -666,7 +661,6 @@ action: کردەوە
 ip_address: ناونیشانی IP
 user_agent: نوێنەری بەکارهێنەر
 origin: ڕەسەن
-webhooks: وێبهووکەکان
 decimals: دەییەکان
 value_decimals: بەها دەییەکان
 min_value: کەمترین بەها
@@ -750,7 +744,6 @@ errors:
   VALUE_OUT_OF_RANGE: بەها لە دەرەوەی سنوری دیاریکراوە
   VALUE_TOO_LONG: بەها زۆر گەورەیە
 security: پارێزراوی
-value_hashed: بەها بە پارێزراوی هاشكراوە
 bookmark_name: ناوی نیشانکردن...
 create_bookmark: نیشانکردن دروستبکە
 edit_bookmark: دەستکاری نیشانکردن
@@ -766,7 +759,6 @@ unexpected_error_copy: هەڵەیەکی چاوەڕواننەکراو ڕووید�
 copy_details: لەبەرگرتنەوەی وردەکاریەکان
 no_app_access: نەبوونی دەسەڵاتی پێگە
 no_app_access_copy: ئەم بەکارهێنەرە ڕێگەپێنەدراوە بۆ بەکارهێنانی پێگەی بەڕێوبەر.
-password_reset_sent: ئەگەر هەژمارت هەیە ئێمە بەستەرێکی پارێزراومان بۆ ناردویت بۆ دانانەوەی تێپەڕەوشەکەت
 password_reset_successful: تێپەڕەوشە نوێکرایەوە بە سەرکەوتوویی
 back: گەڕانەوە
 filter: پاڵاوتن
@@ -926,10 +918,8 @@ label: پێناس
 flows: لێشاوەکان
 flow: لێشاو
 select_a_flow: لێشاوێک دیاری بکە
-run_flow_confirm: ئایا دڵنیای دەتەوێت ئەم لێشاوە جێبەجێ بکەیت؟
 run_flow_on_current_collection: جێبەجێکردنی لێشاو لەسەر کۆمەڵەی ئێستا
 run_flow_on_current: جێبەجێکردنی لێشاو لەسەر مادەی ئێستا
-run_flow_on_current_edited_confirm: لەوانەیە ئەم مادەیە بەهۆی ئەم لێشاوەوە نوێ بکرێتەوە، ئایا دڵنیای کە دەتەوێت جێبەجێی بکەیت؟
 run_flow_on_selected: سەرەتا یەک یان چەند مادەیەک دیاری بکە | جێبەجێکردنی لێشاو لەسەر ١ مادەی دیاریکراو | جێبەجێکردنی لێشاو لەسەر {n} مادەی دیاریکراو
 run_flow: جێبەجێکردنی لێشاو
 trigger_flow_success: لێشاوی "{flow}" بە سەرکەوتووی جێبەجێکرا
@@ -976,6 +966,15 @@ no_url: هیچ بەستەرێک نەدراوە
 no_url_copy: تکایە بەستەرێک زیاد بکە لە ڕێکخستنەکاندا
 invalid_url: URL نادروست
 insights: تێڕوانینەکان
+deployment:
+  provider:
+    settings:
+      delete_confirm: ئەم کردارە هەمیشەییە و گەڕاندنەوەی نییە. ئایا دڵنیای دەتەوێت جێبەجێ ببێت؟
+    run:
+      cancel_confirm: ئەم کردارە هەمیشەییە و گەڕاندنەوەی نییە. ئایا دڵنیای دەتەوێت جێبەجێ ببێت؟
+      log_all: هەموو ئاستەکانی تۆمار
+  target_value:
+    preview: بینین
 dashboard: داشبۆرد
 panel: پانێڵ
 panel_options: بژاردەکانی پانێڵ
@@ -1122,7 +1121,6 @@ settings_roles: پلەکانی بەکارهێنەر
 settings_permissions: سیاسەتەکانی دەستگەیشتن
 settings_project: ڕێکخستنەکان
 settings_appearance: ڕووکار
-settings_webhooks: وێبهووکەکان
 settings_flows: لێشاوەکان
 settings_system_logs: تۆمارەکانی سیستەم
 settings_presets: نیشانکراوەکان
@@ -1150,48 +1148,6 @@ discard_changes_copy: ئایا دڵنیای هەموو گۆڕانکاریەکا�
 show_x_axis: نیشاندانی تەوەری X
 show_y_axis: نیشاندانی تەوەری Y
 keep_editing: بەردەوامبوون
-page_help_collections_overview: '**تێڕوانینی گشتی بۆ کۆمەڵەکان** — لیستی هەموو کۆمەڵەکان کە دەسەڵاتت هەیە بەسەریاندا.'
-page_help_collections_collection: >-
-  **گەڕان بە مادەکاندا** — لیستی هەموو مادەکانی {collection} کە دەسەڵاتت بەسەریاندا هەیە. خوازراوکردنی خشتە، پاڵاوتنەکان، وە ڕیزکردنی بەپێی خواستی خۆت، وە تەنانەت پاشەکەوتکردنی نیشانکردنەکانی ئەم ڕێکخستنە جیاوازانە بۆ دەستگەیشتینی خێرا.
-page_help_collections_item: >-
-  **وردەکاری مادە** — شێوەیەکە بۆ بینین و بەڕێوەبردنی ئەم مادەیە. ئەم شریتی لایە سەرجەم مێژووی هەموو پێداچونەوەکان و لێدوانە جێگیرکراوەکان لە خۆدەگرێت.
-page_help_activity_collection: >-
-  **گەڕانی چالاکی** — لیستێکی گشتگیر لە هەموو چالاکییەکانی سیستەم و ناوەڕۆکی بەکارهێنەرەکەت.
-page_help_docs_global: >-
-  **تێبینی گشتی بەڵگەنامەکان** — بەڵگەنامەکان کە بە تایبەتی بۆ وەشان و سکیمای ئەم پڕۆژەیە دروستکراون.
-page_help_files_collection: >-
-  **پێشانگای پەڕگەکان** — هەموو پەڕگەکان دەخاتە ڕوو کە بۆ ئەم پڕۆژەیە بارکراون. شێواز و پاڵاوتن و ڕیزکردن بەپێی خواستی خۆت دابنێ بۆ ئەوەی دیمەنەکەت بەپێی خواستی خۆت بێت، تەنانەت ئنیشانکردنەکانی ئەم ڕێکخستنە جیاوازانە پاشەکەوت بکە بۆ دەستگەیشتنێکی خێرا.
-page_help_files_item: >-
-  **وردەکاری پەڕگە** — شێوەیەکە بۆ بەڕێوەبردنی مێتاداتای پەڕگە، دەستکاریکردنی پەڕگەی ڕەسەن، وە نوێکردنەوەی ڕێکخستنەکانی دەستگەیشتن.
-page_help_settings_project: "**ڕێکخستنەکان** — بژاردەکانی ڕێکخستنی گشتی پڕۆژەکەت."
-page_help_settings_appearance: "**ڕوکار** — بژاردەکانی ڕوکار و ڕواڵەتی پڕۆژەکەت."
-page_help_settings_extensions: '**زیادکراوەکان** — ئەو زیادکراوانەی لە پڕۆژەکەتدا دامەزراون.'
-page_help_settings_datamodel_collections: >-
-  **مۆدێلی داتا: کۆمەڵەکان** — لیستی هەموو کۆمەڵەکان بەردەستە. ئەمە دیار و نادیار و کۆمەڵەکانی سیستەمیش لەخۆ دەگرێت، هەروەها خشتە بەڕێوەنەبراوەکانی بنکەدراویش دەتوانرێت زیادبکرێن.
-page_help_settings_datamodel_fields: >-
-  **مۆدێلی داتا: کۆمەڵەکان** —شێوەیەکە بۆ بەڕێوەبردنی کۆمەڵەکان و خانەکانیان.
-page_help_settings_system_logs: '**تۆمارەکانی سیستەم** — دەستگەیشتن بە ڕۆیشتنی ڕاستەوخۆی تۆمارەکانی سیستەم.'
-page_help_settings_policies_collection: '**گەڕانی سیاسەتەکان** — لیستی سەرجەم سیاسەتەکان لە پڕۆژەکەدا.'
-page_help_settings_roles_collection: '**گەڕانی پلەکان** — لیستی سەرجەم پلەکانی بەکارهێنەر لە پڕۆژەکەدا.'
-page_help_settings_roles_item: "**وردەکاری پلە** — بەڕێوەبردنی دەسەڵاتەکانی پلە و ڕێکخستنەکانی تر."
-page_help_settings_presets_collection: >-
-  **گەڕانی پێشسێتەکان** — لیستی هەموو پێشسێتەکان لە پڕۆژەکەدا، لەوانە: بەکارهێنەر، پلە، و نیشانکردنە گشتیەکان، هەروەها بینینە بنەڕەتیەکان.
-page_help_settings_presets_item: >-
-  **وردەکاری پێشسێت** — شێوەیەکە بۆ بەڕێوەبردنی نیشنکردنەکان و بنەڕەتی پێشسێتەکانی کۆمەڵە.
-page_help_settings_webhooks_collection: '**گەڕانی وێبهووکەکان** — لیستی هەموو وێبهووکەکان لەم پڕۆژەیەدا.'
-page_help_settings_webhooks_item: '**وردەکاری وێبهووک** —شێوەیەکە بۆ بەڕێوەبردنی و دروستکردنی وێبهووکەکانی پڕۆژە.'
-page_help_settings_flows_collection: '**گەڕانی لێشاوەکان** — لیستی سەرجەم لێشاوەکان لە پڕۆژەدا.'
-page_help_settings_flows_item: '**وردەکاری لێشاو** — ناوچەی کارە بۆ بەڕێوەبردنی یەک کردار یان زیاتر.'
-page_help_settings_translations_collection: '**گەڕانی وەرگێڕانە تایبەتەکان** — لیستی هەموو وەرگێڕانە تایبەتەکان لەم پڕۆژەیەدا.'
-page_help_settings_translations_item: '**وردەکاری وەرگێڕانە تایبەتەکان** — فۆرمێکە بۆ بینین و بەڕێوەبردنی ئەم مادەیە.'
-page_help_users_collection: '**بەڕێوبەرایەتی بەکارهێنەر** — لیستی سەرجەم بەکارهێنەرانی سیستەم لە پڕۆژەدا.'
-page_help_users_item: >-
-  **وردەکاری بەکارهێنەر** — بەڕێوەبردنی زانیاریەکانی هەژمار، یان بینینی وردەکاری بەکارهێنەرەکانی تر.
-page_help_insights_overview: '**تێڕوانینەکان** — لیستی سەرجەم ئەو داشبۆردانەی کە دەسەڵاتت هەیە بەسەریاندا.'
-page_help_insights_dashboard: '**داشبۆرد** — ناوچەی کارە بۆ بەڕێوەبردنی یەک پانێڵ یان زیاتر'
-page_help_marketplace_account: '**هەژمار** — بڵاوکەرەوە یان چاودێری زیادکراوەیەکی بڵاوکراوە.'
-page_help_marketplace_registry: '**کۆگا** — زیادکراوەکانی بەردەست لە کۆگای دایرێکتەس.'
-page_help_marketplace_extension: '**زیادکراوە** — زیادکراوە لە کۆگای دایرێکتەس.'
 activity_feed: لیستی چالاکی
 add_new: زیادکردنی نوێ
 create_new: دروستکردنی نوێ
@@ -1219,36 +1175,34 @@ content: ناوەڕۆک
 singleton: تاکی
 singleton_label: وەک تاکە شت مامەڵەی لەگەڵ بکە
 system_fields_locked: خانەکانی سیستەم قوفلکراون و ناتوانرێت دەستکاری بکرێن
-directus_collection:
-  directus_access: دەسەڵاتی سیاسەتەکان
-  directus_activity: تۆماری بەرپرسیاری بۆ هەموو ڕوداوەکان
-  directus_collections: ڕێکخستن و مێتادەیتای زیادەی کۆمەڵە
-  directus_comments: لێدوانەکان بۆ مادەکان
-  directus_dashboards: داشبۆردەکان لە یەکەی تێڕوانینەکان
-  directus_fields: ڕێکخستن و مێتادەیتای زیادەی خانە
-  directus_files: مێتادەیتا بۆ هەموو پەڕگە بەڕێوەبراوەکان
-  directus_flows: خۆکارکردنی لێشاوەکان
-  directus_folders: دابینکردنی بەڕێوەبردنی خەیاڵی بۆ پەڕگەکان
-  directus_migrations: کام وەشانی بنکەدراو بەکاردەهێنیت
-  directus_notifications: ئاگادارکەرەوەکان نێردران بۆ بەکارهێنەران
-  directus_operations: کردارەکان کە لە لێشاوەکاندا جێبەجێدەبن
-  directus_panels: پانێڵی تاکەکەسی لە نێو داشبۆردی تێڕوانینەکان
-  directus_permissions: دەسەڵاتی دەستگەیشتن بۆ هەر سیاسەتێک
-  directus_policies: سیاسەتەکانی کۆنترۆڵی دەستگەیشتن
-  directus_presets: پێشسێت بۆ بنەڕەتی کۆمەڵە و نیشانکردنەکان
-  directus_relations: ڕێکخستنی پەیوەندی و مێتادەیتا
-  directus_revisions: خێراوێنەی داتا بۆ هەموو چالاکیەکان
-  directus_roles: دەستەی دەسەڵاتەکان بۆ بەکارهێنەرەکانی سیستەم
-  directus_sessions: زانیاری دەورەی بەکارهێنەر
-  directus_settings: بژاردەکانی ڕێکخستنی پڕۆژە
-  directus_shares: بەدواداچوونی ماددە هاوبەشیپێکراوە دەرەکیەکان
-  directus_users: بەکارهێنەرەکانی سیستەم بۆ سەکۆکە
-  directus_webhooks: ڕێکخستن بۆ داواکارییەکانی HTTP لەسەر بنەمای ڕووداو
-  directus_translations: وەرگێڕانە تایبەتەکان
-  directus_versions: وەشانەکانی ناوەڕۆک بۆ مادەکان
-  directus_extensions: ڕێکخستنی زیادکراوەکان
+axis_collection:
+  axis_access: دەسەڵاتی سیاسەتەکان
+  axis_activity: تۆماری بەرپرسیاری بۆ هەموو ڕوداوەکان
+  axis_collections: ڕێکخستن و مێتادەیتای زیادەی کۆمەڵە
+  axis_comments: لێدوانەکان بۆ مادەکان
+  axis_dashboards: داشبۆردەکان لە یەکەی تێڕوانینەکان
+  axis_fields: ڕێکخستن و مێتادەیتای زیادەی خانە
+  axis_files: مێتادەیتا بۆ هەموو پەڕگە بەڕێوەبراوەکان
+  axis_folders: دابینکردنی بەڕێوەبردنی خەیاڵی بۆ پەڕگەکان
+  axis_migrations: کام وەشانی بنکەدراو بەکاردەهێنیت
+  axis_notifications: ئاگادارکەرەوەکان نێردران بۆ بەکارهێنەران
+  axis_operations: کردارەکان کە لە لێشاوەکاندا جێبەجێدەبن
+  axis_panels: پانێڵی تاکەکەسی لە نێو داشبۆردی تێڕوانینەکان
+  axis_permissions: دەسەڵاتی دەستگەیشتن بۆ هەر سیاسەتێک
+  axis_policies: سیاسەتەکانی کۆنترۆڵی دەستگەیشتن
+  axis_presets: پێشسێت بۆ بنەڕەتی کۆمەڵە و نیشانکردنەکان
+  axis_relations: ڕێکخستنی پەیوەندی و مێتادەیتا
+  axis_revisions: خێراوێنەی داتا بۆ هەموو چالاکیەکان
+  axis_roles: دەستەی دەسەڵاتەکان بۆ بەکارهێنەرەکانی سیستەم
+  axis_sessions: زانیاری دەورەی بەکارهێنەر
+  axis_settings: بژاردەکانی ڕێکخستنی پڕۆژە
+  axis_shares: بەدواداچوونی ماددە هاوبەشیپێکراوە دەرەکیەکان
+  axis_users: بەکارهێنەرەکانی سیستەم بۆ سەکۆکە
+  axis_translations: وەرگێڕانە تایبەتەکان
+  axis_versions: وەشانەکانی ناوەڕۆک بۆ مادەکان
+  axis_extensions: ڕێکخستنی زیادکراوەکان
 fields:
-  directus_activity:
+  axis_activity:
     item: ماددەی کلیلی سەرەکی
     action: کردەوە
     collection: کۆمەڵە
@@ -1259,7 +1213,7 @@ fields:
     origin: ڕەسەن
     ip: ناونیشانی IP
     revisions: پێداچونەوەکان
-  directus_collections:
+  axis_collections:
     collection: کۆمەڵە
     icon: ئایکۆن
     note: تێبینی
@@ -1276,7 +1230,7 @@ fields:
     versioning: وەشانکردن
     archive_field: خانەی ئەرشیڤ
     item_duplication_fields: خانەی لەبەرگرتنەوەی ماددە
-  directus_files:
+  axis_files:
     $thumbnail: وێنەی بچوککراو
     title: ناونیشان
     description: وەسف
@@ -1302,7 +1256,7 @@ fields:
     duration: ماوە
     focal_point_x: نوختەی جەختکردنەوەی-ئێکس
     focal_point_y: نوختەی جەختکردنەوەی-وای
-  directus_users:
+  axis_users:
     first_name: ناوی یەکەم
     last_name: ناوی باوک
     email: ئیمەیڵ
@@ -1335,7 +1289,7 @@ fields:
     theme_dark: ڕووکاری تاریک
     theme_light_overrides: خوازراوکردنی ڕووکاری ڕووناک
     theme_dark_overrides: خوازراوکردنی ڕووکاری تاریک
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1392,7 +1346,8 @@ fields:
     public_registration_verify_email: پشتڕاستکردنەوەی ئیمەیڵ
     public_registration_verify_email_note: ئیمەیڵێک دەنێردرێت بۆ بەکارهێنەری تۆمارکراو داوایان لێدەکات کرتە لە بەستەری پشتڕاستکردنەوە بکەن پێش ئەوەی بتوانن بچنە ژوورەوە.
     visual_editor_urls: بەستەرەکانی دەستکاریکەری بینراو
-  directus_shares:
+    ai_header_name: سەرپەڕە
+  axis_shares:
     name: ناو
     role: پلە
     password: تێپەڕەوشە
@@ -1400,7 +1355,7 @@ fields:
     date_end: کۆتایی ڕێکەوت
     max_uses: ئەوپەڕی بەکارهێنان
     times_used: جاری بەکارهێنراو
-  directus_fields:
+  axis_fields:
     collection: ناوی کۆمەڵە
     icon: ئایکۆنی کۆمەڵە
     note: تێبینی
@@ -1408,34 +1363,22 @@ fields:
     singleton: تاکی
     translation: وەرگێڕانەکانی ناوی خانە
     display_template: قاڵب
-  directus_roles:
+  axis_roles:
     name: ناوی پلە
     icon: ئایکۆنی پلە
     description: وەسف
     users: بەکارهێنەران لە پلەی
     parent: پلەی سەرەکی
     children: پلە لقەکان
-  directus_policies:
+  axis_policies:
     name: ناوی سیاسەت
     description: وەسف
     app_access: دەستگەیشتن بە پێگە
     admin_access: دەستگەیشتنی بەڕێوبەر
     ip_access: دەستگەیشتنی IP
     enforce_tfa: داواکردنی دووهۆکاری
-  directus_webhooks:
-    name: ناو
-    method: ڕێگە
-    status: دۆخەکان
-    data: داتا
-    header: سەرپەڕە
-    value: بەها
-    headers: داواکردنی سەرپەڕەکان
-    data_label: ناردنی داتای ڕوداو
-    triggers: وروژاندنەکان
-    actions: کردارەکان
-    collections: کۆمەڵەکان
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: پڕۆژەکەم...
     project_color_note: چونەژوورەوە و لۆگی پاشبنەما
     project_logo_note: سپی 40×40 SVG/PNG
@@ -1465,12 +1408,12 @@ field_options:
     basemaps_style: شێوازی Mapbox
     files_divider_title: پەڕگەکان و وێنە بچوککراوەکان
     overrides_divider_title: سەپاندنەکانی پێگە
-  directus_activity:
+  axis_activity:
     login: چوونەژوورەوە
     create: دروستکردن
     update: نوێکردنەوە
     delete: سڕینەوە
-  directus_collections:
+  axis_collections:
     track_activity_revisions: بەدواداچوونی کردار و گەڕاندنەوەکان
     only_track_activity: تەنها بەدواداچوونی کردار
     do_not_track_anything: بەدواداچونی هیچ کردارێک مەکە
@@ -1496,7 +1439,7 @@ field_options:
     preview_divider: بینین
     content_versioning_divider: وەشانکردنی ناوەڕۆک
     enable_versioning: چالاککردنی وەشانکردن
-  directus_files:
+  axis_files:
     title: ناونیشانێکی بێ هاوتا...
     description: وەسفێکی بژاردەیی...
     location: شوێنێکی بژاردەیی...
@@ -1504,13 +1447,13 @@ field_options:
     focal_point_divider: Focal Point
     filename_disk: ناو لەسەر پەپکەی بیرگە...
     filename_download: ناو لەکاتی داگرتن...
-  directus_policies:
+  axis_policies:
     name: ناوێکی بێهاوتا بۆ ئەم سیاسەتە...
     description: وەسفێک بۆ ئەم سیاسەتە...
     ip_access: ناونیشانە ڕێگەپێدراوەکانی IP، مەوداکانی IP و بلۆکەکانی CIDR زیادبکە. بە بەتاڵی جێی بهێڵە بۆ ڕێگەدان بە هەموویان...
     enforce_tfa: سەپاندنی سەلمێنەری دوو-هۆکار
     assigned_to: دانراوە بۆ
-  directus_roles:
+  axis_roles:
     name: ناوێکی بێ هاوتا بۆ ئەم پلەیە...
     description: وەسفێک بۆ ئەم پلەیە...
     fields:
@@ -1523,7 +1466,7 @@ field_options:
     children_note: ئەو پلە وەچانەی کە دەسەڵاتەکانی ئەم پلەیە وەردەگرن
     collections_name: کۆمەڵەکان
     collections_addLabel: زیادکردنی کۆمەڵە...
-  directus_users:
+  axis_users:
     preferences_divider: هەڵبژاردنەکانی بەکارهێنەر
     dropdown_auto: خۆکار (بەپێی سیستەم)
     dropdown_light: دۆخی ڕوناک
@@ -1535,19 +1478,6 @@ field_options:
     status_dropdown_suspended: ڕاگیراوە
     status_dropdown_archived: ئەرشیفکراوە
     token: تۆکنێکی پارێزراوی دەستگەیشتن دابنێ...
-  directus_webhooks:
-    status_options_active: چالاک
-    status_options_inactive: ناچالاک
-    data_label: ناردنی داتای ڕوداو
-    triggers_divider: وروژاندنەکان
-    actions_create: دروستکردن
-    actions_update: نوێکردنەوە
-    actions_delete: سڕینەوە
-    actions_login: چوونەژوورەوە
-    headers:
-      header: سەرپەڕە
-      value: بەها
-      add: دانانی سەرپەڕە
 no_fields_in_collection: 'هێشتا هیچ خانەیەک نییە لە "{collection}"'
 no_value: هیچ بەهایەک نییە
 do_nothing: هیچ مەکە
@@ -1569,11 +1499,32 @@ live_preview:
   new_window: کردنەوە لە پەنجەرەی نوێدا
   close_window: کردنەوە لە دیمەنی دابەشکراودا
   toggle_3d: گۆڕینی ڕەوشی سێ دووری
+  display_options: بژاردەکانی نیشاندان
 shares: هاوبەشیکردنەکان
 unlimited_usage: بەکارهێنانی بێسنور
 uses_left: هیچ بەکارهێنانی نەماوە | یەک بەکارهێنان ماوە | {n} بەکارهێنان ماوە
 no_shares: هیچ هاوبەشیکردنێک نییە بۆ نیشاندان
 new_share: هاوبەشی نوێ
+ai:
+  input: تێچون
+  unknown: نەناسراو
+  items: ماددەکان
+  content: ناوەڕۆک
+  settings: ڕێکخستنەکان
+  tool_approval:
+    disabled: ناکاراکراو
+  ask_user_submit: پێشکەشکردن
+  ask_user_next: دواتر
+ai_tools:
+  items: ماددەکان
+  files: پەڕگەکان
+  folders: فۆڵدەرەکان
+  flows: لێشاوەکان
+  trigger-flow: وروژاندنی لێشاو
+  operations: کردارەکان
+  schema: سکیما
+  collections: کۆمەڵەکان
+  fields: خانەکان
 mcp_prompts_collection_schema:
   messages_role_user: بەکارهێنەر
 expired: بەسەرچوو
@@ -1610,7 +1561,6 @@ editing_role: 'پلەی {role}'
 editing_policy: 'سیاسەتی {policy}'
 no_permissions: هیچ دەسەڵاتێک نییە
 permission_add_collection: زیادکردنی کۆمەڵە
-creating_webhook: درووستکردنی وێبهووک
 default_label: بنەڕەت
 delete_label: سڕینەوە
 delete_are_you_sure: >-
@@ -1741,8 +1691,10 @@ interfaces:
     all_opened: هەموویان کراوەن
     accordion_mode: دۆخی ئەکۆردیۆن
     max_one_section_open: ئەوپەڕی یەک بەشی کراوە
+  group-tabs:
+    fill_width: پڕکردنی پانی
   presentation-links:
-    links: بەستەرەکان
+    presentation-links: دوگمەکان
     style: شێواز
     primary: سەرەکی
     link: بەستەرەکان
@@ -2056,7 +2008,6 @@ interfaces:
     value_securely_saved: بەها بە پارێزراوی پاشەکەوتکرا
     generate: تۆکن دروست بکە
     regenerate: تۆکن دروست بکەوە
-    generate_success_copy: دڵنیابە لە پاشەکەوتکردن و لەبەرگرتنەوەی تۆکنەکەی سەرەوە. لەبەر هۆکاری پاراستن، ناتوانیت دووبارە تۆکنەکە ببینی دوای پاشەکەوت کردن و گواستنەوەی ئەم پەڕەیە.
     remove_token: لابردنی تۆکن
   system-raw-editor:
     system-raw-editor: دەستکاریکەری خام
@@ -2064,6 +2015,9 @@ interfaces:
   input-password:
     input-password: تێپەڕەوشە داخڵبکە
     description: خانەی تێپەڕەوشە لەگەڵ دوگمەی شاردنەوەی بەها
+  header:
+    header: سەرپەڕە
+    links: بەستەرەکان
 displays:
   translations:
     translations: وەرگێڕانەکان
@@ -2371,11 +2325,9 @@ triggers:
 a_flow_uuid: لێشاوێک دیاری بکە بۆ وروژاندن...
 any_string_or_json: هەر دەقێک یان JSONێک...
 item_payload_placeholder: ئەمە ئەو JSONەیە کە بەکاردێت بۆ نوێکردنەوەی بەهاکانی خانەی مادەکە...
-operation_variables_note: دەتوانیت دەستت بە داتای لێشاو بگات بە بەکارهێنانی گۆڕاوەکانی وەک **{'{'}{'{'}$last{'}'}{'}'}**, **{'{'}{'{'}$trigger{'}'}{'}'}** و **{'{'}{'{'}$accountability{'}'}{'}'}**, یان ئاماژە بە کردارە پێشوەکان بکەیت بە بەکارهێنانی **{'{'}{'{'}operation_key{'}'}{'}'}**.'
 operations:
   condition:
     name: مەرج
-    description: ڕێڕەوی لێشاوێک بەپێی ئەگەر / ئەگینا
   exec:
     name: جێبەجێکردنی سکریپت
     description: جێبەجێکردنی کۆدی دڵخواز بۆ گۆڕینی سودبارەکە
@@ -2466,7 +2418,6 @@ operations:
     description: گۆڕینی سودباری JSONی لێشاو
   trigger:
     name: وروژاندنی لێشاو
-    description: گواستنەوەی ئەم داتایە بۆ لێشاوێکی تر
     flows: لێشاوەکان
     flow: لێشاو
     data: داتا
@@ -2520,3 +2471,4 @@ search_flow: گەڕان لە لێشاو...
 percent: ڕێژە
 show_password: نیشاندانی تێپەڕەوشە
 hide_password: شاردنەوەی تێپەڕەوشە
+set_to_now: ئێستا دابنێ

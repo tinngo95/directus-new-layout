@@ -132,7 +132,6 @@ create_policy: Opprett vilkår
 create_user: Opprett bruker
 message: Melding
 delete_panel: Slett panel
-create_webhook: Lag Webhook
 create_custom_translation: Opprett egendefinert oversettelse
 edit_custom_translation: Rediger egendefinert oversettelse
 no_custom_translations: Ingen egendefinerte oversettelser
@@ -367,6 +366,7 @@ confirm_revert_body: Dette vil reversere elementet til valgte tilstand.
 display: Visning
 settings_update_success: Innstillingene er oppdatert
 title: Tittel
+subtitle: Undertittel
 revision_delta_created: Opprettet
 revision_delta_created_externally: Opprettet eksternt
 revision_delta_updated: 'Oppdatert 1 felt | Oppdatert {count} felter'
@@ -387,6 +387,7 @@ this_collection: Denne kolleksjonen
 related_collection: Relatert kolleksjon
 related_collections: Relaterte kolleksjoner
 languages_collection: Språkkolleksjon
+translations_preview_collections: Kolleksjoner
 import_data_button: Start import
 import_data_indeterminate: Importerer data...
 import_data_success: Importeringen fra {filename} var vellykket
@@ -509,8 +510,6 @@ file_count: 'Ingen filer ″One File ε {count} Filer'
 no_files_copy: Det er ingen filer her.
 user_count: 'Ingen brukere | En bruker | {count} brukere'
 no_users_copy: Det er ingen brukere i denne rollen enda.
-webhooks_count: 'Ingen Webhooks | En Webhook | {count} Webhooks'
-no_webhooks_copy: Ingen webhooks er konfigurert ennå. Kom i gang ved å opprette en nedenfor.
 no_notifications: Ingen varslinger
 no_notifications_copy: Ingen varslinger!
 activity_log: Aktivitetslogg
@@ -521,7 +520,6 @@ no_collections: Ingen kolleksjoner
 create_collection: Opprett kolleksjon
 no_collections_copy_admin: Du har ingen kolleksjoner enda. Klikk knappen nedenfor for å starte.
 no_collections_copy: Du har ingen kolleksjoner enda. Vennligst kontakt din systemadministrator.
-relationship_not_setup: Relasjonen er ikke konfigurert riktig
 display_template_not_setup: Visningsmalen alternativet er feilkonfigurert
 collection_field_not_setup: Kolleksjonsfeltalternativet er feilkonfigurert
 select_a_collection: Velg en Kolleksjon
@@ -539,7 +537,6 @@ action: Handling
 ip_address: IP-addresse
 user_agent: Brukeragent
 origin: Opprinnelse
-webhooks: Webhooks
 decimals: Desimaler
 value_decimals: Verdi desimaler
 min_value: Min. verdi
@@ -611,7 +608,6 @@ errors:
   VALUE_OUT_OF_RANGE: Verdien er utenfor gyldig område
   VALUE_TOO_LONG: Verdien er for lang
 security: Sikkerhet
-value_hashed: Sikker verdi Hastet
 bookmark_name: Bokmerkenavn...
 create_bookmark: Lag bokmerke
 edit_bookmark: Rediger bokmerke
@@ -626,7 +622,6 @@ unexpected_error: Uventet feil
 copy_details: Kopier detaljer
 no_app_access: Ingen app-tilgang
 no_app_access_copy: Denne brukeren har ikke tillatelse til å bruke admin appen.
-password_reset_sent: Hvis du har en konto, har vi sent deg en sikker lenke for å tilbakestille passordet ditt
 password_reset_successful: Passord tilbakestilt
 back: Tilbake
 filter: Filter
@@ -693,7 +688,6 @@ deselect: Velg bort
 creating_in: 'Oppretter element i {collection}'
 editing_in_batch: 'Batch Editing {count} elementer'
 settings_project: Innstillinger
-settings_webhooks: Webhooks
 settings_presets: Bokmerke
 settings_translations: Oversettelser
 discard_changes: Forkast endringer
@@ -708,21 +702,21 @@ collection: Kolleksjon
 collections: Kolleksjoner
 content: Innhold
 fields:
-  directus_activity:
+  axis_activity:
     item: Element Hovednøkkel
     collection: Kolleksjon
     comment: Kommenter
     user_agent: Brukeragent
     origin: Opprinnelse
     ip: IP-addresse
-  directus_collections:
+  axis_collections:
     collection: Kolleksjon
     icon: Ikon
     note: Notat
     color: Farge
     hidden: Skjult
     sort_field: Sorter felt
-  directus_files:
+  axis_files:
     title: Tittel
     description: Beskrivelse
     tags: Etiketter
@@ -734,7 +728,7 @@ fields:
     folder: Mappe
     charset: Charset
     duration: Varighet
-  directus_users:
+  axis_users:
     first_name: Fornavn
     last_name: Etternavn
     email: E-post
@@ -750,55 +744,59 @@ fields:
     last_page: Siste side
     last_access: Siste tilgang
     email_notifications: E-postvarsler
-  directus_settings:
+  axis_settings:
     project_name: Prosjektnavn
     module_bar: Modul Bar
-  directus_shares:
+  axis_shares:
     name: Navn
     password: Passord
-  directus_fields:
+  axis_fields:
     note: Notat
     hidden: Skjult
     translation: Feltnavn oversettelser
-  directus_roles:
+  axis_roles:
     name: Rollenavn
     description: Beskrivelse
-  directus_policies:
+  axis_policies:
     name: Navn på rettighet
     description: Beskrivelse
-  directus_webhooks:
-    name: Navn
-    status: Status
-    value: Verdi
-    collections: Kolleksjoner
 field_options:
-  directus_settings:
+  axis_settings:
     security_divider_title: Sikkerhet
-  directus_activity:
+  axis_activity:
     create: Opprett
     update: Oppdater
-  directus_collections:
+  axis_collections:
     language: Språk
     archive_divider: Arkiv
     sort_divider: Sorter
-  directus_roles:
+  axis_roles:
     fields:
       icon_name: Ikon
       name_name: Navn
     collections_name: Kolleksjoner
-  directus_users:
+  axis_users:
     preferences_divider: Brukerinnstillinger
     status_dropdown_active: Aktiv
-  directus_webhooks:
-    status_options_active: Aktiv
-    status_options_inactive: Inaktiv
-    actions_create: Opprett
-    actions_update: Oppdater
-    headers:
-      value: Verdi
 comment: Kommenter
 live_preview:
   new_window: Åpne i nytt vindu
+ai:
+  unknown: Ukjent
+  items: Elementer
+  content: Innhold
+  settings: Innstillinger
+  tool_approval:
+    disabled: Deaktivert
+  ask_user_submit: Send inn
+  ask_user_next: Neste
+ai_tools:
+  items: Elementer
+  files: Filer
+  folders: Mapper
+  operations: Operasjoner
+  schema: Skjema
+  collections: Kolleksjoner
 delete_field_are_you_sure: >-
   Er du sikker på at du vil slette feltet "{field}"? Handlingen kan ikke angres..
 description: Beskrivelse
@@ -841,6 +839,8 @@ interfaces:
     add_filter: Legg til filter
     all: Alle
     any: Noen
+  group-tabs:
+    fill_width: Fyll vidde
   presentation-links:
     primary: Primær
   select-multiple-checkbox-tree:
@@ -930,6 +930,9 @@ layouts:
     compact: Kompakt
     cozy: Cozy
 both: Begge
+triggers:
+  webhook:
+    method: Metode
 operations:
   json-web-token:
     options: Alternativer
@@ -940,5 +943,6 @@ operations:
     subject: Emne
   request:
     url: URL
+    method: Metode
 standard: Standard
 compact: Kompakt

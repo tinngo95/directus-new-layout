@@ -1,10 +1,10 @@
-import api from '@/api';
-import { useUserStore } from '@/stores/user';
-import { fetchAll } from '@/utils/fetch-all';
 import { Preset } from '@directus/types';
 import { cloneDeep, merge, orderBy } from 'lodash';
 import { nanoid } from 'nanoid';
 import { defineStore } from 'pinia';
+import api from '@/api';
+import { useUserStore } from '@/stores/user';
+import { fetchAll } from '@/utils/fetch-all';
 
 const defaultPreset: Omit<Preset, 'collection'> = {
 	bookmark: null,
@@ -41,18 +41,22 @@ const systemDefaults: Record<string, Partial<Preset>> = {
 	},
 	axis_users: {
 		collection: 'axis_users',
-		layout: 'cards',
+		layout: 'tabular',
 		layout_query: {
-			cards: {
+			tabular: {
 				sort: ['email'],
+				fields: ['avatar', 'first_name', 'last_name', 'email', 'role'],
 			},
 		},
 		layout_options: {
-			cards: {
-				icon: 'account_circle',
-				title: '{{ first_name }} {{ last_name }}',
-				subtitle: '{{ email }}',
-				size: 4,
+			tabular: {
+				widths: {
+					avatar: 36,
+					first_name: 200,
+					last_name: 200,
+					email: 300,
+					role: 200,
+				},
 			},
 		},
 	},
@@ -110,26 +114,6 @@ const systemDefaults: Record<string, Partial<Preset>> = {
 					icon: 36,
 					name: 248,
 					description: 500,
-				},
-			},
-		},
-	},
-	axis_webhooks: {
-		collection: 'axis_webhooks',
-		layout: 'tabular',
-		layout_query: {
-			tabular: {
-				fields: ['status', 'method', 'name', 'collections', 'actions'],
-			},
-		},
-		layout_options: {
-			tabular: {
-				widths: {
-					status: 32,
-					method: 100,
-					name: 210,
-					collections: 240,
-					actions: 210,
 				},
 			},
 		},

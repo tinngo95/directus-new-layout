@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, test, vi } from 'vitest';
 import { createTestingPinia } from '@pinia/testing';
 import { mount } from '@vue/test-utils';
+import { afterEach, describe, expect, it, test, vi } from 'vitest';
 import PresentationLinks from './presentation-links.vue';
 
 vi.mock('@directus/composables');
@@ -93,33 +93,36 @@ describe('external link', () => {
 		expect(buttonExternalLink.attributes('secondary')).toBe('false');
 	});
 
-	test('has correct child', () => {
+	test('has correct children', () => {
 		const buttonIcon = buttonExternalLink.find('.icon');
-
 		expect(buttonIcon.attributes('name')).toBe('test-icon-1');
-		expect(buttonIcon.html()).toContain('External URL Link');
 		expect(buttonIcon.attributes('left')).toBeTruthy();
+
+		const buttonSpan = buttonExternalLink.find('span:not(.icon)');
+		expect(buttonSpan.html()).toContain('External URL Link');
 	});
 });
 
 describe('internal link', () => {
 	const wrapper = mount(PresentationLinks, mountOptions);
 
-	const buttonExternalLink = wrapper.find('[data-test="internal"]');
+	const buttonInternalLink = wrapper.find('[data-test="internal"]');
 
 	test('has correct attributes', () => {
-		expect(buttonExternalLink.attributes('to')).toBe(mockLinks[1]!.url);
-		expect(buttonExternalLink.attributes('class')).toBe('action primary');
-		expect(buttonExternalLink.attributes('icon')).toBe('false');
-		expect(buttonExternalLink.attributes('secondary')).toBe('false');
+		expect(buttonInternalLink.attributes('to')).toBe(mockLinks[1]!.url);
+		expect(buttonInternalLink.attributes('class')).toBe('action primary');
+		expect(buttonInternalLink.attributes('icon')).toBe('false');
+		expect(buttonInternalLink.attributes('secondary')).toBe('false');
 	});
 
-	test('has correct child', () => {
-		const buttonIcon = buttonExternalLink.find('.icon');
+	test('has correct children ', () => {
+		const buttonIcon = buttonInternalLink.find('.icon');
 
 		expect(buttonIcon.attributes('name')).toBe('test-icon-2');
-		expect(buttonIcon.html()).toContain('Internal URL Link');
 		expect(buttonIcon.attributes('left')).toBeTruthy();
+
+		const buttonSpan = buttonInternalLink.find('span:not(.icon)');
+		expect(buttonSpan.html()).toContain('Internal URL Link');
 	});
 });
 
@@ -141,8 +144,10 @@ describe('flow link', () => {
 			const buttonIcon = buttonFlowLink.find('.icon');
 
 			expect(buttonIcon.attributes('name')).toBe('test-icon-3');
-			expect(buttonIcon.html()).toContain('Flow Link');
 			expect(buttonIcon.attributes('left')).toBeTruthy();
+
+			const buttonSpan = buttonFlowLink.find('span:not(.icon)');
+			expect(buttonSpan.html()).toContain('Flow Link');
 		});
 	});
 
@@ -169,5 +174,71 @@ describe('flow link', () => {
 
 			expect(buttonFlowLink.attributes('loading')).toBe('true');
 		});
+	});
+});
+
+describe('Interface', () => {
+	const urlLink = {
+		icon: 'launch',
+		label: 'url',
+		type: 'primary',
+		actionType: 'url' as const,
+		url: 'https://example.com',
+	};
+
+	const flowLink = {
+		icon: 'automation',
+		label: 'flow',
+		type: 'secondary',
+		actionType: 'flow' as const,
+		flow: 'test-flow',
+	};
+
+	it('should render action buttons disabled when disabled is true', async () => {
+		const wrapper = mount(PresentationLinks, {
+			...mountOptions,
+			props: {
+				...mountOptions.props,
+				links: [flowLink],
+				primaryLink: true,
+				disabled: true,
+			},
+		});
+
+		expect(wrapper.find('button.action').attributes('disabled')).toBe('');
+
+		wrapper.setProps({ links: [urlLink] });
+		await wrapper.vm.$nextTick();
+		expect(wrapper.find('button.action').attributes('disabled')).toBe('');
+	});
+
+	it('should disable flow buttons when nonEditable is true', async () => {
+		const wrapper = mount(PresentationLinks, {
+			...mountOptions,
+			props: {
+				...mountOptions.props,
+				links: [flowLink],
+				primaryLink: true,
+				nonEditable: true,
+				disabled: true,
+			},
+		});
+
+		expect(wrapper.find('button.action').attributes('disabled')).toBe('');
+	});
+
+	it('should not disable link buttons when nonEditable is true', async () => {
+		const wrapper = mount(PresentationLinks, {
+			...mountOptions,
+			props: {
+				...mountOptions.props,
+				links: [urlLink],
+				primaryLink: true,
+				nonEditable: true,
+				disabled: true,
+			},
+		});
+
+		expect(wrapper.find('button.action').attributes('disabled')).toBeUndefined();
 	});
 });

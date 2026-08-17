@@ -138,7 +138,6 @@ create_policy: პოლიტიკის შექმნა
 create_user: მომხმარებლის შექმნა
 message: შეტყობინება
 delete_panel: პანელის წაშლა
-create_webhook: ვებჰუკის შექმნა
 create_custom_translation: მორგებული თარგმანის შექმნა
 edit_custom_translation: მორგებული თარგმანის რედაქტირება
 no_custom_translations: მორგებული თარგმანები არ არის
@@ -347,9 +346,9 @@ geometry:
 theme_auto: ავტომატური (სისტემის მიხედვით)
 theme_light: ნათელი რეჟიმი
 theme_dark: ბნელი რეჟიმი
-theme_directus_default: Directus-ის ნაგულისხმევი
-theme_directus_minimal: Directus-ის მინიმალური
-theme_directus_colormatch: Directus-ის ფერების შეხამება
+theme_axis_default: Directus-ის ნაგულისხმევი
+theme_axis_minimal: Directus-ის მინიმალური
+theme_axis_colormatch: Directus-ის ფერების შეხამება
 not_available_for_type: ამ ტიპისთვის ხელმისაწვდომი არ არის
 create_translations: თარგმანების შექმნა
 auto_refresh: ავტომატური განახლება
@@ -446,6 +445,7 @@ confirm_revert_body: ეს დააბრუნებს ჩანაწერ
 display: ჩვენება
 settings_update_success: პარამეტრები განახლდა
 title: სათაური
+subtitle: ქვესათაური
 revision_delta_created: შეიქმნა
 revision_delta_created_externally: შეიქმნა გარედან
 revision_delta_updated: 'განახლდა 1 ველი | განახლდა {count} ველი'
@@ -472,6 +472,8 @@ related_collection: დაკავშირებული კოლექც�
 related_collections: დაკავშირებული კოლექციები
 translations_collection: თარგმანების კოლექცია
 languages_collection: ენების კოლექცია
+translations_preview_collections: კოლექციები
+translations_preview_fields: ველები
 import_data_input_placeholder: CSV ან JSON...
 import_data_button: იმპორტის დაწყება
 import_data_indeterminate: მონაცემების იმპორტი...
@@ -640,12 +642,6 @@ file_count: 'ფაილი არ არის | ერთი ფაილი 
 no_files_copy: აქ ფაილები არ არის.
 user_count: 'მომხმარებელი არ არის | ერთი მომხმარებელი | {count} მომხმარებელი'
 no_users_copy: ამ როლში მომხმარებლები ჯერ არ არიან.
-webhooks_count: 'ვებჰუკი არ არის | ერთი ვებჰუკი | {count} ვებჰუკი'
-webhooks_deprecation_notice: |
-  ვებჰუკები მოძველებულია და მათი შემდგომი გამოყენება არ არის რეკომენდებული.
-
-  გთხოვთ, გამოიყენოთ **ნაკადები** [ვებჰუკი / მოთხოვნის URL ოპერაციით](https://docs.directus.io/app/flows/operations.html#webhook-request-url).
-no_webhooks_copy: ვებჰუკები ჯერ არ არის დაკონფიგურირებული. დასაწყებად შექმენით ერთი ქვემოთ.
 no_notifications: შეტყობინებები არ არის
 no_notifications_copy: ყველაფერი წესრიგშია!
 activity_log: აქტივობის ჟურნალი
@@ -656,7 +652,6 @@ no_collections: კოლექციები არ არის
 create_collection: შექმენით კოლექცია
 no_collections_copy_admin: თქვენ ჯერ არ გაქვთ კოლექციები. დასაწყებად დააკლიკეთ ქვემოთ მოცემულ ღილაკს.
 no_collections_copy: თქვენ ჯერ არ გაქვთ კოლექციები. გთხოვთ, დაუკავშირდეთ თქვენს სისტემის ადმინისტრატორს.
-relationship_not_setup: დამოკიდებულება სწორად არ არის დაკონფიგურირებული
 no_singleton_relations: სინგლტონებთან დამოკიდებულებები არ არის მხარდაჭერილი
 display_template_not_setup: ჩვენების შაბლონის ოფცია არასწორად არის დაკონფიგურირებული
 collection_field_not_setup: კოლექციის ველის ოფცია არასწორად არის დაკონფიგურირებული
@@ -676,7 +671,6 @@ action: მოქმედება
 ip_address: IP მისამართი
 user_agent: მომხმარებლის აგენტი
 origin: წყარო
-webhooks: ვებჰუკები
 decimals: ათწილადები
 value_decimals: მნიშვნელობის ათწილადები
 min_value: მინ. მნიშვნელობა
@@ -761,7 +755,6 @@ errors:
   VALUE_OUT_OF_RANGE: მნიშვნელობა დიაპაზონს სცდება
   VALUE_TOO_LONG: მნიშვნელობა ძალიან გრძელია
 security: უსაფრთხოება
-value_hashed: მნიშვნელობა უსაფრთხოდ დაჰეშირდა
 bookmark_name: სანიშნის სახელი...
 create_bookmark: სანიშნის შექმნა
 edit_bookmark: სანიშნის რედაქტირება
@@ -777,7 +770,6 @@ unexpected_error_copy: მოულოდნელი შეცდომა მ�
 copy_details: დეტალების კოპირება
 no_app_access: აპლიკაციაზე წვდომა არ არის
 no_app_access_copy: ამ მომხმარებელს არ აქვს ადმინისტრატორის აპლიკაციის გამოყენების უფლება.
-password_reset_sent: თუ გაქვთ ანგარიში, გამოგიგზავნეთ უსაფრთხო ბმული პაროლის აღსადგენად
 password_reset_successful: პაროლი წარმატებით აღდგა
 back: უკან დაბრუნება
 filter: ფილტრი
@@ -937,10 +929,8 @@ label: იარლიყი
 flows: ნაკადები
 flow: ნაკადი
 select_a_flow: აირჩიეთ ნაკადი
-run_flow_confirm: დარწმუნებული ხართ, რომ გსურთ ამ ნაკადის შესრულება?
 run_flow_on_current_collection: პროცესის გაშვება მიმდინარე კოლექციაზე
 run_flow_on_current: პროცესის გაშვება მიმდინარე ჩანაწერზე
-run_flow_on_current_edited_confirm: ეს ჩანაწერი შეიძლება განახლდეს ამ პროცესით, დარწმუნებული ხართ, რომ გსურთ მისი შესრულება?
 run_flow_on_selected: ჯერ აირჩიეთ ერთი ან მეტი ჩანაწერი | პროცესის გაშვება 1 არჩეულ ჩანაწერზე | პროცესის გაშვება {n} არჩეულ ჩანაწერზე
 run_flow: პროცესის გაშვება
 trigger_flow_success: პროცესი "{flow}" წარმატებით გაეშვა
@@ -988,6 +978,15 @@ no_url_copy: გთხოვთ, დაამატეთ URL პარამე
 invalid_url: არასწორი URL
 invalid_url_copy: მითითებული URL არ ემთხვევა პარამეტრებში მითითებულ არცერთ URL-ს.
 insights: ანალიტიკა
+deployment:
+  provider:
+    settings:
+      delete_confirm: ეს მოქმედება მუდმივია და მისი გაუქმება შეუძლებელია. დარწმუნებული ხართ, რომ გსურთ გაგრძელება?
+    run:
+      cancel_confirm: ეს მოქმედება მუდმივია და მისი გაუქმება შეუძლებელია. დარწმუნებული ხართ, რომ გსურთ გაგრძელება?
+      log_all: ყველა ჟურნალის დონე
+  target_value:
+    preview: გადახედვა
 dashboard: დაფა
 panel: პანელი
 panel_options: პანელის ოფციები
@@ -1135,7 +1134,6 @@ settings_roles: მომხმარებლის როლები
 settings_permissions: წვდომის პოლიტიკები
 settings_project: პარამეტრები
 settings_appearance: გარეგნობა
-settings_webhooks: ვებჰუკები
 settings_flows: ნაკადები
 settings_system_logs: სისტემის ჟურნალები
 settings_presets: სანიშნები
@@ -1163,48 +1161,6 @@ discard_changes_copy: დარწმუნებული ხართ, რო�
 show_x_axis: X ღერძის ჩვენება
 show_y_axis: Y ღერძის ჩვენება
 keep_editing: რედაქტირება
-page_help_collections_overview: '**კოლექციების მიმოხილვა** — ყველა კოლექციის სია, რომლებზეც გაქვთ წვდომა.'
-page_help_collections_collection: >-
-  **ჩანაწერების დათვალიერება** — ყველა {collection} ჩანაწერის სია, რომლებზეც გაქვთ წვდომა. შეცვალეთ განლაგება, ფილტრები და დალაგება თქვენი ხედვის მოსარგებად და შეინახეთ ამ სხვადასხვა კონფიგურაციის სანიშნები სწრაფი წვდომისთვის.
-page_help_collections_item: >-
-  **ჩანაწერის დეტალები** — ფორმა ამ ჩანაწერის სანახავად და სამართავად. ეს გვერდითი პანელი ასევე შეიცავს რევიზიების სრულ ისტორიას და ჩაშენებულ კომენტარებს.
-page_help_activity_collection: >-
-  **აქტივობის დათვალიერება** — თქვენი მომხმარებლის სისტემური და კონტენტის აქტივობის სრული სია.
-page_help_docs_global: >-
-  **დოკუმენტაციის მიმოხილვა** — დოკუმენტაცია, რომელიც სპეციალურად ამ პროექტის ვერსიასა და სქემაზეა მორგებული.
-page_help_files_collection: >-
-  **ფაილების ბიბლიოთეკა** — ამ პროექტში ატვირთული ყველა ფაილური რესურსის სია. შეცვალეთ განლაგება, ფილტრები და დალაგება თქვენი ხედვის მოსარგებად და შეინახეთ ამ სხვადასხვა კონფიგურაციის სანიშნები სწრაფი წვდომისთვის.
-page_help_files_item: >-
-  **ფაილის დეტალები** — ფორმა ფაილის მეტამონაცემების სამართავად, ორიგინალური რესურსის რედაქტირებისთვის და წვდომის პარამეტრების განახლებისთვის.
-page_help_settings_project: "**პარამეტრები** — თქვენი პროექტის გლობალური კონფიგურაციის ოფციები."
-page_help_settings_appearance: "**გარეგნობა** — თქვენი პროექტის გარეგნობისა და თემების ოფციები."
-page_help_settings_extensions: '**გაფართოებები** — თქვენს პროექტში დაინსტალირებული გაფართოებები.'
-page_help_settings_datamodel_collections: >-
-  **მონაცემთა მოდელი: კოლექციები** — ხელმისაწვდომი ყველა კოლექციის სია. ეს მოიცავს ხილულ, დამალულ და სისტემურ კოლექციებს, ასევე დაუკონფიგურირებელ მონაცემთა ბაზის ცხრილებს, რომელთა დამატებაც შესაძლებელია.
-page_help_settings_datamodel_fields: >-
-  **მონაცემთა მოდელი: კოლექცია** — ფორმა ამ კოლექციისა და მისი ველების სამართავად.
-page_help_settings_system_logs: '**სისტემის ჟურნალები** — წვდომა სისტემის ჟურნალების პირდაპირ სტრიმზე.'
-page_help_settings_policies_collection: '**პოლიტიკების დათვალიერება** — პროექტში არსებული ყველა პოლიტიკის სია.'
-page_help_settings_roles_collection: '**როლების დათვალიერება** — პროექტში არსებული ყველა მომხმარებლის როლის სია.'
-page_help_settings_roles_item: "**როლის დეტალები** — როლის უფლებებისა და სხვა პარამეტრების მართვა."
-page_help_settings_presets_collection: >-
-  **პრესეტების დათვალიერება** — პროექტში არსებული ყველა პრესეტის სია, მათ შორის: მომხმარებლის, როლის და გლობალური სანიშნები, ასევე ნაგულისხმევი ხედები.
-page_help_settings_presets_item: >-
-  **პრესეტის დეტალები** — ფორმა სანიშნებისა და ნაგულისხმევი კოლექციის პრესეტების სამართავად.
-page_help_settings_webhooks_collection: '**ვებჰუკების დათვალიერება** — პროექტში არსებული ყველა ვებჰუკის სია.'
-page_help_settings_webhooks_item: '**ვებჰუკის დეტალები** — ფორმა პროექტის ვებჰუკების შესაქმნელად და სამართავად.'
-page_help_settings_flows_collection: '**ნაკადების დათვალიერება** — პროექტში არსებული ყველა ნაკადის სია.'
-page_help_settings_flows_item: '**ნაკადის დეტალები** — სამუშაო სივრცე ერთი ან მეტი ოპერაციის სამართავად.'
-page_help_settings_translations_collection: '**მორგებული თარგმანების დათვალიერება** — პროექტში არსებული ყველა მორგებული თარგმანის სია.'
-page_help_settings_translations_item: '**მორგებული თარგმანების დეტალები** — ფორმა ამ ჩანაწერის სანახავად და სამართავად.'
-page_help_users_collection: '**მომხმარებელთა კატალოგი** — ამ პროექტში არსებული ყველა სისტემური მომხმარებლის სია.'
-page_help_users_item: >-
-  **მომხმარებლის დეტალები** — მართეთ თქვენი ანგარიშის ინფორმაცია, ან ნახეთ სხვა მომხმარებლების დეტალები.
-page_help_insights_overview: '**ანალიტიკა** — დაფების სია, რომლებზეც გაქვთ წვდომა.'
-page_help_insights_dashboard: '**დაფა** — სამუშაო სივრცე ერთი ან მეტი პანელის სამართავად'
-page_help_marketplace_account: '**ანგარიში** — გამოქვეყნებული გაფართოების გამომცემელი ან შემნახველი.'
-page_help_marketplace_registry: '**რეესტრი** — Directus-ის მარკეტში ხელმისაწვდომი გაფართოებები.'
-page_help_marketplace_extension: '**გაფართოება** — გაფართოება Directus-ის მარკეტში.'
 activity_feed: აქტივობის ლენტი
 add_new: ახლის დამატება
 create_new: ახლის შექმნა
@@ -1232,36 +1188,34 @@ content: კონტენტი
 singleton: სინგლტონი
 singleton_label: ერთ ობიექტად განხილვა
 system_fields_locked: სისტემური ველები ჩაკეტილია და მათი რედაქტირება შეუძლებელია
-directus_collection:
-  directus_access: პოლიტიკის დანართები
-  directus_activity: ანგარიშვალდებულების ჟურნალები ყველა მოვლენისთვის
-  directus_collections: დამატებითი კოლექციის კონფიგურაცია და მეტამონაცემები
-  directus_comments: კომენტარები ჩანაწერებისთვის
-  directus_dashboards: დაფები ანალიტიკის მოდულში
-  directus_fields: დამატებითი ველის კონფიგურაცია და მეტამონაცემები
-  directus_files: მეტამონაცემები ყველა მართული ფაილური რესურსისთვის
-  directus_flows: ავტომატიზაციის ნაკადები
-  directus_folders: უზრუნველყოფს ვირტუალურ დირექტორიებს ფაილებისთვის
-  directus_migrations: მონაცემთა ბაზის ვერსია, რომელსაც იყენებთ
-  directus_notifications: მომხმარებლებისთვის გაგზავნილი შეტყობინებები
-  directus_operations: ოპერაციები, რომლებიც მუშაობს ნაკადებში
-  directus_panels: ინდივიდუალური პანელები ანალიტიკის დაფებში
-  directus_permissions: წვდომის უფლებები თითოეული პოლიტიკისთვის
-  directus_policies: წვდომის კონტროლის პოლიტიკები
-  directus_presets: პრესეტები კოლექციის ნაგულისხმევი პარამეტრებისა და სანიშნებისთვის
-  directus_relations: დამოკიდებულების კონფიგურაცია და მეტამონაცემები
-  directus_revisions: მონაცემთა სნეპშოტები ყველა აქტივობისთვის
-  directus_roles: უფლებების ჯგუფები სისტემის მომხმარებლებისთვის
-  directus_sessions: მომხმარებლის სესიის ინფორმაცია
-  directus_settings: პროექტის კონფიგურაციის ოფციები
-  directus_shares: თვალყურს ადევნებს გარედან გაზიარებულ ჩანაწერებს
-  directus_users: სისტემის მომხმარებლები პლატფორმისთვის
-  directus_webhooks: კონფიგურაცია მოვლენებზე დაფუძნებული HTTP მოთხოვნებისთვის
-  directus_translations: მორგებული თარგმანები
-  directus_versions: კონტენტის ვერსიები ჩანაწერებისთვის
-  directus_extensions: გაფართოებების კონფიგურაცია
+axis_collection:
+  axis_access: პოლიტიკის დანართები
+  axis_activity: ანგარიშვალდებულების ჟურნალები ყველა მოვლენისთვის
+  axis_collections: დამატებითი კოლექციის კონფიგურაცია და მეტამონაცემები
+  axis_comments: კომენტარები ჩანაწერებისთვის
+  axis_dashboards: დაფები ანალიტიკის მოდულში
+  axis_fields: დამატებითი ველის კონფიგურაცია და მეტამონაცემები
+  axis_files: მეტამონაცემები ყველა მართული ფაილური რესურსისთვის
+  axis_folders: უზრუნველყოფს ვირტუალურ დირექტორიებს ფაილებისთვის
+  axis_migrations: მონაცემთა ბაზის ვერსია, რომელსაც იყენებთ
+  axis_notifications: მომხმარებლებისთვის გაგზავნილი შეტყობინებები
+  axis_operations: ოპერაციები, რომლებიც მუშაობს ნაკადებში
+  axis_panels: ინდივიდუალური პანელები ანალიტიკის დაფებში
+  axis_permissions: წვდომის უფლებები თითოეული პოლიტიკისთვის
+  axis_policies: წვდომის კონტროლის პოლიტიკები
+  axis_presets: პრესეტები კოლექციის ნაგულისხმევი პარამეტრებისა და სანიშნებისთვის
+  axis_relations: დამოკიდებულების კონფიგურაცია და მეტამონაცემები
+  axis_revisions: მონაცემთა სნეპშოტები ყველა აქტივობისთვის
+  axis_roles: უფლებების ჯგუფები სისტემის მომხმარებლებისთვის
+  axis_sessions: მომხმარებლის სესიის ინფორმაცია
+  axis_settings: პროექტის კონფიგურაციის ოფციები
+  axis_shares: თვალყურს ადევნებს გარედან გაზიარებულ ჩანაწერებს
+  axis_users: სისტემის მომხმარებლები პლატფორმისთვის
+  axis_translations: მორგებული თარგმანები
+  axis_versions: კონტენტის ვერსიები ჩანაწერებისთვის
+  axis_extensions: გაფართოებების კონფიგურაცია
 fields:
-  directus_activity:
+  axis_activity:
     item: ჩანაწერის პირველადი გასაღები
     action: მოქმედება
     collection: კოლექცია
@@ -1272,7 +1226,7 @@ fields:
     origin: წყარო
     ip: IP მისამართი
     revisions: რევიზიები
-  directus_collections:
+  axis_collections:
     collection: კოლექცია
     icon: ხატულა
     note: შენიშვნა
@@ -1289,7 +1243,7 @@ fields:
     versioning: ვერსიების კონტროლი
     archive_field: არქივის ველი
     item_duplication_fields: ჩანაწერის დუბლირების ველები
-  directus_files:
+  axis_files:
     $thumbnail: მინიატურა
     title: სათაური
     description: აღწერა
@@ -1315,7 +1269,7 @@ fields:
     duration: ხანგრძლივობა
     focal_point_x: X-კოორდინატი
     focal_point_y: Y-კოორდინატი
-  directus_users:
+  axis_users:
     first_name: სახელი
     last_name: გვარი
     email: ელ-ფოსტა
@@ -1348,7 +1302,7 @@ fields:
     theme_dark: ბნელი თემა
     theme_light_overrides: ნათელი თემის მორგება
     theme_dark_overrides: ბნელი თემის მორგება
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1405,7 +1359,8 @@ fields:
     public_registration_verify_email: ელფოსტის დადასტურება
     public_registration_verify_email_note: აგზავნის ელფოსტას რეგისტრირებულ მომხმარებელთან და სთხოვს დააჭიროს დამადასტურებელ ბმულს, სანამ შეძლებს შესვლას.
     visual_editor_urls: ვიზუალური რედაქტორის URL-ები
-  directus_shares:
+    ai_header_name: სათაური
+  axis_shares:
     name: სახელი
     role: როლი
     password: პაროლი
@@ -1413,7 +1368,7 @@ fields:
     date_end: დასრულების თარიღი
     max_uses: მაქს. გამოყენება
     times_used: გამოყენებულია ჯერ
-  directus_fields:
+  axis_fields:
     collection: კოლექციის სახელი
     icon: კოლექციის ხატულა
     note: შენიშვნა
@@ -1421,34 +1376,22 @@ fields:
     singleton: სინგლტონი
     translation: ველის სახელების თარგმანი
     display_template: შაბლონი
-  directus_roles:
+  axis_roles:
     name: როლის სახელი
     icon: როლის ხატულა
     description: აღწერა
     users: მომხმარებლები როლში
     parent: მშობელი როლი
     children: შვილობილი როლები
-  directus_policies:
+  axis_policies:
     name: პოლიტიკის სახელი
     description: აღწერა
     app_access: აპლიკაციაზე წვდომა
     admin_access: ადმინისტრატორზე წვდომა
     ip_access: IP წვდომა
     enforce_tfa: 2FA-ს მოთხოვნა
-  directus_webhooks:
-    name: სახელი
-    method: მეთოდი
-    status: სტატუსი
-    data: მონაცემები
-    header: თავსართი
-    value: მნიშვნელობა
-    headers: მოთხოვნის თავსართები
-    data_label: მოვლენის მონაცემების გაგზავნა
-    triggers: ტრიგერები
-    actions: მოქმედებები
-    collections: კოლექციები
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: ჩემი პროექტი...
     project_color_note: შესვლის და ლოგოს ფონი
     project_logo_note: თეთრი 40×40 SVG/PNG
@@ -1478,12 +1421,12 @@ field_options:
     basemaps_style: Mapbox სტილი
     files_divider_title: ფაილები და მინიატურები
     overrides_divider_title: აპლიკაციის გადაფარვები
-  directus_activity:
+  axis_activity:
     login: შესვლა
     create: შექმნა
     update: განახლება
     delete: წაშლა
-  directus_collections:
+  axis_collections:
     track_activity_revisions: აქტივობის და რევიზიების თვალყურის დევნება
     only_track_activity: მხოლოდ აქტივობის თვალყურის დევნება
     do_not_track_anything: არაფრის თვალყურის დევნება
@@ -1509,7 +1452,7 @@ field_options:
     preview_divider: გადახედვა
     content_versioning_divider: კონტენტის ვერსიების კონტროლი
     enable_versioning: ვერსიების კონტროლის ჩართვა
-  directus_files:
+  axis_files:
     title: უნიკალური სათაური...
     description: არჩევითი აღწერა...
     location: არჩევითი მდებარეობა...
@@ -1517,13 +1460,13 @@ field_options:
     focal_point_divider: ფოკუსური წერტილი
     filename_disk: სახელი დისკის საცავში...
     filename_download: სახელი გადმოწერისას...
-  directus_policies:
+  axis_policies:
     name: უნიკალური სახელი ამ პოლიტიკისთვის...
     description: ამ პოლიტიკის აღწერა...
     ip_access: დაამატეთ დაშვებული IP მისამართები, IP დიაპაზონები და CIDR ბლოკები. დატოვეთ ცარიელი ყველას დასაშვებად...
     enforce_tfa: ორფაქტორიანი ავთენტიფიკაციის მოთხოვნა
     assigned_to: მინიჭებულია
-  directus_roles:
+  axis_roles:
     name: უნიკალური სახელი ამ როლისთვის...
     description: ამ როლის აღწერა...
     fields:
@@ -1536,7 +1479,7 @@ field_options:
     children_note: ჩადგმული შვილობილი როლები, რომლებიც მემკვიდრეობით იღებენ ამ როლის უფლებებს
     collections_name: კოლექციები
     collections_addLabel: კოლექციის დამატება...
-  directus_users:
+  axis_users:
     preferences_divider: მომხმარებლის პარამეტრები
     dropdown_auto: ავტომატური (სისტემის მიხედვით)
     dropdown_light: ნათელი რეჟიმი
@@ -1548,19 +1491,6 @@ field_options:
     status_dropdown_suspended: შეჩერებული
     status_dropdown_archived: დაარქივებული
     token: შეიყვანეთ უსაფრთხო წვდომის ტოკენი...
-  directus_webhooks:
-    status_options_active: აქტიური
-    status_options_inactive: არააქტიური
-    data_label: მოვლენის მონაცემების გაგზავნა
-    triggers_divider: ტრიგერები
-    actions_create: შექმნა
-    actions_update: განახლება
-    actions_delete: წაშლა
-    actions_login: შესვლა
-    headers:
-      header: თავსართი
-      value: მნიშვნელობა
-      add: თავსართის დამატება
 no_fields_in_collection: '"{collection}"-ში ველები ჯერ არ არის'
 no_value: მნიშვნელობა არ არის
 do_nothing: არაფრის გაკეთება
@@ -1582,11 +1512,32 @@ live_preview:
   new_window: ახალ ფანჯარაში გახსნა
   close_window: გაყოფილ ხედში გახსნა
   toggle_3d: 3D-ს გადართვა
+  display_options: ჩვენების ოფციები
 shares: გაზიარებები
 unlimited_usage: შეუზღუდავი გამოყენება
 uses_left: გამოყენება არ დარჩა | ერთი გამოყენება დარჩა | {n} გამოყენება დარჩა
 no_shares: საჩვენებელი გაზიარებები არ არის
 new_share: ახალი გაზიარება
+ai:
+  input: შეყვანა
+  unknown: უცნობი
+  items: ჩანაწერები
+  content: კონტენტი
+  settings: პარამეტრები
+  tool_approval:
+    disabled: გამორთულია
+  ask_user_submit: გაგზავნა
+  ask_user_next: შემდეგი
+ai_tools:
+  items: ჩანაწერები
+  files: ფაილები
+  folders: საქაღალდეები
+  flows: ნაკადები
+  trigger-flow: Flow-ს გაშვება
+  operations: ოპერაციები
+  schema: სქემა
+  collections: კოლექციები
+  fields: ველები
 mcp_prompts_collection_schema:
   messages_role_user: მომხმარებელი
 expired: ვადაგასული
@@ -1623,7 +1574,6 @@ editing_role: '{role} როლი'
 editing_policy: '{policy} პოლიტიკა'
 no_permissions: უფლებები არ არის
 permission_add_collection: კოლექციის დამატება
-creating_webhook: ვებჰუკის შექმნა
 default_label: ნაგულისხმევი
 delete_label: წაშლა
 delete_are_you_sure: >-
@@ -1756,8 +1706,10 @@ interfaces:
     all_opened: ყველა გახსნილია
     accordion_mode: აკორდეონის რეჟიმი
     max_one_section_open: მაქს. 1 სექცია ღია
+  group-tabs:
+    fill_width: სიგანის შევსება
   presentation-links:
-    links: ბმულები
+    presentation-links: ღილაკები
     style: სტილი
     primary: პირველადი
     link: ბმულები
@@ -2071,7 +2023,6 @@ interfaces:
     value_securely_saved: მნიშვნელობა უსაფრთხოდ შეინახა
     generate: ტოკენის გენერირება
     regenerate: ტოკენის ხელახლა გენერირება
-    generate_success_copy: აუცილებლად შექმენით სარეზერვო ასლი და დააკოპირეთ ზემოთ მოცემული ტოკენი. უსაფრთხოების მიზნით, თქვენ ვეღარ შეძლებთ ტოკენის ნახვას შენახვისა და ამ გვერდიდან გასვლის შემდეგ.
     remove_token: ტოკენის წაშლა
   system-raw-editor:
     system-raw-editor: პირველადი რედაქტორი
@@ -2079,6 +2030,9 @@ interfaces:
   input-password:
     input-password: პაროლის შეყვანა
     description: პაროლის შეყვანა მნიშვნელობის დამალვის გადამრთველით
+  header:
+    header: სათაური
+    links: ბმულები
 displays:
   translations:
     translations: თარგმანები
@@ -2387,11 +2341,9 @@ triggers:
 a_flow_uuid: აირჩიეთ გასააქტიურებელი Flow...
 any_string_or_json: ნებისმიერი სტრიქონი ან JSON...
 item_payload_placeholder: ეს არის JSON, რომელიც გამოიყენება ჩანაწერის ველების მნიშვნელობების განახლებისთვის...
-operation_variables_note: შეგიძლიათ წვდომა იქონიოთ flow-ს მონაცემებზე ისეთი ცვლადებით, როგორიცაა **{'}{'}$last{'}{'}**, **{'}{'}$trigger{'}{'}** და **{'}{'}$accountability{'}{'}**, ან მიუთითოთ წინა ოპერაციებზე **{'}{'}operation_key{'}{'}**-ის გამოყენებით.
 operations:
   condition:
     name: პირობა
-    description: წარმართეთ flow-ს ლოგიკა If / Else-ის მიხედვით
   exec:
     name: სკრიპტის გაშვება
     description: შეასრულეთ ნებისმიერი კოდი payload-ის შესაცვლელად
@@ -2482,7 +2434,6 @@ operations:
     description: შეცვალეთ Flow-ს JSON payload-ი
   trigger:
     name: Flow-ს გაშვება
-    description: გადაეცით ეს მონაცემები სხვა flow-ს
     flows: Flow-ები
     flow: Flow
     data: მონაცემები
@@ -2537,3 +2488,4 @@ percent: პროცენტი
 show_password: პაროლის ჩვენება
 hide_password: პაროლის დამალვა
 accepted: დათანხმება
+set_to_now: ახლანდელ დროზე დაყენება

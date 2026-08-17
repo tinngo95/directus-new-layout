@@ -1,9 +1,9 @@
-import api from '@/api';
 import { appAccessMinimalPermissions } from '@directus/system-data';
-import { unexpectedError } from '@/utils/unexpected-error';
 import type { Ref } from 'vue';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import api from '@/api';
+import { unexpectedError } from '@/utils/unexpected-error';
 
 export interface UseSaveOptions {
 	name: Ref<string | null>;
@@ -40,7 +40,7 @@ export function useSave({ name, adminAccess, appAccess }: UseSaveOptions) {
 				);
 			}
 
-			router.push(`/settings/policies/${policyResponse.data.data.id}`);
+			router.push({ name: 'settings-policies-item', params: { primaryKey: policyResponse.data.data.id } });
 		} catch (error) {
 			unexpectedError(error);
 		} finally {

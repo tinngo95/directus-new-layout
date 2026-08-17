@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
 import { isEmpty } from 'lodash';
-import { usePermissions } from '@/composables/use-permissions';
-import { type DisplayItem } from '@/composables/use-relation-multiple';
-import { type RelationM2M } from '@/composables/use-relation-m2m';
+import { computed, nextTick, ref, watch } from 'vue';
 import LanguageSelect from './language-select.vue';
+import VDivider from '@/components/v-divider.vue';
+import VForm from '@/components/v-form/v-form.vue';
+import VIcon from '@/components/v-icon/v-icon.vue';
+import VRemove from '@/components/v-remove.vue';
+import { usePermissions } from '@/composables/use-permissions';
+import { type RelationM2M } from '@/composables/use-relation-m2m';
+import { type DisplayItem } from '@/composables/use-relation-multiple';
 
 const {
 	languageOptions,
@@ -64,6 +68,15 @@ const {
 	itemPrimaryKey,
 	itemNew,
 );
+
+// Unmount the form when fields or lang change to avoid WYSIWYG crashing while Vue manipulates the DOM.
+const formReady = ref(true);
+
+watch([fields, lang], async () => {
+	formReady.value = false;
+	await nextTick();
+	formReady.value = true;
+});
 
 const activatorDisabled = computed(() => {
 	return (
@@ -134,11 +147,18 @@ function onToggleDelete(item: DisplayItem, itemInitial?: DisplayItem) {
 
 <template>
 	<div :class="{ secondary }">
-		<language-select v-model="lang" :items="languageOptions" :danger="item?.$type === 'deleted'" :secondary>
+		<LanguageSelect
+			v-model="lang"
+			:items="languageOptions"
+			:danger="item?.$type === 'deleted'"
+			:secondary
+			:disabled="disabled"
+			:non-editable
+		>
 			<template #prepend>
 				<span v-if="loading" class="activator-loading-placeholder" />
 
-				<transition
+				<Transition
 					v-else
 					:name="transition ? (item ? 'rotate-in' : 'rotate-out') : null"
 					:duration="transition ? null : 0"
@@ -146,9 +166,9 @@ function onToggleDelete(item: DisplayItem, itemInitial?: DisplayItem) {
 					@after-leave="onTransitionEnd"
 					@leave-cancelled="onTransitionEnd"
 				>
-					<v-icon v-if="item" name="translate" :disabled="activatorDisabled" />
+					<VIcon v-if="item || nonEditable" name="translate" :disabled="activatorDisabled" />
 
-					<v-icon
+					<VIcon
 						v-else
 						v-tooltip="!activatorDisabled ? $t('enable') : null"
 						:class="{ disabled: activatorDisabled }"
@@ -159,11 +179,11 @@ function onToggleDelete(item: DisplayItem, itemInitial?: DisplayItem) {
 						@mousedown="onMousedown"
 						@mouseup="onMouseup"
 					/>
-				</transition>
+				</Transition>
 			</template>
 
 			<template #controls="{ active, toggle }">
-				<v-remove
+				<VRemove
 					v-if="item && !(nonEditable && item.$type !== 'deleted')"
 					:class="{ disabled: activatorDisabled }"
 					:disabled="activatorDisabled"
@@ -176,13 +196,13 @@ function onToggleDelete(item: DisplayItem, itemInitial?: DisplayItem) {
 
 				<slot name="split-view" :active :toggle />
 			</template>
-		</language-select>
+		</LanguageSelect>
 
-		<v-form
-			v-if="selectedLanguage"
+		<VForm
+			v-if="selectedLanguage && formReady"
 			:key="selectedLanguage.value"
 			:primary-key="itemPrimaryKey ?? '+'"
-			:class="{ unselected: !item }"
+			:class="{ unselected: !item, disabled }"
 			:disabled="disabled || !saveAllowed || item?.$type === 'deleted'"
 			:non-editable
 			:loading="loading"
@@ -196,13 +216,13 @@ function onToggleDelete(item: DisplayItem, itemInitial?: DisplayItem) {
 			@update:model-value="updateValue($event, lang)"
 		/>
 
-		<v-divider />
+		<VDivider />
 	</div>
 </template>
 
 <style lang="scss" scoped>
 .activator-loading-placeholder {
-	--size: 24px;
+	--size: 1.375rem;
 
 	display: inline-block;
 	inline-size: var(--size);
@@ -214,13 +234,13 @@ function onToggleDelete(item: DisplayItem, itemInitial?: DisplayItem) {
 }
 
 .v-form {
-	--theme--form--row-gap: 32px;
+	--theme--form--row-gap: 1.8125rem;
 	--v-chip-color: var(--theme--primary);
 	--v-chip-background-color: var(--theme--primary-background);
 
-	margin-block-start: 32px;
+	margin-block-start: 1.8125rem;
 
-	&.unselected {
+	&.unselected:not(.disabled) {
 		opacity: 0.5;
 
 		&:hover,

@@ -129,7 +129,6 @@ create_role: צור תפקיד
 create_user: צור משתמש
 message: הודעה
 delete_panel: מחיקת לוח
-create_webhook: צור Webhook
 create_custom_translation: יצירת תרגומים
 edit_custom_translation: עריכת תרגומים
 no_custom_translations: חסרים תרגומים
@@ -268,6 +267,7 @@ paste_raw_value_fail: ההדבקה נכשלה
 clear_value: נקה שדות
 notifications: התראות
 title: כותרת
+subtitle: כותרת משנית
 revision_delta_deleted: נמחק
 leave_comment: השאר תגובה...
 post_comment_success: תגובה פורסמה
@@ -373,7 +373,7 @@ settings_translations: תרגומים
 source_registry: חנות
 collection: מאגר
 fields:
-  directus_activity:
+  axis_activity:
     item: מפתח ראשי
     action: פעולה
     collection: מאגר
@@ -381,10 +381,10 @@ fields:
     user: מבצע פעולה
     comment: הערה
     ip: '‏כתובת IP'
-  directus_collections:
+  axis_collections:
     collection: מאגר
     note: הערה
-  directus_files:
+  axis_files:
     title: כותרת
     description: תיאור
     tags: תגיות
@@ -397,7 +397,7 @@ fields:
     width: רוחב
     height: גובה
     duration: משך זמן
-  directus_users:
+  axis_users:
     first_name: שם פרטי
     last_name: שם משפחה
     email: דוא"ל
@@ -412,42 +412,47 @@ fields:
     status: סטטוס
     status_active: פעיל
     role: תפקיד
-  directus_settings:
+  axis_settings:
     module_bar: סרגל מודולים
-  directus_shares:
+  axis_shares:
     role: תפקיד
     password: סיסמה
-  directus_fields:
+  axis_fields:
     note: הערה
     translation: תרגומי שמות שדות
-  directus_roles:
+  axis_roles:
     name: שם תפקיד
     description: תיאור
-  directus_policies:
+  axis_policies:
     description: תיאור
-  directus_webhooks:
-    status: סטטוס
 field_options:
-  directus_activity:
+  axis_activity:
     create: צור
-  directus_collections:
+  axis_collections:
     language: שפה
     archive_divider: ארכיון
-  directus_users:
+  axis_users:
     status_dropdown_active: פעיל
-  directus_webhooks:
-    status_options_active: פעיל
-    status_options_inactive: לא פעיל
-    actions_create: צור
 comment: הערה
 live_preview:
   new_window: פתח בחלון חדש
+ai:
+  unknown: לא ידוע
+  tool_approval:
+    disabled: מושבת
+  ask_user_next: המשך
+ai_tools:
+  files: קבצים
+  folders: תיקיות
+  operations: תהליכים
 description: תיאור
 email: דוא"ל
 password: סיסמה
 interfaces:
   filter:
     any: כל
+  group-tabs:
+    fill_width: עמוד מלא
   presentation-links:
     primary: ראשי
   system-collection:
@@ -494,10 +499,15 @@ layouts:
   calendar:
     calendar: לוח שנה
 both: שניהם
+triggers:
+  webhook:
+    method: פונקציה
 operations:
   log:
     message: הודעה
   notification:
     message: הודעה
     subject: נושא
+  request:
+    method: פונקציה
 standard: סטנדרטי

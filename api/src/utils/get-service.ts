@@ -5,6 +5,9 @@ import {
 	ActivityService,
 	CommentsService,
 	DashboardsService,
+	DeploymentProjectsService,
+	DeploymentRunsService,
+	DeploymentService,
 	FilesService,
 	FlowsService,
 	FoldersService,
@@ -22,7 +25,6 @@ import {
 	TranslationsService,
 	UsersService,
 	VersionsService,
-	WebhooksService,
 } from '../services/index.js';
 
 /**
@@ -71,8 +73,12 @@ export function getService(collection: string, opts: AbstractServiceOptions): It
 			return new UsersService(opts);
 		case 'axis_versions':
 			return new VersionsService(opts);
-		case 'axis_webhooks':
-			return new WebhooksService(opts);
+		case 'axis_deployments':
+			return new DeploymentService(opts);
+		case 'axis_deployment_projects':
+			return new DeploymentProjectsService(opts);
+		case 'axis_deployment_runs':
+			return new DeploymentRunsService(opts);
 		default:
 			// Deny usage of other system collections via ItemsService
 			if (collection.startsWith('axis_')) throw new ForbiddenError();

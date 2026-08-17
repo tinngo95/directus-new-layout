@@ -138,7 +138,6 @@ create_policy: Erstelle Richtlinie
 create_user: Benutzer erstellen
 message: Nachricht
 delete_panel: Panel löschen
-create_webhook: Webhook erstellen
 create_custom_translation: Benutzerdefinierte Übersetzung erstellen
 edit_custom_translation: Benutzerdefinierte Übersetzung bearbeiten
 no_custom_translations: Keine benutzerdefinierten Übersetzungen
@@ -346,9 +345,9 @@ geometry:
 theme_auto: Automatisch (Systemeinstellung folgen)
 theme_light: Heller Modus
 theme_dark: Dunkler Modus
-theme_directus_default: Directus Standard
-theme_directus_minimal: Directus Minimal
-theme_directus_colormatch: Directus Farbabstimmung
+theme_axis_default: Directus Standard
+theme_axis_minimal: Directus Minimal
+theme_axis_colormatch: Directus Farbabstimmung
 not_available_for_type: Nicht verfügbar für diesen Typ
 create_translations: Übersetzungen erstellen
 auto_refresh: Auto-Aktualisierung
@@ -445,6 +444,7 @@ confirm_revert_body: Dadurch wird das Element auf den ausgewählten Zustand zur�
 display: Anzeige
 settings_update_success: Einstellungen aktualisiert
 title: Titel
+subtitle: Untertitel
 revision_delta_created: Erstellt
 revision_delta_created_externally: Extern erstellt
 revision_delta_updated: '1 Feld aktualisiert | {count} Felder aktualisiert'
@@ -471,6 +471,8 @@ related_collection: Verknüpfte Sammlung
 related_collections: Verwandte Sammlungen
 translations_collection: Übersetzungs-Sammlung
 languages_collection: Sprachen-Sammlung
+translations_preview_collections: Sammlungen
+translations_preview_fields: Felder
 import_data_input_placeholder: CSV oder JSON...
 import_data_button: Import starten
 import_data_indeterminate: Importiere Daten...
@@ -636,12 +638,6 @@ file_count: 'Keine Dateien | Eine Datei | {count} Dateien'
 no_files_copy: Keine Dateien vorhanden.
 user_count: 'Keine Benutzer | Ein Benutzer | {count} Benutzer'
 no_users_copy: Es gibt noch keine Benutzer in dieser Rolle.
-webhooks_count: 'Keine Webhooks | Ein Webhook | {count} Webhooks'
-webhooks_deprecation_notice: |
-  Webhooks sind veraltet und ihre weitere Nutzung wird nicht empfohlen.
-
-  Bitte benutze stattdessen **Flows** mit der [Webhook / Request URL Operation](https://docs.directus.io/app/flows/operations.html#webhook-request-url).
-no_webhooks_copy: Es wurden noch keine Webhooks konfiguriert.
 no_notifications: Keine Benachrichtigungen
 no_notifications_copy: Du bist auf dem neusten Stand!
 activity_log: Aktivitätsprotokoll
@@ -652,7 +648,6 @@ no_collections: Keine Sammlungen
 create_collection: Sammlung erstellen
 no_collections_copy_admin: Keine Sammlungen vorhanden. Auf die untenstehende Schaltfläche klicken, um loszulegen.
 no_collections_copy: Keine Sammlungen vorhanden. Bitte Systemadministrator kontaktieren.
-relationship_not_setup: Die relationale Beziehung wurde nicht korrekt konfiguriert
 no_singleton_relations: Relationen zu Singletons werden nicht unterstützt
 display_template_not_setup: Die Anzeige-Vorlage ist falsch konfiguriert
 collection_field_not_setup: Das Sammlungsfeld ist falsch konfiguriert
@@ -672,7 +667,6 @@ action: Aktion
 ip_address: IP Adresse
 user_agent: Benutzer-Agent
 origin: Ursprung
-webhooks: Webhooks
 decimals: Dezimalstellen
 value_decimals: Wert Dezimalstellen
 min_value: Minimalwert
@@ -756,7 +750,6 @@ errors:
   VALUE_OUT_OF_RANGE: Wert ist außerhalb des gültigen Bereichs
   VALUE_TOO_LONG: Wert ist zu lang
 security: Sicherheit
-value_hashed: Wert sicher gehashed
 bookmark_name: Name des Lesezeichens...
 create_bookmark: Lesezeichen erstellen
 edit_bookmark: Lesezeichen bearbeiten
@@ -772,7 +765,6 @@ unexpected_error_copy: Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen 
 copy_details: Details kopieren
 no_app_access: Kein App-Zugriff
 no_app_access_copy: Dieser Benutzer darf die Admin-App nicht verwenden.
-password_reset_sent: Wenn Sie ein Konto haben, haben wir Ihnen einen sicheren Link zum Zurücksetzen Ihres Passworts gesendet
 password_reset_successful: Das Passwort wurde erfolgreich zurückgesetzt
 back: Zurück
 filter: Filter
@@ -932,10 +924,8 @@ label: Label
 flows: Flows
 flow: Flow
 select_a_flow: Flow auswählen
-run_flow_confirm: Sind Sie sicher, dass Sie diesen Flow ausführen wollen?
 run_flow_on_current_collection: Flow in der aktuellen Sammlung ausführen
 run_flow_on_current: Flow beim aktuellen Element ausführen
-run_flow_on_current_edited_confirm: Dieses Element kann durch diesen Flow aktualisiert werden, bist du dir sicher, dass du es ausführen möchtest?
 run_flow_on_selected: Zuerst eine oder mehrere Elemente auswählen | Flow für 1 ausgewähltes Element ausführen | Flow für {n} ausgewählte Elemente ausführen
 run_flow: Flow ausführen
 trigger_flow_success: Flow "{flow}" wurde erfolgreich ausgeführt
@@ -978,6 +968,15 @@ operation_handle_reject: 'Ablehnen: Zum Hinzufügen klicken oder für Reroute zi
 visual_editor: Visueller Editor
 toggle_navigation: Navigation umschalten
 insights: Einblicke
+deployment:
+  provider:
+    settings:
+      delete_confirm: Diese Aktion kann nicht rückgängig gemacht werden. Sind Sie sicher, dass Sie fortfahren möchten?
+    run:
+      cancel_confirm: Diese Aktion kann nicht rückgängig gemacht werden. Sind Sie sicher, dass Sie fortfahren möchten?
+      log_all: Alle Log-Levels
+  target_value:
+    preview: Vorschau
 dashboard: Dashboard
 panel: Panel
 panel_options: Panel-Optionen
@@ -1124,7 +1123,6 @@ settings_roles: Benutzerrollen
 settings_permissions: Zugangsrichtlinien
 settings_project: Einstellungen
 settings_appearance: Erscheinung
-settings_webhooks: Webhooks
 settings_flows: Flows
 settings_system_logs: Systemprotokolle
 settings_presets: Lesezeichen
@@ -1152,48 +1150,6 @@ discard_changes_copy: Möchten Sie wirklich alle Änderungen verwerfen?
 show_x_axis: X-Achse anzeigen
 show_y_axis: Y-Achse anzeigen
 keep_editing: Weiter bearbeiten
-page_help_collections_overview: '**Sammlungsübersicht** — Liste aller Sammlungen, auf die Sie Zugriff haben.'
-page_help_collections_collection: >-
-  **Elemente durchstöbern** — Auflistung aller Elemente in {collection}, auf welche Sie Zugriff haben. Passen Sie Layout, Filter und Sortierung an und speichern Sie diese Konfiguration bei Bedarf als Lesezeichen für einen schnelleren Zugriff ab.
-page_help_collections_item: >-
-  **Elementdetails** — Ein Formular zum Betrachten und Verwalten dieses Elements. Diese Sidebar enthält auch einen vollständigen Verlauf von Revisionen und eingebetteten Kommentaren.
-page_help_activity_collection: >-
-  **Aktivität durchstöbern** — Eine umfassende Auflistung aller System- und Inhaltstätigkeiten Ihres Benutzers.
-page_help_docs_global: >-
-  **Dokumentationsübersicht** — Dokumentation, die speziell auf die Version und das Schema dieses Projekts zugeschnitten ist.
-page_help_files_collection: >-
-  **Datei-Bibliothek** — Auflistung aller Dateien, welche in dieses Projekt hochgeladen wurden. Passen Sie Ansicht, Filter und Sortierung an und speichern Sie diese Konfigurationen bei Bedarf als Lesezeichen für einen schnelleren Zugriff ab.
-page_help_files_item: >-
-  **Datei-Details** — Ein Formular zur Verwaltung von Metadaten, zur Bearbeitung der ursprünglichen Datei und zur Aktualisierung der Zugriffseinstellungen.
-page_help_settings_project: "**Einstellungen** — Die globalen Konfigurationsoptionen Ihres Projekts."
-page_help_settings_appearance: "**Erscheinung** — Aussehen und Design-Optionen des Projekts."
-page_help_settings_extensions: '**Erweiterungen** — Die Erweiterungen, welche in dem Projekt installiert sind.'
-page_help_settings_datamodel_collections: >-
-  **Datenmodell: Sammlungen** — Listet alle verfügbaren Sammlungen auf. Dazu gehören sichtbare, ausgeblendete und Systemsammlungen sowie nicht verwaltete Datenbanktabellen, die hinzugefügt werden können.
-page_help_settings_datamodel_fields: >-
-  **Datenmodell: Sammlung** — Ein Formular zur Verwaltung dieser Sammlung und ihrer Felder.
-page_help_settings_system_logs: '**Systemprotokolle** — Greifen Sie auf einen Live-Stream der Systemprotokolle zu.'
-page_help_settings_policies_collection: '**Richtlinien durchstöbern** — Auflistung aller Richtlinien innerhalb des Projekts.'
-page_help_settings_roles_collection: '**Rollen durchstöbern** — Auflistung aller Benutzerrollen innerhalb des Projekts.'
-page_help_settings_roles_item: "**Rollen-Detail** — Berechtigungen und andere Einstellungen einer Rolle verwalten."
-page_help_settings_presets_collection: >-
-  **Vorlagen durchstöbern** — Auflistung aller Vorlagen im Projekt, einschließlich: Benutzer, Rolle, globale Lesezeichen, sowie Standardansichten.
-page_help_settings_presets_item: >-
-  **Vorlagen-Details** — Ein Formular zur Verwaltung von Lesezeichen und Vorlagen für Sammlungen.
-page_help_settings_webhooks_collection: '**Webhooks durchstöbern** — Auflistung aller Webhooks innerhalb des Projektes.'
-page_help_settings_webhooks_item: '**Webhook-Detail** — Ein Formular zum Erstellen und Verwalten von Webhooks.'
-page_help_settings_flows_collection: '**Flows durchstöbern** — Auflistung aller Flows innerhalb des Projektes.'
-page_help_settings_flows_item: '**Flow Details** — Verwaltung einer oder mehrerer Operationen.'
-page_help_settings_translations_collection: '**Benutzerdefinierte Übersetzungen durchstöbern** — Auflistung aller benutzerdefinierten Übersetzungen innerhalb des Projektes.'
-page_help_settings_translations_item: '**Detailansicht Benutzerdefinierte Übersetzungen** — Ein Formular zum Betrachten und Verwalten dieser Übersetzung.'
-page_help_users_collection: '**Benutzerverzeichnis** — Auflistung aller Benutzer in diesem Projekt.'
-page_help_users_item: >-
-  **Benutzer-Detail** — Kontoinformationen verwalten oder Details anderer Benutzer anzeigen.
-page_help_insights_overview: '**Einblicke** — Liste der Dashboards, auf welche Sie Zugriff haben.'
-page_help_insights_dashboard: '**Dashboard** — Arbeitsbereich für die Verwaltung von einer oder mehreren Panels'
-page_help_marketplace_account: '**Benutzerkonto** — Herausgeber oder Betreuer einer veröffentlichten Erweiterung.'
-page_help_marketplace_registry: '**Registry** — Im Directus Marketplace verfügbare Erweiterungen.'
-page_help_marketplace_extension: '**Erweiterung** — Erweiterung im Directus Marketplace.'
 activity_feed: Aktivitätenverlauf
 add_new: Neu erstellen
 create_new: Neu anlegen
@@ -1221,36 +1177,34 @@ content: Inhalt
 singleton: Singleton
 singleton_label: Als einzelnes Objekt behandeln
 system_fields_locked: Systemfelder sind gesperrt und können nicht bearbeitet werden
-directus_collection:
-  directus_access: Richtlinien-Zuweisungen
-  directus_activity: Verantwortungsprotokoll für alle Ereignisse
-  directus_collections: Weitere Konfiguration und Metadaten
-  directus_comments: Kommentare für Elemente
-  directus_dashboards: Dashboards innerhalb des Moduls "Einblicke"
-  directus_fields: Weitere Felder und Metadaten
-  directus_files: Metadaten für alle verwalteten Dateien
-  directus_flows: Automation Flows
-  directus_folders: Stellt virtuelle Verzeichnisse für Dateien bereit
-  directus_migrations: Welche Version der Datenbank verwenden Sie
-  directus_notifications: Benachrichtigungen an Benutzer gesendet
-  directus_operations: In Flows ausgeführte Operationen
-  directus_panels: Individuelle Panels in Einblicke-Dashboards
-  directus_permissions: Zugriffsrechte für jede Richtlinie
-  directus_policies: Zugriffskontrollrichtlinien
-  directus_presets: Vorlagen für Sammlung und Lesezeichen
-  directus_relations: Relationen und Metadaten
-  directus_revisions: Speicherabzug für alle Aktivitäten
-  directus_roles: Berechtigungsgruppen für Systembenutzer
-  directus_sessions: Sitzungsinformation
-  directus_settings: Projekt-Konfiguration
-  directus_shares: Verfolgen von extern freigegebenen Elementen
-  directus_users: Systembenutzer für die Plattform
-  directus_webhooks: Konfiguration für ereignisbasierte HTTP-Anfragen
-  directus_translations: Benutzerdefinierte Übersetzungen
-  directus_versions: Versionierung für Elemente
-  directus_extensions: Konfiguration der Erweiterungen
+axis_collection:
+  axis_access: Richtlinien-Zuweisungen
+  axis_activity: Verantwortungsprotokoll für alle Ereignisse
+  axis_collections: Weitere Konfiguration und Metadaten
+  axis_comments: Kommentare für Elemente
+  axis_dashboards: Dashboards innerhalb des Moduls "Einblicke"
+  axis_fields: Weitere Felder und Metadaten
+  axis_files: Metadaten für alle verwalteten Dateien
+  axis_folders: Stellt virtuelle Verzeichnisse für Dateien bereit
+  axis_migrations: Welche Version der Datenbank verwenden Sie
+  axis_notifications: Benachrichtigungen an Benutzer gesendet
+  axis_operations: In Flows ausgeführte Operationen
+  axis_panels: Individuelle Panels in Einblicke-Dashboards
+  axis_permissions: Zugriffsrechte für jede Richtlinie
+  axis_policies: Zugriffskontrollrichtlinien
+  axis_presets: Vorlagen für Sammlung und Lesezeichen
+  axis_relations: Relationen und Metadaten
+  axis_revisions: Speicherabzug für alle Aktivitäten
+  axis_roles: Berechtigungsgruppen für Systembenutzer
+  axis_sessions: Sitzungsinformation
+  axis_settings: Projekt-Konfiguration
+  axis_shares: Verfolgen von extern freigegebenen Elementen
+  axis_users: Systembenutzer für die Plattform
+  axis_translations: Benutzerdefinierte Übersetzungen
+  axis_versions: Versionierung für Elemente
+  axis_extensions: Konfiguration der Erweiterungen
 fields:
-  directus_activity:
+  axis_activity:
     item: Item-Primärschlüssel
     action: Aktion
     collection: Sammlung
@@ -1261,7 +1215,7 @@ fields:
     origin: Ursprung
     ip: IP Adresse
     revisions: Revisionen
-  directus_collections:
+  axis_collections:
     collection: Sammlung
     icon: Symbol
     note: Notiz
@@ -1278,7 +1232,7 @@ fields:
     versioning: Versionierung
     archive_field: Archivfeld
     item_duplication_fields: Vervielfältigungsfelder
-  directus_files:
+  axis_files:
     $thumbnail: Miniaturansicht
     title: Titel
     description: Beschreibung
@@ -1304,7 +1258,7 @@ fields:
     duration: Dauer
     focal_point_x: X-Koordinate
     focal_point_y: Y-Koordinate
-  directus_users:
+  axis_users:
     first_name: Vorname
     last_name: Nachname
     email: E-Mail
@@ -1337,7 +1291,7 @@ fields:
     theme_dark: Dunkles Theme
     theme_light_overrides: Anpassung des hellen Themes
     theme_dark_overrides: Anpassung des dunklen Themes
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1393,7 +1347,8 @@ fields:
     public_registration_email_filter_note: Nur E-Mail-Adressen, welche diesem Filter entsprechen, können sich registrieren.
     public_registration_verify_email: E-Mail-Adresse bestätigen
     public_registration_verify_email_note: Sendet eine E-Mail an den registrierenden Benutzer mit einem Bestätigungslink, welcher zuerst angeklickt werden muss, bevor man sich anmelden kann.
-  directus_shares:
+    ai_header_name: Header
+  axis_shares:
     name: Name
     role: Rolle
     password: Passwort
@@ -1401,7 +1356,7 @@ fields:
     date_end: Enddatum
     max_uses: Max. Verwendungen
     times_used: Anzahl der Nutzungen
-  directus_fields:
+  axis_fields:
     collection: Sammlungsname
     icon: Sammlungsicon
     note: Notiz
@@ -1409,34 +1364,22 @@ fields:
     singleton: Singleton
     translation: Feldnamen-Übersetzungen
     display_template: Vorlage
-  directus_roles:
+  axis_roles:
     name: Rollenname
     icon: Rollen-Symbol
     description: Beschreibung
     users: Benutzer in Rolle
     parent: Übergeordnete Rolle
     children: Untergeordnete Rollen
-  directus_policies:
+  axis_policies:
     name: Richtlinienname
     description: Beschreibung
     app_access: App-Zugriff
     admin_access: Admin-Zugriff
     ip_access: IP-Zugriff
     enforce_tfa: 2FA erzwingen
-  directus_webhooks:
-    name: Name
-    method: Methode
-    status: Status
-    data: Daten
-    header: Header
-    value: Wert
-    headers: Request-Headers
-    data_label: Ereignisdaten senden
-    triggers: Auslöser
-    actions: Aktionen
-    collections: Sammlungen
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: Mein Projekt...
     project_color_note: Login & Logo Hintergrund
     project_logo_note: Weiß 40×40 SVG/PNG
@@ -1466,12 +1409,12 @@ field_options:
     basemaps_style: Mapbox-Stil
     files_divider_title: Dateien & Vorschaubilder
     overrides_divider_title: App-Überschreibungen
-  directus_activity:
+  axis_activity:
     login: Login
     create: Erstellen
     update: Aktualisieren
     delete: Löschen
-  directus_collections:
+  axis_collections:
     track_activity_revisions: Verfolge Aktivitäten und Änderungen
     only_track_activity: Nur Aktivitäten verfolgen
     do_not_track_anything: Nichts verfolgen
@@ -1497,7 +1440,7 @@ field_options:
     preview_divider: Vorschau
     content_versioning_divider: Inhalts-Versionierung
     enable_versioning: Versionierung aktivieren
-  directus_files:
+  axis_files:
     title: Ein einzigartiger Titel...
     description: Eine optionale Beschreibung...
     location: Eine optionale Position...
@@ -1505,13 +1448,13 @@ field_options:
     focal_point_divider: Fokuspunkt
     filename_disk: Name auf Festplatte...
     filename_download: Name während des Downloads...
-  directus_policies:
+  axis_policies:
     name: Ein eindeutiger Name für diese Richtlinie...
     description: Eine Beschreibung dieser Richtlinie...
     ip_access: Erlaubte IP-Adressen, IP-Bereiche und CIDR-Blöcke hinzufügen. Leer lassen, um alle zuzulassen...
     enforce_tfa: Zwei-Faktor-Authentifizierung erzwingen
     assigned_to: Zugewiesen an
-  directus_roles:
+  axis_roles:
     name: Der einzigartige Name für diese Rolle...
     description: Eine Beschreibung von dieser Rolle...
     fields:
@@ -1524,7 +1467,7 @@ field_options:
     children_note: Verschachtelte untergeordnete Rollen, welche die Rechte dieser Rolle erben
     collections_name: Sammlungen
     collections_addLabel: Sammlung hinzufügen...
-  directus_users:
+  axis_users:
     preferences_divider: Benutzereinstellungen
     dropdown_auto: Automatisch (Systemeinstellung verwenden)
     dropdown_light: Heller Modus
@@ -1536,19 +1479,6 @@ field_options:
     status_dropdown_suspended: Gesperrt
     status_dropdown_archived: Archiviert
     token: Einen sicheren Zugangs-Token eingeben...
-  directus_webhooks:
-    status_options_active: Aktiv
-    status_options_inactive: Inaktiv
-    data_label: Ereignisdaten senden
-    triggers_divider: Auslöser
-    actions_create: Erstellen
-    actions_update: Aktualisieren
-    actions_delete: Löschen
-    actions_login: Login
-    headers:
-      header: Header
-      value: Wert
-      add: Header hinzufügen
 no_fields_in_collection: 'Es gibt noch keine Felder in "{collection}"'
 no_value: Kein Wert
 do_nothing: Keine Aktion
@@ -1570,11 +1500,32 @@ live_preview:
   new_window: In neuem Fenster öffnen
   close_window: In geteilter Ansicht öffnen
   toggle_3d: 3D umschalten
+  display_options: Anzeige-Optionen
 shares: Freigaben
 unlimited_usage: Unbegrenzte Nutzung
 uses_left: Keine Verwendungen übrig | Eine Verwendung übrig | {n} Verwendungen übrig
 no_shares: Keine Freigaben zum Anzeigen
 new_share: Neue Freigabe
+ai:
+  input: Eingabe
+  unknown: Unbekannt
+  items: Elemente
+  content: Inhalt
+  settings: Einstellungen
+  tool_approval:
+    disabled: Deaktiviert
+  ask_user_submit: Absenden
+  ask_user_next: Weiter
+ai_tools:
+  items: Elemente
+  files: Dateien
+  folders: Ordner
+  flows: Flows
+  trigger-flow: Flow auslösen
+  operations: Operationen
+  schema: Schema
+  collections: Sammlungen
+  fields: Felder
 mcp_prompts_collection_schema:
   messages_role_user: Benutzer
 expired: Abgelaufen
@@ -1611,7 +1562,6 @@ editing_role: '{role} Rolle'
 editing_policy: '{policy} Richtlinie'
 no_permissions: Keine Berechtigungen
 permission_add_collection: Sammlung hinzufügen
-creating_webhook: Webhook erstellen
 default_label: Standard
 delete_label: Löschen
 delete_are_you_sure: >-
@@ -1742,8 +1692,10 @@ interfaces:
     all_opened: Alle geöffnet
     accordion_mode: Akkordeon-Modus
     max_one_section_open: Max. einen Abschnitt öffnen
+  group-tabs:
+    fill_width: Breite füllen
   presentation-links:
-    links: Links
+    presentation-links: Buttons
     style: Stil
     primary: Primär
     link: Links
@@ -2057,7 +2009,6 @@ interfaces:
     value_securely_saved: Wert sicher gespeichert
     generate: Token generieren
     regenerate: Token neu generieren
-    generate_success_copy: Stellen Sie sicher, dass Sie den obige Token sichern und kopieren. Aus Sicherheitsgründen können Sie den Token nach dem Speichern und Navigieren von dieser Seite nicht mehr anzeigen.
     remove_token: Token löschen
   system-raw-editor:
     system-raw-editor: Quelltext-Editor
@@ -2065,6 +2016,9 @@ interfaces:
   input-password:
     input-password: Passwort eingeben
     description: Passwort-Eingabe mit Schalter zum Verstecken des Wertes
+  header:
+    header: Header
+    links: Links
 displays:
   translations:
     translations: Übersetzungen
@@ -2371,11 +2325,9 @@ triggers:
 a_flow_uuid: Auszulösenden Flow auswählen...
 any_string_or_json: Ein String oder JSON...
 item_payload_placeholder: Dies ist der JSON-Wert um die Feldwerte des Elements zu aktualisieren...
-operation_variables_note: Du kannst auf Flow-Daten mit Variablen wie **{'{'}{'{'}$last{'}'}{'}'}**, **{'{'}{'{'}$trigger{'}'}{'}'}** und **{'{'}{'{'}$accountability{'}'}{'}'}**, oder vorherige Operationen mit **{'{'}{'{'}operation_key{'}'}{'}'}**.' referenzieren
 operations:
   condition:
     name: Kondition
-    description: Leiten eines Flows basierend auf If / Else Logik
   exec:
     name: Skript ausführen
     description: Führe beliebigen Code aus, um die Nutzlast zu ändern
@@ -2466,7 +2418,6 @@ operations:
     description: JSON Payload des Flows bearbeiten
   trigger:
     name: Flow auslösen
-    description: Daten an anderen Flow übergeben
     flows: Flows
     flow: Flow
     data: Daten
@@ -2520,3 +2471,4 @@ search_flow: Flow suchen...
 percent: Prozent
 show_password: Passwort anzeigen
 hide_password: Passwort ausblenden
+set_to_now: Auf Jetzt setzen

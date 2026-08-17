@@ -1,17 +1,15 @@
 import { createTestingPinia } from '@pinia/testing';
 import { setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
-
-import { cryptoStub } from '@/__utils__/crypto';
-
-vi.stubGlobal('crypto', cryptoStub);
-
-import { useFieldsStore } from '@/stores/fields';
-import { useRelationsStore } from '@/stores/relations';
-import { useFieldDetailStore } from './index';
 import { setLocalTypeForInterface } from './alterations/global';
 import type { StateUpdates } from './types';
+import { useFieldDetailStore } from './index';
+import { cryptoStub } from '@/__utils__/crypto';
 import { useExtension } from '@/composables/use-extension';
+import { useFieldsStore } from '@/stores/fields';
+import { useRelationsStore } from '@/stores/relations';
+
+vi.stubGlobal('crypto', cryptoStub);
 
 beforeEach(() => {
 	setActivePinia(
@@ -138,8 +136,8 @@ describe('Alterations', () => {
 			expect(fieldDetailStore.editing).toEqual(testValue.field);
 			expect(fieldDetailStore.relations.o2m?.collection).toEqual('collection_a_files');
 			expect(fieldDetailStore.relations.o2m?.field).toEqual('collection_a_id');
-			expect(fieldDetailStore.relations.m2o?.related_collection).toEqual('directus_files');
-			expect(fieldDetailStore.relations.m2o?.field).toEqual('directus_files_id');
+			expect(fieldDetailStore.relations.m2o?.related_collection).toEqual('axis_files');
+			expect(fieldDetailStore.relations.m2o?.field).toEqual('axis_files_id');
 
 			fieldDetailStore.update({ autoGenerateJunctionRelation: false });
 
@@ -155,8 +153,8 @@ describe('Alterations', () => {
 
 			expect(fieldDetailStore.relations.o2m?.collection).toEqual('collection_a_files');
 			expect(fieldDetailStore.relations.o2m?.field).toEqual('collection_a_id');
-			expect(fieldDetailStore.relations.m2o?.related_collection).toEqual('directus_files');
-			expect(fieldDetailStore.relations.m2o?.field).toEqual('directus_files_id');
+			expect(fieldDetailStore.relations.m2o?.related_collection).toEqual('axis_files');
+			expect(fieldDetailStore.relations.m2o?.field).toEqual('axis_files_id');
 		});
 	});
 

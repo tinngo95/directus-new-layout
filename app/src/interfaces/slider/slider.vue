@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import VSlider from '@/components/v-slider.vue';
 
 interface BaseProps {
 	disabled?: boolean;
@@ -34,7 +35,7 @@ defineEmits(['input']);
 </script>
 
 <template>
-	<v-slider
+	<VSlider
 		:model-value="value"
 		:disabled="disabled"
 		:non-editable="nonEditable"
@@ -50,6 +51,6 @@ defineEmits(['input']);
 
 <style lang="scss" scoped>
 .v-slider {
-	margin-block-start: 12px;
+	margin-block-start: 0.6875rem;
 }
 </style>

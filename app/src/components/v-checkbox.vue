@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, useTemplateRef } from 'vue';
 import { useSync } from '@directus/composables';
+import { computed, onMounted, useTemplateRef } from 'vue';
+import VIcon from '@/components/v-icon/v-icon.vue';
 
 interface Props {
 	/** If the `modelValue` is an array of strings, activates the checkbox if the value is inside it */
@@ -120,7 +121,7 @@ function onClickIcon(e: MouseEvent): void {
 		@click.stop="toggleInput"
 	>
 		<div v-if="$slots.prepend" class="prepend"><slot name="prepend" /></div>
-		<v-icon class="checkbox" :name="icon" :disabled :clickable="customValue" @click="onClickIcon" />
+		<VIcon class="checkbox" :name="icon" :disabled :clickable="customValue" @click="onClickIcon" />
 		<span class="label type-text">
 			<slot v-if="!customValue">{{ label }}</slot>
 			<input
@@ -166,7 +167,7 @@ function onClickIcon(e: MouseEvent): void {
 
 	.label:not(:empty) {
 		flex-grow: 1;
-		margin-inline-start: 8px;
+		margin-inline-start: 0.4375rem;
 		transition: color var(--fast) var(--transition);
 		@include mixins.no-wrap;
 
@@ -205,7 +206,7 @@ function onClickIcon(e: MouseEvent): void {
 		position: relative;
 		inline-size: 100%;
 		block-size: var(--theme--form--field--input--height);
-		padding: 10px; // 14 - 4 (border)
+		padding: 0.5625rem; // 14 - 4 (border)
 		background-color: var(--theme--form--field--input--background);
 		border: var(--theme--border-width) solid var(--theme--form--field--input--border-color);
 		border-radius: var(--theme--border-radius);
@@ -271,11 +272,11 @@ function onClickIcon(e: MouseEvent): void {
 	.prepend,
 	.append {
 		display: contents;
-		font-size: 1rem;
+		font-size: 0.8125rem;
 	}
 
 	.append {
-		margin-inline-start: 8px;
+		margin-inline-start: 0.4375rem;
 	}
 }
 </style>

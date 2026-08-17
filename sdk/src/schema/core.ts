@@ -18,7 +18,6 @@ import type { DirectusSettings } from './settings.js';
 import type { DirectusShare } from './share.js';
 import type { DirectusUser } from './user.js';
 import type { DirectusVersion } from './version.js';
-import type { DirectusWebhook } from './webhook.js';
 
 export interface CoreSchema<Schema = any> {
 	axis_activity: DirectusActivity<Schema>[];
@@ -41,5 +40,4 @@ export interface CoreSchema<Schema = any> {
 	axis_shares: DirectusShare<Schema>[];
 	axis_users: DirectusUser<Schema>[];
 	axis_versions: DirectusVersion<Schema>[];
-	axis_webhooks: DirectusWebhook<Schema>[];
 }

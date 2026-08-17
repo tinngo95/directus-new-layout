@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { useInjectRunManualFlow } from '@/composables/use-flows';
-import { unexpectedError } from '@/utils/unexpected-error';
-import { useApi } from '@directus/composables';
-import { PrimaryKey } from '@directus/types';
+import { useSdk } from '@directus/composables';
+import type { Item, PrimaryKey } from '@directus/types';
 import { getEndpoint, getFieldsFromTemplate } from '@directus/utils';
 import { pickBy } from 'lodash';
 import { render } from 'micromustache';
 import { computed, inject, ref, toRefs, watch } from 'vue';
+import VButton from '@/components/v-button.vue';
+import VIcon from '@/components/v-icon/v-icon.vue';
+import { useInjectRunManualFlow } from '@/composables/use-flows';
+import { requestEndpoint } from '@/sdk';
+import { unexpectedError } from '@/utils/unexpected-error';
 
 type Link = {
 	icon: string;
@@ -20,6 +23,7 @@ type Link = {
 type ParsedLink = Omit<Link, 'url'> & {
 	to?: string;
 	href?: string;
+	disabled: boolean;
 };
 
 const props = withDefaults(
@@ -28,14 +32,15 @@ const props = withDefaults(
 		collection: string;
 		primaryKey?: PrimaryKey;
 		disabled?: boolean;
+		nonEditable?: boolean;
 	}>(),
 	{
 		links: () => [],
 	},
 );
 
-const api = useApi();
-const values = inject('values', ref<Record<string, any>>({}));
+const sdk = useSdk();
+const itemValues = inject('values', ref<Record<string, any>>({}));
 const resolvedRelationalValues = ref<Record<string, any>>({});
 const { primaryKey } = toRefs(props);
 
@@ -48,17 +53,19 @@ watch(
 		if (relatedFieldsFromTemplates.length === 0) return;
 
 		try {
-			const response = await api.get(`${getEndpoint(props.collection)}/${value}`, {
-				params: {
-					fields: relatedFieldsFromTemplates,
-				},
-			});
+			const item = await sdk.request<Item>(
+				requestEndpoint(`${getEndpoint(props.collection)}/${value}`, {
+					params: {
+						fields: relatedFieldsFromTemplates,
+					},
+				}),
+			);
 
 			/*
 			 * Pick only non-arrays because we can't render those types of relations.
 			 * For example, a M2M relation would return an array.
 			 */
-			resolvedRelationalValues.value = pickBy(response.data.data, (value) => !Array.isArray(value));
+			resolvedRelationalValues.value = pickBy(item, (value) => !Array.isArray(value));
 		} catch (err) {
 			unexpectedError(err);
 		}
@@ -75,7 +82,7 @@ const linksParsed = computed<ParsedLink[]>(() =>
 		 * Otherwise we use the fetched values from the API.
 		 */
 
-		const scope = { ...values.value };
+		const scope = { ...itemValues.value };
 
 		Object.keys(resolvedRelationalValues.value).forEach((key) => {
 			if (scope[key]?.constructor !== Object && scope[key] !== null) {
@@ -99,7 +106,14 @@ const linksParsed = computed<ParsedLink[]>(() =>
 			to: isInternalLink ? interpolatedUrl : undefined,
 			href: link.actionType === 'flow' || isInternalLink ? undefined : interpolatedUrl,
 			flow: link.actionType === 'flow' ? link.flow : undefined,
+			disabled: isDisabled(),
 		};
+
+		function isDisabled() {
+			if (props.disabled && !props.nonEditable) return true;
+
+			return link.actionType === 'flow' && (props.nonEditable || props.primaryKey === '+');
+		}
 	}),
 );
 
@@ -124,7 +138,7 @@ function getRelatedFieldsFromTemplates() {
 <template>
 	<div class="presentation-links">
 		<template v-for="(link, index) in linksParsed" :key="index">
-			<v-button
+			<VButton
 				v-if="link.actionType !== 'flow' || isActiveFlow(link.flow!)"
 				class="action"
 				:class="[link.type]"
@@ -132,16 +146,16 @@ function getRelatedFieldsFromTemplates() {
 				:icon="!link.label"
 				:href="link.href"
 				:to="link.to"
-				:loading="link.flow && runningFlows.includes(link.flow)"
-				:disabled="link.actionType === 'flow' && (props.disabled || props.primaryKey === '+')"
+				:loading="Boolean(link.flow && runningFlows.includes(link.flow))"
+				:disabled="link.disabled"
 				@click="() => runManualFlow(link.flow!)"
 			>
-				<v-icon v-if="!link.icon && !link.label" name="smart_button" />
+				<VIcon v-if="!link.icon && !link.label" name="smart_button" />
 
-				<v-icon v-if="link.icon" :left="link.label" :name="link.icon" />
+				<VIcon v-if="link.icon" :left="Boolean(link.label)" :name="link.icon" />
 
 				<span v-if="link.label">{{ link.label }}</span>
-			</v-button>
+			</VButton>
 		</template>
 	</div>
 </template>
@@ -150,7 +164,7 @@ function getRelatedFieldsFromTemplates() {
 .presentation-links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 0.4375rem;
 }
 
 .action {

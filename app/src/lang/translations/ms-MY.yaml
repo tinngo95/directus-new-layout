@@ -95,6 +95,7 @@ title: Tajuk
 leave_comment: Tinggalkan komen...
 this_collection: Koleksi Ini
 related_collection: Koleksi Berkaitan
+translations_preview_collections: Koleksi-koleksi
 name: Nama
 save_and_stay: Simpan dan Tetap Disini
 save_as_copy: Simpan sebagai Salinan
@@ -146,7 +147,7 @@ cancel: Batal
 collection: Koleksi
 collections: Koleksi-koleksi
 fields:
-  directus_activity:
+  axis_activity:
     item: Kunci Utama Item
     action: Tindakan
     collection: Koleksi
@@ -154,10 +155,10 @@ fields:
     user: Tindakan Oleh
     comment: Komen
     ip: Alamat IP
-  directus_collections:
+  axis_collections:
     collection: Koleksi
     note: Nota
-  directus_files:
+  axis_files:
     title: Tajuk
     description: Penerangan
     tags: Tag
@@ -169,7 +170,7 @@ fields:
     uploaded_on: Dimuat naik pada
     height: Tinggi
     duration: Durasi
-  directus_users:
+  axis_users:
     first_name: Nama pertama
     email: Emel
     password: Katalaluan
@@ -180,40 +181,37 @@ fields:
     tags: Tag
     status: Status
     role: Peranan
-  directus_settings:
+  axis_settings:
     project_name: Nama Projek
     module_bar: Modul.bar
-  directus_shares:
+  axis_shares:
     name: Nama
     role: Peranan
     password: Katalaluan
-  directus_fields:
+  axis_fields:
     note: Nota
     translation: Terjemahan nama bidang
-  directus_roles:
+  axis_roles:
     name: Nama peranan
     description: Penerangan
-  directus_policies:
+  axis_policies:
     description: Penerangan
-  directus_webhooks:
-    name: Nama
-    status: Status
-    value: Nilai
-    collections: Koleksi-koleksi
 field_options:
-  directus_activity:
+  axis_activity:
     create: Cipta
     update: Kemaskini
-  directus_roles:
+  axis_roles:
     fields:
       name_name: Nama
     collections_name: Koleksi-koleksi
-  directus_webhooks:
-    actions_create: Cipta
-    actions_update: Kemaskini
-    headers:
-      value: Nilai
 comment: Komen
+ai:
+  settings: Tetapan
+  ask_user_next: Kemudian
+ai_tools:
+  files: Fail-fail
+  schema: Skema
+  collections: Koleksi-koleksi
 delete_field_are_you_sure: >-
   Adakah anda pasti ingin memadam medan "{field}"? Tindakan ini tidak dapat dibatalkan.
 description: Penerangan
@@ -246,6 +244,8 @@ value: Nilai
 interfaces:
   filter:
     all: Semua
+  group-tabs:
+    fill_width: Isi lebar
   presentation-links:
     primary: Utama
   system-collection:
@@ -282,6 +282,9 @@ layouts:
   tabular:
     compact: Padat
 both: Kedua-duanya
+triggers:
+  webhook:
+    method: Kaedah
 operations:
   json-web-token:
     options: Pilihan-pilihan
@@ -289,4 +292,6 @@ operations:
     message: Mesej
   notification:
     message: Mesej
+  request:
+    method: Kaedah
 compact: Padat

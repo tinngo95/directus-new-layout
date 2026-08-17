@@ -107,6 +107,7 @@ confirm_revert_body: Ovo će vratiti stavku u izabrano stanje.
 display: Pokazatelj
 settings_update_success: Podešavanja su ažurirana
 title: Наслов
+subtitle: Поднаслов
 revision_delta_created: Napravljeno
 revision_delta_created_externally: Spoljna kreacija
 revision_delta_updated: 'Ažurirano 1 polje'
@@ -183,7 +184,7 @@ batch_delete_confirm: >-
 cancel: Откажи
 collection: Колекција
 fields:
-  directus_activity:
+  axis_activity:
     item: Примарни кључ ставке
     action: Акција
     collection: Колекција
@@ -192,9 +193,9 @@ fields:
     comment: Коментар
     user_agent: Кориснички агент
     ip: ИП адреса
-  directus_collections:
+  axis_collections:
     collection: Колекција
-  directus_files:
+  axis_files:
     title: Наслов
     description: Опис
     tags: Ознаке
@@ -207,7 +208,7 @@ fields:
     width: Ширина
     height: Висина
     duration: Трајање
-  directus_users:
+  axis_users:
     first_name: Име
     last_name: Презиме
     email: Имејл
@@ -221,31 +222,28 @@ fields:
     tfa_secret: Дво-факторска аутентификација
     status: Стање
     role: Рола
-  directus_shares:
+  axis_shares:
     name: Име
     role: Рола
     password: Лозинка
-  directus_fields:
+  axis_fields:
     display_template: Шаблон
-  directus_roles:
+  axis_roles:
     description: Опис
-  directus_policies:
+  axis_policies:
     description: Опис
-  directus_webhooks:
-    name: Име
-    status: Стање
 field_options:
-  directus_activity:
+  axis_activity:
     create: Креирај
-  directus_collections:
+  axis_collections:
     language: Језик
     archive_divider: Архивирај
-  directus_roles:
+  axis_roles:
     fields:
       name_name: Име
-  directus_webhooks:
-    actions_create: Креирај
 comment: Коментар
+ai_tools:
+  files: Фајлови
 description: Опис
 done: Завршено
 email: Имејл
@@ -257,6 +255,8 @@ table: Табела
 interfaces:
   filter:
     all: Sve
+  group-tabs:
+    fill_width: Попуни ширину
   input-code:
     code: Код
   system-collection:
@@ -299,7 +299,12 @@ layouts:
     compact: Компактни
     cozy: Удобно
 both: Оба
+triggers:
+  webhook:
+    method: Метод
 operations:
   mail:
     template: Шаблон
+  request:
+    method: Метод
 compact: Компактни

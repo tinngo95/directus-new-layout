@@ -60,7 +60,6 @@ create_role: Skep Rol
 create_user: Skep Gebruiker
 message: Boodskap
 delete_panel: Skrap paneel
-create_webhook: Skep 'n Webhaak
 invite_users: Nooi Gebruikers
 invite: Nooi uit
 email_already_invited: E-pos "{email}" is reeds uit genooi
@@ -90,6 +89,7 @@ auto_generate: Auto-Genereer
 add_note: Voeg 'n nuttige nota vir gebruikers...
 default_value: Standaard Waarde
 title: Titel
+subtitle: Subtitels
 owner: Eienaar
 created_by: Geskep Deur
 created_on: Geskep Op
@@ -124,7 +124,7 @@ batch_delete_confirm: >-
 cancel: Kanselleer
 collection: Versameling
 fields:
-  directus_activity:
+  axis_activity:
     item: Item Primêre Sleutel
     action: Aksie
     collection: Versameling
@@ -133,9 +133,9 @@ fields:
     comment: Kommentaar
     user_agent: Gebruiker Agent
     ip: IP Adres
-  directus_collections:
+  axis_collections:
     collection: Versameling
-  directus_files:
+  axis_files:
     title: Titel
     description: Beskrywing
     tags: Sleutelwoorde
@@ -149,7 +149,7 @@ fields:
     uploaded_on: Opgelaai Op
     height: Hoogte
     duration: Tydsduur
-  directus_users:
+  axis_users:
     first_name: Eerste naam
     last_name: Van
     email: E-pos
@@ -163,29 +163,27 @@ fields:
     tfa_secret: Twee-Faktor Verifikasie
     status: Status
     role: Rol
-  directus_settings:
+  axis_settings:
     module_bar: Modulebalk
-  directus_shares:
+  axis_shares:
     role: Rol
     password: Wagwoord
-  directus_fields:
+  axis_fields:
     translation: Veldnaam vertalings
     display_template: Modelvorm
-  directus_roles:
+  axis_roles:
     name: Rol Naam
     description: Beskrywing
-  directus_policies:
+  axis_policies:
     description: Beskrywing
-  directus_webhooks:
-    status: Status
 field_options:
-  directus_activity:
+  axis_activity:
     create: Skep
-  directus_collections:
+  axis_collections:
     language: Taal
-  directus_webhooks:
-    actions_create: Skep
 comment: Kommentaar
+ai_tools:
+  files: Lêers
 description: Beskrywing
 email: E-pos
 password: Wagwoord
@@ -194,6 +192,8 @@ table: Tafel
 interfaces:
   filter:
     all: Alle
+  group-tabs:
+    fill_width: Vulbreedte
   presentation-links:
     primary: Primêre
   input-code:
@@ -231,6 +231,9 @@ layouts:
     compact: Kompak
     cozy: Snoesig
 both: Beide
+triggers:
+  webhook:
+    method: Metode
 operations:
   log:
     message: Boodskap
@@ -239,4 +242,6 @@ operations:
   notification:
     message: Boodskap
     subject: Onderwerp
+  request:
+    method: Metode
 compact: Kompak

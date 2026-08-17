@@ -134,7 +134,6 @@ create_policy: Vytvoriť politiku
 create_user: Vytvoriť používateľa
 message: Správa
 delete_panel: Odstrániť panel
-create_webhook: Vytvoriť Webhook
 create_custom_translation: Vytvoriť vlastný preklad
 edit_custom_translation: Upraviť vlastný preklad
 no_custom_translations: Žiadne vlastné preklady
@@ -339,9 +338,9 @@ geometry:
 theme_auto: Automaticky (podľa systému)
 theme_light: Svetlý režim
 theme_dark: Tmavý režim
-theme_directus_default: Directus predvolené
-theme_directus_minimal: Directus minimum
-theme_directus_colormatch: Zosúladenie farieb Directus
+theme_axis_default: Directus predvolené
+theme_axis_minimal: Directus minimum
+theme_axis_colormatch: Zosúladenie farieb Directus
 not_available_for_type: Nedostupné pre tento typ
 create_translations: Vytvoriť preklady
 auto_refresh: Auto obnovenie
@@ -437,6 +436,7 @@ confirm_revert_body: Toto vráti položku do zvoleného stavu.
 display: Zobrazenie
 settings_update_success: Nastavenia aktualizované
 title: Názov
+subtitle: Podnadpis
 revision_delta_created: Vytvorené
 revision_delta_created_externally: Vytvorené externe
 revision_delta_updated: 'Zmenené 1 pole | Zmenené {count} polia'
@@ -463,6 +463,8 @@ related_collection: Súvisiaca zbierka
 related_collections: Súvisiace zbierky
 translations_collection: Zbierka prekladov
 languages_collection: Zbierka jazykov
+translations_preview_collections: Zbierky
+translations_preview_fields: Polia
 import_data_input_placeholder: CSV alebo JSON...
 import_data_button: Spustiť import
 import_data_indeterminate: Prebieha import dát...
@@ -626,12 +628,6 @@ file_count: 'Žiadne súbory | Jeden súbor | {count} súborov'
 no_files_copy: Nie sú tu žiadne súbory.
 user_count: 'Žiadni používatelia | Jeden používateľ | {count} používateľov'
 no_users_copy: Pod touto rolou zatiaľ nie sú žiadni používatelia.
-webhooks_count: 'Žiadne webhooky | Jeden webhook | {count} webhookov'
-webhooks_deprecation_notice: |
-  Webhooky sú zastaral a ich použitie sa neodporúča.
-
-  Namiesto nich použite **Toky** s [Webhook / Request URL operation](https://docs.directus.io/app/flows/operations.html#webhook-request-url).
-no_webhooks_copy: Zatiaľ neboli nastavené žiadne webhooky. Začnite vytvorením niektorého nižšie.
 no_notifications: Žiadne oznámenie
 no_notifications_copy: Všetko ste dohnali!
 activity_log: Log aktivity
@@ -642,7 +638,6 @@ no_collections: Žiadna zbierka
 create_collection: Vytvoriť zbierku
 no_collections_copy_admin: Zatiaľ nemáte žiadne zbierky. Začnite kliknutím na tlačidlo nižšie.
 no_collections_copy: Zatiaľ nemáte žiadne zbierky. Prosím kontaktujte svojho správu.
-relationship_not_setup: Tento vzťah nebol správne nastavený
 no_singleton_relations: Vzťahy so singletonmi nie sú podporované
 display_template_not_setup: Šablóna zobrazenia je zle nakonfigurovaná
 collection_field_not_setup: Voľby poľa zbierky sú zle nastavené
@@ -662,7 +657,6 @@ action: Akcia
 ip_address: IP adresa
 user_agent: Užívateľský agent
 origin: Pôvod
-webhooks: Webhooky
 decimals: Desatinné miesta
 value_decimals: Desatinná hodnota
 min_value: Minimálna hodnota
@@ -746,7 +740,6 @@ errors:
   VALUE_OUT_OF_RANGE: Hodnota mimo rozsahu
   VALUE_TOO_LONG: Hodnota je príliš dlhá
 security: Zabezpečenie
-value_hashed: Hodnota bezpečne zahashovaná
 bookmark_name: Názov záložky...
 create_bookmark: Vytvoriť záložku
 edit_bookmark: Upraviť záložku
@@ -762,7 +755,6 @@ unexpected_error_copy: Vyskytla sa neočakávaná chyba. Prosím skúste znova.
 copy_details: Kopírovať podrobnosti
 no_app_access: Žiadny prístup applikácie
 no_app_access_copy: Tento používateľ nemôže používať admin.
-password_reset_sent: Ak máte účet, poslali sme vám bezpečný odkaz na obnoveni vášho hesla
 password_reset_successful: Heslo úspešne obnovené
 back: Späť
 filter: Filter
@@ -922,10 +914,8 @@ label: Popis
 flows: Toky
 flow: Tok
 select_a_flow: Vyberte tok
-run_flow_confirm: Naozaj chcete spustiť tento tok?
 run_flow_on_current_collection: Spustiť tok nad aktuálnou zbierkou
 run_flow_on_current: Spustiť tok na aktuálnej položke
-run_flow_on_current_edited_confirm: Táto položka sa môže vykonaním tohoto toku zmeniť, naozaj to chcete vykonať?
 run_flow_on_selected: Najprv zvoľte jednu alebo viac položiek | Spustiť tok na 1 zvolenej položke | Spustiť tok na {n} zvolených položkách
 run_flow: Spustiť tok
 field_name_placeholder: Zadajte názov poľa...
@@ -965,6 +955,15 @@ operation_key_unique_error: Kľúče operácie musia byť v toku unikátne
 operation_handle_resolve: 'Úspech: kliknutím pridáte, potiahnutím presmerujete'
 operation_handle_reject: 'Chyba: kliknutím pridáte, potiahnutím presmerujete'
 insights: Prehľady
+deployment:
+  provider:
+    settings:
+      delete_confirm: Táto akcia je trvalá a nedá sa vrátiť. Naozaj chcete pokračovať?
+    run:
+      cancel_confirm: Táto akcia je trvalá a nedá sa vrátiť. Naozaj chcete pokračovať?
+      log_all: Všetky úrovne logov
+  target_value:
+    preview: Náhľad
 dashboard: Nástenka
 panel: Panel
 panel_options: Možnosti panela
@@ -1111,7 +1110,6 @@ settings_roles: Role používateľa
 settings_permissions: Prístupové politiky
 settings_project: Nastavenia
 settings_appearance: Vzhľad
-settings_webhooks: Webhooky
 settings_flows: Toky
 settings_system_logs: Systémové logy
 settings_presets: Záložky
@@ -1139,48 +1137,6 @@ discard_changes_copy: Naozaj chcete zahodiť všetky vykonané zmeny?
 show_x_axis: Zobraziť os X
 show_y_axis: Zobraziť os Y
 keep_editing: Pokračovať v úprave
-page_help_collections_overview: '**Prehľad zbierok** — Zoznam všetkých zbierok, ku ktorým máte prístup.'
-page_help_collections_collection: >-
-  **Prehľad položiek** — Zoznam všetkých položiek {collection}, ku ktorým máte prístup. Prispôsobte rozloženie, filtre a zoradenie podľa potreby alebo dokonca uložke záložky týchto rôznych konfigurácií na rýchlejší prístup.
-page_help_collections_item: >-
-  **Podrobnosti položky** — Formulár na pozeranie a správu tejto položky. Tento bočný panel obsahuje celú históriu revízií a súvisiace komentáre.
-page_help_activity_collection: >-
-  **Prehliadať aktivitu** — Zoznam všetkej aktivity vašich systémových používateľov a aktivity nad obsahom.
-page_help_docs_global: >-
-  **Prehľad dokumentácie** — Dokumenty vytvorené špecificky pre verziu tohoto projektu a túto schému.
-page_help_files_collection: >-
-  **Knižnica súborov** — Zoznamy všetkých súborov nahratých do tohoto projektu. Prispôsobte rozloženie, filtery a zoraďovanie, alebo si aj uložte záložky týchto rôznych konfigurácií na rýchly prístup.
-page_help_files_item: >-
-  **Podrobnosti súboru** — Formulár na spravovanie metedát súboru, úpravu pôvodného súboru a akualizáciu prístupových nastavení.
-page_help_settings_project: "**Nastavenia** — Globálne nastavenia vášho projektu."
-page_help_settings_appearance: "**Vzhľad** — Vzhľad vášho projektu a možnosti tém."
-page_help_settings_extensions: '**Rozšírenia** - Rozšírenia nainštalované vo vašom projekte.'
-page_help_settings_datamodel_collections: >-
-  **Data Model: Zbierky** — Zoznamy dostupných zbierok. Zahŕňa to viditeľné, skryté a systémové zbierky, a taktiež nespravované databázové tabuľky, ktore sa dajú pridať.
-page_help_settings_datamodel_fields: >-
-  **Data Model: Zbierka** — Formulár na správu tejto zbierky a jej polí.
-page_help_settings_system_logs: '**Systémové logy** — Prístup k streamu systémových logov.'
-page_help_settings_policies_collection: '**Prehliadať politiky** - Zoznam všetkých politík v projekte.'
-page_help_settings_roles_collection: '**Prehliadať role** - Zoznam všetkých rolí v projekte.'
-page_help_settings_roles_item: "**Podrobnosti role** — Spravuje oprávnenia rolí a iné nastavenia."
-page_help_settings_presets_collection: >-
-  **Prehliadanie presetov** — Vypíše všetky presety v projekte vrátane: používateľských, rolových a globálnych záložiek, a taktiež predvolené pohľady.
-page_help_settings_presets_item: >-
-  **Podrobnosti presetu** — Formulár spravujúci záložky a predvolené presety zbierky.
-page_help_settings_webhooks_collection: '**Prehliadanie Webhookov** — Zoznam všetkých webhookov v projekte.'
-page_help_settings_webhooks_item: '**Podrobnosti webhooku** — Formulár na vytváranie a správu webhookov v projekte.'
-page_help_settings_flows_collection: '**Prehliadanie tokov** — Zoznam všetkých tokov v projekte.'
-page_help_settings_flows_item: '**Podrobnosti toku** — Pracovný priestor na správu jedného alebo viac operácií.'
-page_help_settings_translations_collection: '**Prehliadať vlastné preklady** — Vypíše zoznam všetkých vlastných prekladov v rámci projektu.'
-page_help_settings_translations_item: '**Podrobnosti vlastného prekladu** — Formulár na pozeranie a úpravu tejto položky.'
-page_help_users_collection: '**Priečinok používateľov** — Zoznam všetkých používateľov v projekte.'
-page_help_users_item: >-
-  **Podrobnosti používateľa** — Spravuje informácie o vašom účte, alebo zobrazuje podrobnosti iných používateľov.
-page_help_insights_overview: '**Prehľady** — Zoznam tabúľ, ku ktorým máte prístup.'
-page_help_insights_dashboard: '**Tabuľa** — Pracovný priestor na spravovanie jedného alebo viac panelov'
-page_help_marketplace_account: '**Účet** — Vydavateľ alebo správca zverejneného rozšírenia.'
-page_help_marketplace_registry: '**Register** — Rozšírenie dostupné v Directus trhovisku.'
-page_help_marketplace_extension: '**Rozšírenie** — Rozšírenie v Directus trhovisku.'
 activity_feed: Záznam aktivít
 add_new: Pridať nový
 create_new: Vytvoriť nové
@@ -1208,36 +1164,34 @@ content: Obsah
 singleton: Jeden objekt
 singleton_label: Považovať za jeden objekt
 system_fields_locked: Systémové polia sú zamknuté a nedajú sa upravovať
-directus_collection:
-  directus_access: Prílohy politiky
-  directus_activity: Logovať zodpovednosti za všetky aktivity
-  directus_collections: Dodatočné nastavenia zbierky a metadát
-  directus_comments: Komentáre k položkám
-  directus_dashboards: Tabule v module prehľadov
-  directus_fields: Dodatočné nastavenia polí a metadát
-  directus_files: Metadáta pre všetky spravované súbory
-  directus_flows: Automatizácia tokov
-  directus_folders: Poskytuje virtuálne priečinky na súboru
-  directus_migrations: Akú verziu databázy používate
-  directus_notifications: Notifikácie poslané používateľom
-  directus_operations: Operácie, ktoré bežia v tokoch
-  directus_panels: Jednotlivé panely na tabuliach
-  directus_permissions: Prístupové práva pre každú politiky
-  directus_policies: Politiky prístupových práv
-  directus_presets: Presety pre predvolené hodnoty zbierok a záložky
-  directus_relations: Nastavenia vzťahov a metadát
-  directus_revisions: Snímky dát pre všetky aktivity
-  directus_roles: Skupiny práv pre systémových používateľov
-  directus_sessions: Informácie o používateľskom sedení
-  directus_settings: Možnosti konfigurácie projektu
-  directus_shares: Sleduje externe zdieľané položky
-  directus_users: Systémoví používatelia na platforme
-  directus_webhooks: Konfigurácia HTTP požiadavkov z udalostí
-  directus_translations: Vlastné preklady
-  directus_versions: Verzie obsahu položiek
-  directus_extensions: Nastavenia rozšírení
+axis_collection:
+  axis_access: Prílohy politiky
+  axis_activity: Logovať zodpovednosti za všetky aktivity
+  axis_collections: Dodatočné nastavenia zbierky a metadát
+  axis_comments: Komentáre k položkám
+  axis_dashboards: Tabule v module prehľadov
+  axis_fields: Dodatočné nastavenia polí a metadát
+  axis_files: Metadáta pre všetky spravované súbory
+  axis_folders: Poskytuje virtuálne priečinky na súboru
+  axis_migrations: Akú verziu databázy používate
+  axis_notifications: Notifikácie poslané používateľom
+  axis_operations: Operácie, ktoré bežia v tokoch
+  axis_panels: Jednotlivé panely na tabuliach
+  axis_permissions: Prístupové práva pre každú politiky
+  axis_policies: Politiky prístupových práv
+  axis_presets: Presety pre predvolené hodnoty zbierok a záložky
+  axis_relations: Nastavenia vzťahov a metadát
+  axis_revisions: Snímky dát pre všetky aktivity
+  axis_roles: Skupiny práv pre systémových používateľov
+  axis_sessions: Informácie o používateľskom sedení
+  axis_settings: Možnosti konfigurácie projektu
+  axis_shares: Sleduje externe zdieľané položky
+  axis_users: Systémoví používatelia na platforme
+  axis_translations: Vlastné preklady
+  axis_versions: Verzie obsahu položiek
+  axis_extensions: Nastavenia rozšírení
 fields:
-  directus_activity:
+  axis_activity:
     item: Primárny kľúč položky
     action: Akcia
     collection: Zbierka
@@ -1248,7 +1202,7 @@ fields:
     origin: Pôvod
     ip: IP adresa
     revisions: Revízie
-  directus_collections:
+  axis_collections:
     collection: Zbierka
     icon: Ikona
     note: Poznámka
@@ -1265,7 +1219,7 @@ fields:
     versioning: Verzionovanie
     archive_field: Archivačné pole
     item_duplication_fields: Duplikované polia položky
-  directus_files:
+  axis_files:
     $thumbnail: Miniatúra
     title: Názov
     description: Popis
@@ -1291,7 +1245,7 @@ fields:
     duration: Trvanie
     focal_point_x: X súradnica
     focal_point_y: Y súradnica
-  directus_users:
+  axis_users:
     first_name: Meno
     last_name: Priezvisko
     email: E-mail
@@ -1324,7 +1278,7 @@ fields:
     theme_dark: Tmavá téme
     theme_light_overrides: Úpravy svetlej témy
     theme_dark_overrides: Úpravy tmavej témy
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1379,7 +1333,8 @@ fields:
     public_registration_email_filter_note: Len adersy vyhovujúce tomuto filtru sa môžu zaregistrovať.
     public_registration_verify_email: Overiť Email
     public_registration_verify_email_note: Pošle email registrovanému používateľovi so žiadosťou o kliknutie na verifikačný odkaz pred prihlásením.
-  directus_shares:
+    ai_header_name: Hlavička
+  axis_shares:
     name: Názov
     role: Rola
     password: Heslo
@@ -1387,7 +1342,7 @@ fields:
     date_end: Dátum konca
     max_uses: Max použití
     times_used: Počet použití
-  directus_fields:
+  axis_fields:
     collection: Názov zbierky
     icon: Ikona zbierky
     note: Poznámka
@@ -1395,34 +1350,22 @@ fields:
     singleton: Jeden objekt
     translation: Preklady názvov polí
     display_template: Šablóna
-  directus_roles:
+  axis_roles:
     name: Názov role
     icon: Ikona role
     description: Popis
     users: Používatelia v roli
     parent: Nadradená rola
     children: Podradené role
-  directus_policies:
+  axis_policies:
     name: Názov politiky
     description: Popis
     app_access: Prístup k aplikácii
     admin_access: Admin prístup
     ip_access: IP prístup
     enforce_tfa: Vyžaduje 2FA
-  directus_webhooks:
-    name: Názov
-    method: Metóda
-    status: Stav
-    data: Údaje
-    header: Hlavička
-    value: Hodnota
-    headers: Hlavičky požiadavky
-    data_label: Poslať údaje udalosti
-    triggers: Spúšťače
-    actions: Akcie
-    collections: Zbierky
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: Môj projekt...
     project_color_note: Prihlásenie a logo na pozadí
     project_logo_note: Biele 40x40 SVG/PNG
@@ -1451,12 +1394,12 @@ field_options:
     basemaps_tile: Raster TileJSON
     basemaps_style: Štýl Mapboxu
     files_divider_title: Súbory a náhľady
-  directus_activity:
+  axis_activity:
     login: Prihlásenie
     create: Vytvorenie
     update: Úprava
     delete: Odstránenie
-  directus_collections:
+  axis_collections:
     track_activity_revisions: Sledovať aktivitu a revízie
     only_track_activity: Sledovať len aktivitu
     do_not_track_anything: Nesledovať nič
@@ -1482,7 +1425,7 @@ field_options:
     preview_divider: Náhľad
     content_versioning_divider: Verzie obsahu
     enable_versioning: Zapnúť verzionovanie
-  directus_files:
+  axis_files:
     title: Unikátny nadpis...
     description: Voliteľný popis...
     location: Voliteľné miesto...
@@ -1490,13 +1433,13 @@ field_options:
     focal_point_divider: Ústredný bod
     filename_disk: Názov na diskovom úložisku...
     filename_download: Názov pri sťahovaní...
-  directus_policies:
+  axis_policies:
     name: Unikátny názov tejto politiky...
     description: Popis tejto politiky...
     ip_access: Pridajte povolené IP adresy, IP rozsahy a CIDR bloky. Prázdne znamená povolené pre všetkých...
     enforce_tfa: Vynúti 2-faktorovú autentifikáciu
     assigned_to: Priradené k
-  directus_roles:
+  axis_roles:
     name: Unikátny názov tejto role...
     description: Popis tejto role...
     fields:
@@ -1509,7 +1452,7 @@ field_options:
     children_note: Podradené role, ktoré dedia práva z tejto role
     collections_name: Zbierky
     collections_addLabel: Pridať zbierku...
-  directus_users:
+  axis_users:
     preferences_divider: Nastavenia používateľa
     dropdown_auto: Automaticky (podľa systému)
     dropdown_light: Svetlý režim
@@ -1521,19 +1464,6 @@ field_options:
     status_dropdown_suspended: Pozastavený
     status_dropdown_archived: Archivovaný
     token: Zadajte bezpečnostný prístupový token...
-  directus_webhooks:
-    status_options_active: Aktívne
-    status_options_inactive: Neaktívne
-    data_label: Poslať údaje udalosti
-    triggers_divider: Spúšťače
-    actions_create: Vytvoriť
-    actions_update: Aktualizovať
-    actions_delete: Odstrániť
-    actions_login: Prihlásiť
-    headers:
-      header: Hlavička
-      value: Hodnota
-      add: Pridať hlavičku
 no_fields_in_collection: 'V "{collection}" zatiaľ nie sú žiadne polia'
 no_value: Žiadna hodnota
 do_nothing: Nerobiť nič
@@ -1555,11 +1485,32 @@ live_preview:
   new_window: Otvoriť v novom okne
   close_window: Otvoriť v rozdelenom okne
   toggle_3d: Prepnúť 3D
+  display_options: Možnosti zobrazenia
 shares: Zdieľania
 unlimited_usage: Neobmedzené používanie
 uses_left: Žiadne zostávajúce použitia | Jedno zostávajúce použitie | {n} zostávajúcich použití
 no_shares: Žiadne zdieľania
 new_share: Nové zdieľanie
+ai:
+  input: Vstup
+  unknown: Neznáme
+  items: Položky
+  content: Obsah
+  settings: Nastavenia
+  tool_approval:
+    disabled: Vypnuté
+  ask_user_submit: Odoslať
+  ask_user_next: Ďalej
+ai_tools:
+  items: Položky
+  files: Súbory
+  folders: Priečinky
+  flows: Toky
+  trigger-flow: Spúšťač toku
+  operations: Operácie
+  schema: Schéma
+  collections: Zbierky
+  fields: Polia
 mcp_prompts_collection_schema:
   messages_role_user: Používateľ
 expired: Vypršalo
@@ -1596,7 +1547,6 @@ editing_role: 'Rola {role}'
 editing_policy: 'Politika {policy}'
 no_permissions: Žiadne práva
 permission_add_collection: Pridať zbierku
-creating_webhook: Tvorba webhooku
 default_label: Predvolené
 delete_label: Odstrániť
 delete_are_you_sure: >-
@@ -1727,8 +1677,10 @@ interfaces:
     all_opened: Všetko otvorené
     accordion_mode: Režim akordeónu
     max_one_section_open: Max 1 sekcia otvorená
+  group-tabs:
+    fill_width: Vyplniť šírku
   presentation-links:
-    links: Odkazy
+    presentation-links: Tlačidlá
     style: Štýl
     primary: Primárne
     link: Odkazy
@@ -2042,7 +1994,6 @@ interfaces:
     value_securely_saved: Hodnota bezpečne uložená
     generate: Vygenerovať Token
     regenerate: Pregenerovať Token
-    generate_success_copy: Uistite sa o zálohovaní kópie vyššie uvedeného tokenu. Z bezpečnostných dôvodov, nebudete môcť druhý krát zobraziť token po uložení odchode z tejto stránky.
     remove_token: Odstrániť token
   system-raw-editor:
     system-raw-editor: Surový editor
@@ -2050,6 +2001,9 @@ interfaces:
   input-password:
     input-password: Vložte heslo
     description: Pole na heslo so skrývaním hodnoty
+  header:
+    header: Hlavička
+    links: Odkazy
 displays:
   translations:
     translations: Preklady
@@ -2353,11 +2307,9 @@ triggers:
 a_flow_uuid: Vyberte tok na spustenie...
 any_string_or_json: Akýkoľvek text alebo JSON...
 item_payload_placeholder: Toto je JSON použitý na aktualizáciu hodnôt polí v položke...
-operation_variables_note: K dátam toku sa viete dostať použitím premenných **{'{'}{'{'}$last{'}'}{'}'}**, **{'{'}{'{'}$trigger{'}'}{'}'}** a **{'{'}{'{'}$accountability{'}'}{'}'}**, alebo odkazovať na predošlé operácie použitím **{'{'}{'{'}operation_key{'}'}{'}'}**.'
 operations:
   condition:
     name: Podmienka
-    description: Presmeruje tok podľa logiky If / Else
   exec:
     name: Spustiť skript
     description: Vykoná ľubovoľný kód, ktorý upraví payload
@@ -2441,7 +2393,6 @@ operations:
     description: Zmení JSON payload toku
   trigger:
     name: Spúšťač toku
-    description: Presunie tieto dáta do iného toku
     flows: Toky
     flow: Tok
     data: Údaje
@@ -2495,3 +2446,4 @@ search_flow: Hľadať tok...
 percent: Percent
 show_password: Zobraziť heslo
 hide_password: Skryť heslo
+set_to_now: Nastaviť na teraz

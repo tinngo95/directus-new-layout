@@ -146,7 +146,6 @@ create_policy: Politika Oluştur
 create_user: Kullanıcı Oluştur
 message: Mesaj
 delete_panel: Paneli Sil
-create_webhook: Webhook Oluşturun
 create_custom_translation: Özel Çeviri Oluştur
 edit_custom_translation: Özel Çeviriyi Düzenle
 no_custom_translations: Özel Çeviri Yok
@@ -349,9 +348,9 @@ geometry:
 theme_auto: Otomatik (Sisteme Bağlı)
 theme_light: Açık Mod
 theme_dark: Koyu Mod
-theme_directus_default: Directus Varsayılanı
-theme_directus_minimal: Direcrus Minimalı
-theme_directus_colormatch: Directus Reng Eşi
+theme_axis_default: Directus Varsayılanı
+theme_axis_minimal: Direcrus Minimalı
+theme_axis_colormatch: Directus Reng Eşi
 not_available_for_type: Bu Tip için Mevcut Değil
 create_translations: Çeviriler Oluşturun
 auto_refresh: Otomatik Yenile
@@ -447,6 +446,7 @@ confirm_revert_body: Bu işlem, öğeyi seçilen duruma geri döndürecektir.
 display: Göster
 settings_update_success: Ayarlar güncellendi
 title: Başlık
+subtitle: Alt Başlık
 revision_delta_created: Oluşturulma Tarihi
 revision_delta_created_externally: Harici Olarak Oluşturuldu
 revision_delta_updated: '1 Alan Güncellendi | {count} Alan güncellendi'
@@ -473,6 +473,8 @@ related_collection: İlişkili Koleksiyon
 related_collections: İlişkili Koleksiyonlar
 translations_collection: Çeviri Koleksiyonu
 languages_collection: Dil Koleksiyonu
+translations_preview_collections: Koleksiyonlar
+translations_preview_fields: Alanlar
 import_data_input_placeholder: CSV ya da JSON...
 import_data_button: İçe Aktarmayı Başlat
 import_data_indeterminate: Veri İçe Aktarılıyor...
@@ -635,8 +637,6 @@ file_count: 'Hiç Dosya Yok | Bir Dosya | {count} Dosya'
 no_files_copy: Burada hiç dosya yok.
 user_count: 'Hiç Kullanıcı Yok | Bir Kullanıcı | {count} Kullanıcı'
 no_users_copy: Bu grupta henüz kullanıcı yok.
-webhooks_count: 'Hiç Webhook Yok | Bir Webhook | {count} Webhook'
-no_webhooks_copy: Henüz bir webhook yapılandırılmamış. Aşağıdan bir tane oluşturarak başlayın.
 no_notifications: Bildirim Yok
 no_notifications_copy: Hepsini gördün!
 activity_log: Etkinlik Günlüğü
@@ -647,7 +647,6 @@ no_collections: Hiç Koleksiyon Yok
 create_collection: Koleksiyon Oluştur
 no_collections_copy_admin: Henüz bir koleksiyonunuz yok. Başlamak için aşağıdaki butona tıklayın.
 no_collections_copy: Henüz bir koleksiyonunuz yok. Lütfen sistem yöneticinizle görüşün.
-relationship_not_setup: İlişki doğru bir şekilde konfigüre edilmedi
 no_singleton_relations: Singletons ile ilişkiler desteklenmiyor
 display_template_not_setup: Görüntüleme şablonu seçeneği yanlış yapılandırılmış
 collection_field_not_setup: Koleksiyon alan seçenekleri yanlış yapılandırılmış
@@ -667,7 +666,6 @@ action: İşlem
 ip_address: IP Adresi
 user_agent: Kullanıcı Etmeni
 origin: Kaynak
-webhooks: Webhooklar
 decimals: Ondalıklar
 value_decimals: Ondalık Değerleri
 min_value: Alt Değer
@@ -751,7 +749,6 @@ errors:
   VALUE_OUT_OF_RANGE: Değer sınır dışında
   VALUE_TOO_LONG: Değer çok uzun
 security: Güvenlik
-value_hashed: Değer Güvenli Şekilde Hashlendi
 bookmark_name: Yer işareti adı...
 create_bookmark: Yer İşareti Oluştur
 edit_bookmark: Yer İşaretini Düzenle
@@ -767,7 +764,6 @@ unexpected_error_copy: Beklenmedik bir problem oluştu. Lütfen yineden deneyin.
 copy_details: Detayları Kopyala
 no_app_access: Uygulama Erişimi Yok
 no_app_access_copy: Bu kullanıcının yönetici uygulamasını kullanmasına izin verilmiyor.
-password_reset_sent: Bir hesabınız varsa, şifrenizi sıfırlamanız için size güvenli bir bağlantı gönderdik
 password_reset_successful: Parola başarıyla sıfırlandı
 back: Geri
 filter: Filtrele
@@ -925,10 +921,8 @@ label: Etiket
 flows: Akışlar
 flow: Akış
 select_a_flow: Bir Akış Seç
-run_flow_confirm: Bu komut dosyasını çalıştırmak istediğinize emin misiniz?
 run_flow_on_current_collection: Anlık Koleksiyonda Ak
 run_flow_on_current: Anlık Eşyada Ak
-run_flow_on_current_edited_confirm: Bu öğe bu akış tarafından güncellenebilir, yürütmek istediğinizden emin misiniz?
 run_flow: Akışı Çalıştır
 field_name_placeholder: Alan adını girin...
 field_key_placeholder: Alan anahtarını girin...
@@ -967,6 +961,15 @@ operation_key_unique_error: İşlem anahtarları bir Akışta benzersiz olmalıd
 operation_handle_resolve: 'Çözümle: Eklemek İçin Tıklayın veya Yeniden Yönlendirmek İçin Sürükleyin'
 operation_handle_reject: 'Reddet: Eklemek İçin Tıklayın veya Yeniden Yönlendirmek İçin Sürükleyin'
 insights: Kontrol Panelleri
+deployment:
+  provider:
+    settings:
+      delete_confirm: Bu işlem kalıcı ve geri alınamaz. Devam etmek istediğinize emin misiniz?
+    run:
+      cancel_confirm: Bu işlem kalıcı ve geri alınamaz. Devam etmek istediğinize emin misiniz?
+      log_all: Bütün Kayıt Seviyeleri
+  target_value:
+    preview: Önizleme
 dashboard: Pano
 panel: Panel
 panel_options: Panel Seçenekleri
@@ -1108,7 +1111,6 @@ settings_roles: Kullanıcı Rolleri
 settings_permissions: Politikalara Eriş
 settings_project: Ayarlar
 settings_appearance: Görünüş
-settings_webhooks: Webhooklar
 settings_flows: Akışlar
 settings_system_logs: Sistem Geçmişleri
 settings_presets: Yer İmleri
@@ -1136,42 +1138,6 @@ discard_changes_copy: Tüm değişiklikleri iptal etmek istediğinize emin misin
 show_x_axis: X Eksenini Göster
 show_y_axis: Y Eksenini Göster
 keep_editing: Düzenlemeye Devam Et
-page_help_collections_overview: '**Koleksiyonlar Genel Bakış** — Erişimin olan tüm koleksiyonları listeler.'
-page_help_collections_collection: >-
-  **Öğelere Göz At** — {collection} koleksiyonundaki öğeleri listeler. Yerleşimi, filtreleri ve sıralamayı isteğine göre uyarla, üstelik bu seçenekleri hızlı erişim için yer işareti olarak kaydedebilirsin.
-page_help_collections_item: >-
-  **Öğe Detayı** — Bu öğeyi görüntülemek ve yönetmek için bir form/sayfa. Ayrıca bu kenar çubuğu tüm revizyon geçmişini ve yorumları içerir.
-page_help_activity_collection: >-
-  **Etkinliklere Göz At** — Bütün kullanıcılarının kapsamlı sistem ve içerik etkinliğinin bir listelemesi.
-page_help_docs_global: >-
-  **Dökümantasyon Genel Bakış** — Dökümantasyonlar bu projenin versiyon ve şemasına göre uyarlanmıştır.
-page_help_files_collection: >-
-  **Dosya Kütüphanesi** —Bu projeye yüklenen tüm dosyaları listeler. Yerleşimi, filtreleri ve sıralamayı isteğine göre uyarla, üstelik bu seçenekleri hızlı erişim için yer işareti olarak kaydedebilirsin.
-page_help_files_item: >-
-  **Dosya Detayı** — Dosya metaverilerini yönetmek, orijinal dosyayı düzenlemek ve erişim seçeneklerini güncellemek için bir form/sayfa.
-page_help_settings_project: "**Ayarlar** - Projenizin global konfigürasyon ayarları."
-page_help_settings_appearance: "**Görünüş** - Projenizin görünüş ve tema ayarları."
-page_help_settings_extensions: '**Uzantılar** - Projenize yüklenmiş uzantılar.'
-page_help_settings_ai: "."
-page_help_settings_datamodel_collections: >-
-  **Veri Modeli: Koleksiyonlar** — Tüm uygun koleksiyonları listeler. Bu görünür, gizli, sistem koleksiyonları ve dağınık veritabanı tablolarını içerir.
-page_help_settings_datamodel_fields: >-
-  **Veri Modeli: Koleksiyon** — Bu koleksiyonu ve alanlarını yönetmek için bir form/sayfa.
-page_help_settings_system_logs: '**Sistem Günlükleri** - Sistem günlüklerinin canlı akışına erişin.'
-page_help_settings_roles_item: "**Rol Detayı** — Bir rolün yetki ve diğer ayarlarını yönet."
-page_help_settings_presets_collection: >-
-  **Ön Ayarlara Göz At** — Projedeki tüm ön ayarları listeler. Buna kullanıcı, rol, genel yer işaretleri ve varsayılan görünüm/yerleşimler dahildir.
-page_help_settings_presets_item: >-
-  **Ön Ayar Detayı** —Yer işaretleri ve varsayılan koleksiyon ön ayarlarını yönetmek için bir form/sayfa.
-page_help_settings_webhooks_collection: '**Webhooklara Göz At** — Projedeki tüm webhookları listeler.'
-page_help_settings_webhooks_item: '**Webhook Detayı** — Projede webhook oluşturmak ve yönetmek için bir form/sayfa.'
-page_help_settings_flows_collection: '**Akışlara Gözat** — Proje içindeki tüm Akışları listeler.'
-page_help_settings_flows_item: '**Akış Ayrıntısı** — Bir veya daha fazla işlemi yönetmek için çalışma alanı.'
-page_help_users_collection: '**Kullanıcı Dizini** — Projedeki tüm sistem kullanıcılarını listeler.'
-page_help_users_item: >-
-  **Kullanıcı Detayı** — Hesap bilgilerini düzenle ya da diğer kullanıcıların detaylarını gör.
-page_help_insights_overview: '**Panolar** — Erişimin olan tüm panoların listelemesi.'
-page_help_insights_dashboard: '**Pano** — Bir veya birden fazla paneli kontrol edebileceğin bir çalışma alanı'
 activity_feed: Etkinlik Akışı
 add_new: Yeni Ekle
 create_new: Yeni Oluştur
@@ -1199,29 +1165,27 @@ content: İçerik
 singleton: Tekil
 singleton_label: Tekil obje olarak davran
 system_fields_locked: Sistem alanları kilitlidir ve düzenlenemez
-directus_collection:
-  directus_activity: Tüm etkinlikler için izlenebilirlik kayıtları
-  directus_collections: Ek koleksiyon ayarları ve metaveri
-  directus_dashboards: Panolar modülündeki panolar
-  directus_fields: Ek alan ayarları ve metaveri
-  directus_files: Yönetilen tüm dosyalar için metaveri
-  directus_flows: Otomasyon akışları
-  directus_folders: Dosyalar için sanal klasörler sunar
-  directus_migrations: Veritabanının hangi sürümünü kullanıyorsunuz
-  directus_notifications: Bildirimler kullanıcılara gönderildi
-  directus_operations: Akışların içerisindeki operasyonlar
-  directus_panels: Panolar modülündeki panolardaki tekil paneller
-  directus_presets: Koleksiyon varsayılanları ve yer işaretleri için ön ayarlar
-  directus_relations: İlişki ayarı ve metaveri
-  directus_revisions: Tüm etkinlikler için anlık veri görüntüleri
-  directus_roles: Sistem kullanıcıları için yetki grupları
-  directus_sessions: Kullanıcı oturum bilgisi
-  directus_settings: Proje konfigürasyon seçenekleri
-  directus_shares: Dışarı paylaşılan öğeleri takip eder
-  directus_users: Platform için sistem kullanıcıları
-  directus_webhooks: Olay tabanlı HTTP istekleri için konfigürasyon
+axis_collection:
+  axis_activity: Tüm etkinlikler için izlenebilirlik kayıtları
+  axis_collections: Ek koleksiyon ayarları ve metaveri
+  axis_dashboards: Panolar modülündeki panolar
+  axis_fields: Ek alan ayarları ve metaveri
+  axis_files: Yönetilen tüm dosyalar için metaveri
+  axis_folders: Dosyalar için sanal klasörler sunar
+  axis_migrations: Veritabanının hangi sürümünü kullanıyorsunuz
+  axis_notifications: Bildirimler kullanıcılara gönderildi
+  axis_operations: Akışların içerisindeki operasyonlar
+  axis_panels: Panolar modülündeki panolardaki tekil paneller
+  axis_presets: Koleksiyon varsayılanları ve yer işaretleri için ön ayarlar
+  axis_relations: İlişki ayarı ve metaveri
+  axis_revisions: Tüm etkinlikler için anlık veri görüntüleri
+  axis_roles: Sistem kullanıcıları için yetki grupları
+  axis_sessions: Kullanıcı oturum bilgisi
+  axis_settings: Proje konfigürasyon seçenekleri
+  axis_shares: Dışarı paylaşılan öğeleri takip eder
+  axis_users: Platform için sistem kullanıcıları
 fields:
-  directus_activity:
+  axis_activity:
     item: Öğe Birincil Anahtarı
     action: İşlem
     collection: Koleksiyon
@@ -1232,7 +1196,7 @@ fields:
     origin: Kaynak
     ip: IP Adresi
     revisions: Revizyonlar
-  directus_collections:
+  axis_collections:
     collection: Koleksiyon
     icon: İkon
     note: Not
@@ -1248,7 +1212,7 @@ fields:
     accountability: Etkinlik ve Revizyon Takibi
     archive_field: Arşiv Alanı
     item_duplication_fields: Öğe Çoğaltma Alanları
-  directus_files:
+  axis_files:
     $thumbnail: Küçük Resim
     title: Başlık
     description: Açıklama
@@ -1273,7 +1237,7 @@ fields:
     charset: Karakter Seti
     duration: Süre
     focal_point_x: X-Kordinatı
-  directus_users:
+  axis_users:
     first_name: Ad
     last_name: Soyad
     email: E-posta
@@ -1305,7 +1269,7 @@ fields:
     theme_dark: Karanlık Tema
     theme_light_overrides: Parlak Tema Kişileştirmesi
     theme_dark_overrides: Karanlık Tema Kişileştirilmesi
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1359,7 +1323,8 @@ fields:
     public_registration_email_filter: E-Mail Adresi Filtresi
     public_registration_email_filter_note: Sadece bu filtreyle uyuşan kullanıcılar giriş yapabilir.
     public_registration_verify_email: Doğrulanmış Email
-  directus_shares:
+    ai_header_name: Header
+  axis_shares:
     name: Ad
     role: Rol
     password: Parola
@@ -1367,7 +1332,7 @@ fields:
     date_end: Bitiş Tarihi
     max_uses: Maksimum Kullanım
     times_used: Kullanım Sayısı
-  directus_fields:
+  axis_fields:
     collection: Koleksiyon Adı
     icon: Koleksiyon İkonu
     note: Not
@@ -1375,34 +1340,22 @@ fields:
     singleton: Tekil
     translation: Alan Adı Çevirileri
     display_template: Şablon
-  directus_roles:
+  axis_roles:
     name: Rol Adı
     icon: Rol İkonu
     description: Açıklama
     users: Rol'deki Kullanıcılar
     parent: Ebeveyn Rolü
     children: Çocuk Rolü
-  directus_policies:
+  axis_policies:
     name: Politika İsmi
     description: Açıklama
     app_access: Uygulama Erişimş
     admin_access: Yönetici Erişimi
     ip_access: IP Erişimi
     enforce_tfa: 2FA Gerekiyor
-  directus_webhooks:
-    name: İsim
-    method: Metod
-    status: Durum
-    data: Veri
-    header: Header
-    value: Değer
-    headers: Request Headers
-    data_label: Olay Verisini Gönder
-    triggers: Tetikler
-    actions: Aksiyonlar
-    collections: Koleksiyonlar
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: Benim projem...
     project_color_note: Oturum Açma ve Logo Arkaplanı
     project_logo_note: White 40×40 SVG/PNG
@@ -1432,12 +1385,12 @@ field_options:
     basemaps_style: Mapbox Stili
     files_divider_title: Dosya ve Küçük Resimler
     overrides_divider_title: Uygulamada yönlendirme
-  directus_activity:
+  axis_activity:
     login: Oturum Açma
     create: Oluşturma
     update: Güncelleme
     delete: Silme
-  directus_collections:
+  axis_collections:
     track_activity_revisions: Etkinlik ve Revizyonları Takip Et
     only_track_activity: Sadece Etkinlikleri Takip Et
     do_not_track_anything: Hiçbir Şeyi Takip Etme
@@ -1461,7 +1414,7 @@ field_options:
     accountability_divider: İzlenebilirlik
     duplication_divider: Çoğaltma
     preview_divider: Önizleme
-  directus_files:
+  axis_files:
     title: Benzersiz bir başlık...
     description: Opsiyonel bir açıklama...
     location: Opsiyonel bir konum...
@@ -1469,7 +1422,7 @@ field_options:
     focal_point_divider: Odak Noktası
     filename_disk: Diskteki adı...
     filename_download: İndirirkenki adı...
-  directus_roles:
+  axis_roles:
     name: Bu rol için benzersiz bir isim...
     description: Bu rolün bir açıklaması...
     fields:
@@ -1480,7 +1433,7 @@ field_options:
       link_placeholder: Göreceli ya da tam URL...
     collections_name: Koleksiyonlar
     collections_addLabel: Koleksiyon Ekle...
-  directus_users:
+  axis_users:
     preferences_divider: Kullanıcı Tercihleri
     dropdown_auto: Otomatik (Sisteme Göre)
     dropdown_light: Açık Mod
@@ -1492,19 +1445,6 @@ field_options:
     status_dropdown_suspended: Askıda
     status_dropdown_archived: Arşivlenmiş
     token: Güvenli bir erişim anahtarı girin...
-  directus_webhooks:
-    status_options_active: Aktif
-    status_options_inactive: Devre Dışı
-    data_label: Olay Verisini Gönder
-    triggers_divider: Tetikler
-    actions_create: Oluşturma
-    actions_update: Güncelleme
-    actions_delete: Silme
-    actions_login: Oturum Açma
-    headers:
-      header: Header
-      value: Değer
-      add: Header Ekle
 no_fields_in_collection: '{collection} koleksiyonunda henüz hiç öğe yok'
 no_value: Değer yok
 do_nothing: Hiçbir Şey Yapma
@@ -1524,10 +1464,31 @@ live_preview:
   refresh: Önizlemeyi yenile
   new_window: Yeni Pencerede Aç
   toggle_3d: 3D'ye geçiş yap
+  display_options: Görüntüleme Seçenekleri
 shares: Paylaşımlar
 unlimited_usage: Limitsiz kullanım
 no_shares: Gösterilecek paylaşım yok
 new_share: Yeni Paylaşım
+ai:
+  input: Girdi
+  unknown: Bilinmeyen
+  items: Öğeler
+  content: İçerik
+  settings: Ayarlar
+  tool_approval:
+    disabled: Devre Dışı
+  ask_user_submit: Gönder
+  ask_user_next: Sonraki
+ai_tools:
+  items: Öğeler
+  files: Dosyalar
+  folders: Klasörler
+  flows: Akışlar
+  trigger-flow: Tetik Akışı
+  operations: Operasyonlar
+  schema: Şema
+  collections: Koleksiyonlar
+  fields: Alanlar
 mcp_prompts_collection_schema:
   messages_role_user: Kullanıcı
 expired: Süresi Dolmuş
@@ -1562,7 +1523,6 @@ continue_as: >-
 editing_role: '{role} Rolü'
 no_permissions: İzin Yok
 permission_add_collection: Koleksiyona Ekle
-creating_webhook: Webhook Oluşturma
 default_label: Varsayılan
 delete_label: Sil
 delete_are_you_sure: >-
@@ -1687,8 +1647,10 @@ interfaces:
     all_opened: Hepsi Açık
     accordion_mode: Körüklü Liste Modu
     max_one_section_open: En Fazla 1 Bölüm Açık
+  group-tabs:
+    fill_width: Genişliği Doldur
   presentation-links:
-    links: Bağlantılar
+    presentation-links: Butonlar
     style: Stil
     primary: Birincil
     link: Bağlantılar
@@ -1991,13 +1953,15 @@ interfaces:
     value_securely_saved: Değer Güvenli Bir Şekilde Kaydedildi
     generate: Erişim Anahtarı Üret
     regenerate: Yeniden Erişim Anahtarı Üret
-    generate_success_copy: Yukarıdaki belirteci yedeklediğinizden ve kopyaladığınızdan emin olun. Güvenlik nedeniyle, bu sayfayı kaydedip çıktıktan sonra jetonu tekrar göremeyeceksiniz.
     remove_token: Belirteci kaldır
   system-raw-editor:
     system-raw-editor: Ham Düzenleyici
     description: Ham veya bıyık şablon değerlerinin girilmesine izin ver
   input-password:
     input-password: Şifreyi girin
+  header:
+    header: Header
+    links: Bağlantılar
 displays:
   translations:
     translations: Çeviriler
@@ -2368,7 +2332,6 @@ operations:
     name: Yükü Dönüştür
   trigger:
     name: Tetik Akışı
-    description: Bu verileri başka bir akışa iletin
     flows: Akışlar
     flow: Akış
     data: Veri
@@ -2421,3 +2384,4 @@ search_flow: Akış ara...
 percent: Yüzde
 show_password: Şifreyi Göster
 hide_password: Şi̇freyi Gizle
+set_to_now: Şimdiye Ayarla

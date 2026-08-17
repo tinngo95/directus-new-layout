@@ -1,10 +1,10 @@
+import { useEnv } from '@directus/env';
 import { ForbiddenError, InvalidPayloadError } from '@directus/errors';
 import { SchemaBuilder } from '@directus/schema-builder';
 import type { Accountability, Field, RawField } from '@directus/types';
-import { useEnv } from '@directus/env';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import * as cacheModule from '../cache.js';
-import * as getSchemaModule from '../utils/get-schema.js';
+import { fetchPermissions } from '../permissions/lib/fetch-permissions.js';
 import {
 	createMockKnex,
 	createMockTableBuilder,
@@ -13,6 +13,9 @@ import {
 	resetKnexMocks,
 	setupSystemCollectionMocks,
 } from '../test-utils/knex.js';
+import * as getSchemaModule from '../utils/get-schema.js';
+import { FieldsService } from './fields.js';
+import { ItemsService } from './items.js';
 
 vi.mock('@directus/env', () => ({
 	useEnv: vi.fn().mockReturnValue({}),
@@ -39,7 +42,7 @@ vi.mock('../emitter.js', async () => {
 });
 
 vi.mock('./items.js', async () => {
-	const { mockItemsService } = await import('../test-utils/items-service.js');
+	const { mockItemsService } = await import('../test-utils/services/items-service.js');
 	return mockItemsService();
 });
 
@@ -75,6 +78,9 @@ vi.mock('../utils/should-clear-cache.js', () => ({
 
 const mockCreateIndexSpy = vi.fn().mockResolvedValue(undefined);
 
+// Expose a mutable flag so individual tests can toggle the MSSQL client simulation
+let mockIsOneOfClientsMSSQL = false;
+
 vi.mock('../database/helpers/index.js', () => ({
 	getHelpers: vi.fn(() => ({
 		schema: {
@@ -84,6 +90,7 @@ vi.mock('../database/helpers/index.js', () => ({
 			postColumnChange: vi.fn().mockResolvedValue(undefined),
 			setNullable: vi.fn(),
 			generateIndexName: vi.fn((type, collection, field) => `${collection}_${field}_${type}`),
+			isOneOfClients: vi.fn(() => mockIsOneOfClientsMSSQL),
 		},
 		date: {
 			fieldFlagForField: vi.fn().mockReturnValue(null),
@@ -101,12 +108,8 @@ vi.mock('../database/helpers/index.js', () => ({
 	})),
 }));
 
-import { FieldsService } from './fields.js';
-import { ItemsService } from './items.js';
-import { fetchPermissions } from '../permissions/lib/fetch-permissions.js';
-
 const schema = new SchemaBuilder()
-	.collection('directus_fields', (c) => {
+	.collection('axis_fields', (c) => {
 		c.field('id').integer().primary();
 		c.field('collection').string();
 		c.field('field').string();
@@ -230,7 +233,7 @@ describe('Integration Tests', () => {
 
 				service.schemaInspector.columnInfo = vi.fn().mockResolvedValue(mockColumns);
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				const result = await service.readAll('test_collection');
 
@@ -249,7 +252,7 @@ describe('Integration Tests', () => {
 
 				service.schemaInspector.columnInfo = vi.fn().mockResolvedValue([]);
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				await expect(service.readAll('test_collection')).rejects.toThrow(ForbiddenError);
 			});
@@ -273,7 +276,7 @@ describe('Integration Tests', () => {
 
 				service.schemaInspector.columnInfo = vi.fn().mockResolvedValue([mockColumn]);
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				const result = await service.readOne('test_collection', 'name');
 
@@ -290,7 +293,7 @@ describe('Integration Tests', () => {
 
 				service.schemaInspector.columnInfo = vi.fn().mockRejectedValue(new Error('Column not found'));
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				await expect(service.readOne('test_collection', 'nonexistent')).rejects.toThrow(ForbiddenError);
 			});
@@ -314,7 +317,7 @@ describe('Integration Tests', () => {
 					accountability: { role: 'test', admin: false } as Accountability,
 				});
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				await expect(service.readOne('test_collection', 'name')).rejects.toThrow(ForbiddenError);
 			});
@@ -347,7 +350,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([{ id: 1 }]);
+				tracker.on.select('axis_fields').response([{ id: 1 }]);
 
 				const field = {
 					field: 'id',
@@ -364,7 +367,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 				tracker.on.select('max').response([{ max: 1 }]);
 				// Mock any DDL queries
 				tracker.on.any(/alter table/i).response([]);
@@ -412,7 +415,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 				tracker.on.select('max').response([{ max: 1 }]);
 
 				const alterTableSpy = vi.fn();
@@ -465,7 +468,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 				tracker.on.select('max').response([{ max: 1 }]);
 				// Mock any DDL queries
 				tracker.on.any(/alter table/i).response([]);
@@ -511,7 +514,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				// Create schema with an alias field (no actual column)
 				const schemaWithAlias = {
@@ -570,7 +573,7 @@ describe('Integration Tests', () => {
 
 				service.schemaInspector.columnInfo = vi.fn().mockResolvedValue([mockColumn]);
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				const field: RawField = {
 					field: 'id',
@@ -591,7 +594,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([{ id: 1, collection: 'test_collection', field: 'name' }]);
+				tracker.on.select('axis_fields').response([{ id: 1, collection: 'test_collection', field: 'name' }]);
 
 				const updateOneSpy = vi.spyOn(ItemsService.prototype, 'updateOne').mockResolvedValue('name');
 
@@ -632,7 +635,7 @@ describe('Integration Tests', () => {
 					accountability: null,
 				});
 
-				tracker.on.select('directus_fields').response([]);
+				tracker.on.select('axis_fields').response([]);
 
 				const createOneSpy = vi.spyOn(ItemsService.prototype, 'createOne').mockResolvedValue(1);
 
@@ -742,7 +745,7 @@ describe('Integration Tests', () => {
 				});
 
 				// Override default empty response with specific field data
-				tracker.on.select('directus_fields').response([{ collection: 'test_collection', field: 'name' }]);
+				tracker.on.select('axis_fields').response([{ collection: 'test_collection', field: 'name' }]);
 				// Mock any DDL queries
 				tracker.on.any(/alter table/i).response([]);
 
@@ -772,7 +775,7 @@ describe('Integration Tests', () => {
 				});
 
 				// Override default empty response with specific field data
-				tracker.on.select('directus_fields').response([{ collection: 'test_collection', field: 'name' }]);
+				tracker.on.select('axis_fields').response([{ collection: 'test_collection', field: 'name' }]);
 				// Mock any DDL queries
 				tracker.on.any(/alter table/i).response([]);
 
@@ -1310,6 +1313,121 @@ describe('Integration Tests', () => {
 				service.addColumnToTable(table as any, 'test_collection', field);
 
 				expect(table.string).toHaveBeenCalledWith('name', 255);
+			});
+
+			test('should use string column with null max_length on non-MSSQL (falls to undefined)', () => {
+				// Ensure we're NOT in MSSQL mode
+				mockIsOneOfClientsMSSQL = false;
+
+				const service = new FieldsService({
+					knex: db,
+					schema,
+				});
+
+				const columnBuilder = {
+					defaultTo: vi.fn().mockReturnThis(),
+					notNullable: vi.fn().mockReturnThis(),
+					nullable: vi.fn().mockReturnThis(),
+					unique: vi.fn().mockReturnThis(),
+					index: vi.fn().mockReturnThis(),
+					primary: vi.fn().mockReturnThis(),
+				};
+
+				const table = {
+					string: vi.fn().mockReturnValue(columnBuilder),
+					text: vi.fn().mockReturnValue(columnBuilder),
+				};
+
+				const field: Field = {
+					collection: 'test_collection',
+					field: 'description',
+					type: 'string',
+					schema: {
+						name: 'description',
+						table: 'test_collection',
+						data_type: 'text',
+						default_value: null,
+						max_length: null,
+						numeric_precision: null,
+						numeric_scale: null,
+						is_generated: false,
+						generation_expression: null,
+						is_nullable: true,
+						is_unique: false,
+						is_indexed: false,
+						is_primary_key: false,
+						has_auto_increment: false,
+						foreign_key_column: null,
+						foreign_key_table: null,
+					},
+					meta: null,
+					name: '',
+				};
+
+				service.addColumnToTable(table as any, 'test_collection', field);
+
+				// Non-MSSQL: uses table.string with undefined length (not table.text)
+				expect(table.text).not.toHaveBeenCalled();
+				expect(table.string).toHaveBeenCalledWith('description', undefined);
+			});
+
+			test('should use text column for null max_length on MSSQL to emit nvarchar(max)', () => {
+				// Simulate MSSQL client
+				mockIsOneOfClientsMSSQL = true;
+
+				const service = new FieldsService({
+					knex: db,
+					schema,
+				});
+
+				const columnBuilder = {
+					defaultTo: vi.fn().mockReturnThis(),
+					notNullable: vi.fn().mockReturnThis(),
+					nullable: vi.fn().mockReturnThis(),
+					unique: vi.fn().mockReturnThis(),
+					index: vi.fn().mockReturnThis(),
+					primary: vi.fn().mockReturnThis(),
+				};
+
+				const table = {
+					string: vi.fn().mockReturnValue(columnBuilder),
+					text: vi.fn().mockReturnValue(columnBuilder),
+				};
+
+				const field: Field = {
+					collection: 'test_collection',
+					field: 'description',
+					type: 'string',
+					schema: {
+						name: 'description',
+						table: 'test_collection',
+						data_type: 'nvarchar',
+						default_value: null,
+						max_length: null,
+						numeric_precision: null,
+						numeric_scale: null,
+						is_generated: false,
+						generation_expression: null,
+						is_nullable: true,
+						is_unique: false,
+						is_indexed: false,
+						is_primary_key: false,
+						has_auto_increment: false,
+						foreign_key_column: null,
+						foreign_key_table: null,
+					},
+					meta: null,
+					name: '',
+				};
+
+				service.addColumnToTable(table as any, 'test_collection', field);
+
+				// MSSQL with null max_length must use table.text() to produce nvarchar(max)
+				expect(table.text).toHaveBeenCalledWith('description');
+				expect(table.string).not.toHaveBeenCalled();
+
+				// Reset flag so other tests are unaffected
+				mockIsOneOfClientsMSSQL = false;
 			});
 
 			test('should add integer column with auto increment', () => {

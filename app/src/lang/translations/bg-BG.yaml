@@ -131,7 +131,6 @@ create_role: Създаване на роля
 create_user: Създаване на потребител
 message: Съобщение
 delete_panel: Изтриване на панела
-create_webhook: Създаване на уеб-кука
 create_custom_translation: Създайте персонализиран превод
 edit_custom_translation: Редактиране на персонализиран превод
 no_custom_translations: Без персонализирани преводи
@@ -331,9 +330,9 @@ geometry:
 theme_auto: Автоматично (въз основа на системата)
 theme_light: Светъл режим
 theme_dark: Тъмен режим
-theme_directus_default: Directus по подразбиране
-theme_directus_minimal: Directus минимално
-theme_directus_colormatch: Directus Съвпадение на цветовете
+theme_axis_default: Directus по подразбиране
+theme_axis_minimal: Directus минимално
+theme_axis_colormatch: Directus Съвпадение на цветовете
 not_available_for_type: Не е налично за типът
 create_translations: Създаване на преводи
 auto_refresh: Автоматично опресняване
@@ -426,6 +425,7 @@ confirm_revert_body: Възстановяване на записа към из�
 display: Изглед
 settings_update_success: Настройките са обновени
 title: Заглавие
+subtitle: Подзаглавие
 revision_delta_created: Създаден
 revision_delta_created_externally: Външно-създаден запис
 revision_delta_updated: '1 поле е обновено | {count} полета са обновени'
@@ -451,6 +451,8 @@ related_collection: Релативна колекция
 related_collections: Релационни колекции
 translations_collection: Колекция с преводи
 languages_collection: Колекция с езици
+translations_preview_collections: Колекции
+translations_preview_fields: Полета
 import_data_input_placeholder: CSV или JSON...
 import_data_button: Започване на импортирането
 import_data_indeterminate: Импортиране на данните...
@@ -604,12 +606,6 @@ file_count: 'Няма файлове | Един файл | {count} файла'
 no_files_copy: Тук не са открити файлове.
 user_count: 'Няма потребители | Един потребител | {count} потребителя'
 no_users_copy: Все още няма потребители към ролята.
-webhooks_count: 'Няма уеб-куки | 1 уеб-кука | {count} уеб-куки'
-webhooks_deprecation_notice: |
-  Webhooks са отхвърлени и по-нататъшното им използване не се препоръчва.
-
-  Моля, използвайте **Flows** с [Webhook/Request URL операция](https://docs.directus.io/app/flows/operations.html#webhook-request-url) вместо това.
-no_webhooks_copy: Няма зададени уеб-куки. Натиснете бутона по-долу за да започнете.
 no_notifications: Няма известия
 no_notifications_copy: Всичко е прегледано!
 activity_log: Дневник на активността
@@ -620,7 +616,6 @@ no_collections: Няма колекции
 create_collection: Създаване на колекция
 no_collections_copy_admin: Все още няма колекции. Натиснете бутона по-долу за да започнете.
 no_collections_copy: Все още нямате никакви колекции. Свържете се със системния администратор.
-relationship_not_setup: Релацията не е конфигурирана правилно
 no_singleton_relations: Връзките към Singletons не се поддържат
 display_template_not_setup: Настройките за показване не са конфигурирани правилно
 collection_field_not_setup: Настройките на полето от колекцията, не са конфигурирани правилно
@@ -640,7 +635,6 @@ action: Действие
 ip_address: IP адрес
 user_agent: Потребителски агент
 origin: Произход
-webhooks: Уеб-куки
 decimals: Десетични знаци
 value_decimals: Десетични знаци
 min_value: Минимална стойност
@@ -724,7 +718,6 @@ errors:
   VALUE_OUT_OF_RANGE: Стойността е извън границите
   VALUE_TOO_LONG: Стойността е твърде дълга
 security: Сигурност
-value_hashed: Хеширана стойност
 bookmark_name: Име на отметката...
 create_bookmark: Създаване на отметка
 edit_bookmark: Редактиране на отметката
@@ -739,7 +732,6 @@ unexpected_error: Неочаквана грешка
 copy_details: Копиране на детайли
 no_app_access: Без достъп до приложението
 no_app_access_copy: Не е позволено използването на администраторското приложение от потребителя.
-password_reset_sent: Ако профилът съществува, ще бъде изпратен имейл с подсигурена връзка за нулиране на паролата
 password_reset_successful: Паролата е нулирана успешно
 back: Назад
 filter: Филтриране
@@ -894,10 +886,8 @@ label: Надпис
 flows: Автоматизирани процеси
 flow: Процес
 select_a_flow: Избор на процес
-run_flow_confirm: Сигурни ли сте, че искате да изпълните този процес?
 run_flow_on_current_collection: Стартиране на процеса за текущата колекция
 run_flow_on_current: Изпълнение на процеса на текущия елемент
-run_flow_on_current_edited_confirm: Записът може да бъде редактиран от процеса, сигурни ли сте, че искате да го изпълните?
 run_flow_on_selected: Първо изберете един или повече елементи | Изпълнение на процеса на 1 избран елемент | Стартирайте Flow върху {n} избрани елементи
 run_flow: Стартирайте процеса
 field_name_placeholder: Въведете име на поле...
@@ -937,6 +927,14 @@ operation_key_unique_error: Оперативните ключове трябва
 operation_handle_resolve: 'Изпълнение: Натиснете за добавяне или придърпайте за пренасочване'
 operation_handle_reject: 'Отхвърляне: Натиснете за добавяне или придърпайте за пренасочване'
 insights: Задълбочен анализ
+deployment:
+  provider:
+    settings:
+      delete_confirm: Действието е завинаги и не може да бъде отменено. Сигурни ли сте, че искате да продължите?
+    run:
+      cancel_confirm: Действието е завинаги и не може да бъде отменено. Сигурни ли сте, че искате да продължите?
+  target_value:
+    preview: Преглед
 dashboard: Табло
 panel: Панел
 panel_options: Настройки на панела
@@ -1064,7 +1062,6 @@ no_options_available: Не са налични настройки
 settings_data_model: Модел на данните
 settings_project: Настройки
 settings_appearance: Външен вид
-settings_webhooks: Уеб-куки
 settings_flows: Автоматизирани процеси
 settings_presets: Отметки
 settings_translations: Преводи
@@ -1091,45 +1088,6 @@ discard_changes_copy: Сигурни ли сте, че искате да отх�
 show_x_axis: Показване на оста по X
 show_y_axis: Показване на оста по Y
 keep_editing: Редактиране
-page_help_collections_overview: '**Обзор на колекциите** — Показват се всички налични колекции до които имате достъп.'
-page_help_collections_collection: >-
-  **Преглед на записи** — Показват се всички достъпни за вас записи от {collection}. Предоставена е възможност за персонализация на оформлението, филтрите и подредбата, така, че да се впишат по-добре към вашите нужди, дори е възможно създаването на заготовка за бърз достъп от създадената конфигурация.
-page_help_collections_item: >-
-  **Детайли за запис** — Формуляр за преглед и управление на записа. Страничният панел също съдържа и пълна история на ревизиите, и коментарите към него.
-page_help_activity_collection: >-
-  **Поток на активността** — Подробен списък на цялата активност по съдържанието, записите, потребителите и системата.
-page_help_docs_global: >-
-  **Обзор на документацията** — Обща и техническа документация, специфична за версията и схемата на вашият проект.
-page_help_files_collection: >-
-  **Файлова библиотека** — Показват се всички достъпни за вас файлове. Предоставена е възможност за персонализация на оформлението, филтрите и подредбата, така, че да се впишат по-добре към вашите нужди, дори е възможно създаването на заготовка за бърз достъп от създадената конфигурация.
-page_help_files_item: >-
-  **Детайли за файл** — Формуляр за управление на мета-данните, редактиране на оригиналния файл и обновяване на настройките при достъп.
-page_help_settings_project: "**Настройки** — Опциите за глобална конфигурация на вашия проект."
-page_help_settings_appearance: "**Външен вид** — Външен вид на вашия проект и опции за тема."
-page_help_settings_extensions: '**Разширения** — Разширенията, инсталирани във вашия проект.'
-page_help_settings_datamodel_collections: >-
-  **Модел на данните: Колекции** — Показват се всички налични колекции. Това включва всички видими, невидими, системни, както и все още не конфигурираните таблици в базата от данни, които могат да бъдат добавяни като колекции.
-page_help_settings_datamodel_fields: >-
-  **Модел на данните: Колекция** — Формуляр за управление на тази колекция и нейните полета.
-page_help_settings_roles_item: "**Детайли за роля** — Управление на позволенията на ролята, както и някои други настройки."
-page_help_settings_presets_collection: >-
-  **Преглед на заготовките** — Показват се всички заготовки от изгледи, включително за отделните: потребител, роля, и глобални отметки, както и изгледите по подразбиране.
-page_help_settings_presets_item: >-
-  **Детайли за заготовка** — Формуляр за управление на отметките и заготовките от изгледи по подразбиране отнасящи се за колекциите.
-page_help_settings_webhooks_collection: '**Преглед на уеб-куки** — Показват се всички уеб-куки в проекта.'
-page_help_settings_webhooks_item: '**Детайли за уеб-кука** — Формуляр за създаване и управление на уеб-куките в проекта.'
-page_help_settings_flows_collection: '**Преглед на автоматизираните процеси** — Показват се всички налични автоматизирани процеси в проекта.'
-page_help_settings_flows_item: '**Детайлен изглед на автоматизиран процес** — Работен плот за управление на един или множество операции.'
-page_help_settings_translations_collection: '**Преглед на персонализирани преводи** — Изброява всички персонализирани преводи в рамките на проекта.'
-page_help_settings_translations_item: '**Подробности за персонализирани преводи** — Форма за преглед и управление на този елемент.'
-page_help_users_collection: '**Потребители** — Показват се всички потребители в системата на проекта.'
-page_help_users_item: >-
-  **Детайли за потребител** — Управление на информацията на вашия потребителския профил, или детайлен преглед на друг потребител.
-page_help_insights_overview: '**Задълбочен анализ** — Показване на всички налични табла до които имате достъп.'
-page_help_insights_dashboard: '**Табло** — Работен плот за управление на един или множество панели'
-page_help_marketplace_account: '**Акаунт** — Издател или поддържащ публикувано разширение.'
-page_help_marketplace_registry: '**Регистър** — Разширения, налични в Directus Marketplace.'
-page_help_marketplace_extension: '**Разширение** — Разширение в Directus Marketplace.'
 activity_feed: Поток на активността
 add_new: Добави нов запис
 create_new: Създаване
@@ -1157,32 +1115,30 @@ content: Съдържание
 singleton: Сек
 singleton_label: Третиране, като единствен обект
 system_fields_locked: Системните полета са заключени и не могат да бъдат променяни
-directus_collection:
-  directus_activity: Профилирани логове за всички събития
-  directus_collections: Допълнителна кофигурация и данни
-  directus_dashboards: Табла в модула за задълбочен анализ
-  directus_fields: Допълнителна кофигурация и данни
-  directus_files: Мета данни за всички файлове
-  directus_flows: Автоматизирани процеси
-  directus_folders: Виртуални директории за файловете
-  directus_migrations: Версия на базата данни която се използва
-  directus_notifications: Известия, изпратени до потребителите
-  directus_operations: Задачи които се изпълняват в автоматизиран процес
-  directus_panels: Панели в таблото на задълбочения анализ
-  directus_presets: Заготовки на началните стойности и отметките за колекциите
-  directus_relations: Релационни настройки и мета данни
-  directus_revisions: Моментни данни за цялата активност
-  directus_roles: Групи от позволения за системните потребители
-  directus_sessions: Потребителски сесии
-  directus_settings: Настройки за проекти
-  directus_shares: Проследяване на външно споделените записи
-  directus_users: Системни потребители за платформата
-  directus_webhooks: Конфигурация от HTTP завките базирани на събития
-  directus_translations: Преводи по поръчка
-  directus_versions: Версии на съдържанието за елементи
-  directus_extensions: Конфигуриране на разширения
+axis_collection:
+  axis_activity: Профилирани логове за всички събития
+  axis_collections: Допълнителна кофигурация и данни
+  axis_dashboards: Табла в модула за задълбочен анализ
+  axis_fields: Допълнителна кофигурация и данни
+  axis_files: Мета данни за всички файлове
+  axis_folders: Виртуални директории за файловете
+  axis_migrations: Версия на базата данни която се използва
+  axis_notifications: Известия, изпратени до потребителите
+  axis_operations: Задачи които се изпълняват в автоматизиран процес
+  axis_panels: Панели в таблото на задълбочения анализ
+  axis_presets: Заготовки на началните стойности и отметките за колекциите
+  axis_relations: Релационни настройки и мета данни
+  axis_revisions: Моментни данни за цялата активност
+  axis_roles: Групи от позволения за системните потребители
+  axis_sessions: Потребителски сесии
+  axis_settings: Настройки за проекти
+  axis_shares: Проследяване на външно споделените записи
+  axis_users: Системни потребители за платформата
+  axis_translations: Преводи по поръчка
+  axis_versions: Версии на съдържанието за елементи
+  axis_extensions: Конфигуриране на разширения
 fields:
-  directus_activity:
+  axis_activity:
     item: Първичен ключ на записа
     action: Действие
     collection: Колекция
@@ -1193,7 +1149,7 @@ fields:
     origin: Произход
     ip: IP адрес
     revisions: Ревизии
-  directus_collections:
+  axis_collections:
     collection: Колекция
     icon: Икона
     note: Бележка
@@ -1210,7 +1166,7 @@ fields:
     versioning: Версиониране
     archive_field: Поле за архивен статус
     item_duplication_fields: Дублиране на полета при създаване на нов от стар запис
-  directus_files:
+  axis_files:
     $thumbnail: Умалена картинка
     title: Заглавие
     description: Описание
@@ -1236,7 +1192,7 @@ fields:
     duration: Продължителност
     focal_point_x: Координата по X
     focal_point_y: Координата по Y
-  directus_users:
+  axis_users:
     first_name: Име
     last_name: Фамилия
     email: Имейл
@@ -1268,7 +1224,7 @@ fields:
     theme_dark: Тъмна тема
     theme_light_overrides: Персонализиране на светла тема
     theme_dark_overrides: Персонализиране на тъмна тема
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1316,7 +1272,8 @@ fields:
     custom_aspect_ratios: Собствени аспектни съотношения
     theme_light_overrides: Персонализиране на светла тема
     theme_dark_overrides: Персонализиране на тъмна тема
-  directus_shares:
+    ai_header_name: Хедър
+  axis_shares:
     name: Име
     role: Роля
     password: Парола
@@ -1324,7 +1281,7 @@ fields:
     date_end: Крайна дата
     max_uses: Максимален брой ползвания
     times_used: Брой ползвания
-  directus_fields:
+  axis_fields:
     collection: Име на колекцията
     icon: Икона на колекцията
     note: Бележка
@@ -1332,27 +1289,15 @@ fields:
     singleton: Сек
     translation: Превод на името на полето
     display_template: Шаблон
-  directus_roles:
+  axis_roles:
     name: Име на ролята
     icon: Икона на ролята
     description: Описание
     users: Потребители към ролята
-  directus_policies:
+  axis_policies:
     description: Описание
-  directus_webhooks:
-    name: Име
-    method: Метод
-    status: Статус
-    data: Данни
-    header: Хедър
-    value: Стойност
-    headers: Хедъри при заявката
-    data_label: Изпращане на данните
-    triggers: Задействане
-    actions: Действия
-    collections: Колекции
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: Моят проект...
     project_color_note: Фон на логото и вход-а
     project_logo_note: Бялa 40x40 SVG/PNG
@@ -1382,12 +1327,12 @@ field_options:
     basemaps_style: Mapbox стил
     files_divider_title: Файлове и картинки
     overrides_divider_title: Преопределяне в приложението
-  directus_activity:
+  axis_activity:
     login: Вход
     create: Създаване
     update: Обновяване
     delete: Изтриване
-  directus_collections:
+  axis_collections:
     track_activity_revisions: Проследяване на активността и ревизиите
     only_track_activity: Проследяване само на активността
     do_not_track_anything: Без следене
@@ -1413,7 +1358,7 @@ field_options:
     preview_divider: Преглед
     content_versioning_divider: Версии на съдържанието
     enable_versioning: Активирайте управлението на версии
-  directus_files:
+  axis_files:
     title: Уникално заглавие...
     description: Незадължително описание...
     location: Незадължително местоположение...
@@ -1421,7 +1366,7 @@ field_options:
     focal_point_divider: Фокусна точка
     filename_disk: Име при запис...
     filename_download: Име при изтегляне...
-  directus_roles:
+  axis_roles:
     name: Уникално име за ролята...
     description: Описание на ролята...
     fields:
@@ -1432,7 +1377,7 @@ field_options:
       link_placeholder: Релативен или абсолютен URL...
     collections_name: Колекции
     collections_addLabel: Добавяне на колекция...
-  directus_users:
+  axis_users:
     preferences_divider: Потребителски настройки
     dropdown_auto: Автоматична (според системата)
     dropdown_light: Светъл режим
@@ -1444,19 +1389,6 @@ field_options:
     status_dropdown_suspended: Спрян
     status_dropdown_archived: Архивиран
     token: Въвеждане на сигурен токен...
-  directus_webhooks:
-    status_options_active: Активна
-    status_options_inactive: Неактивна
-    data_label: Изпращане на данните
-    triggers_divider: Задействане
-    actions_create: Създаване
-    actions_update: Обновяване
-    actions_delete: Изтриване
-    actions_login: Вход
-    headers:
-      header: Хедър
-      value: Стойност
-      add: Добавяне на хедър
 no_fields_in_collection: 'Все още няма полета в „{collection}“'
 no_value: Няма стойност
 do_nothing: Без действие
@@ -1478,10 +1410,31 @@ live_preview:
   new_window: Отваряне в нов прозорец
   close_window: Отворете в разделен изглед
   toggle_3d: Превключване на 3D
+  display_options: Опции на дисплея
 shares: Споделяния
 unlimited_usage: Неограничено използване
 no_shares: Не е споделено
 new_share: Ново споделяне
+ai:
+  input: Текстово поле
+  unknown: Неизвестен
+  items: Записи
+  content: Съдържание
+  settings: Настройки
+  tool_approval:
+    disabled: Изключване
+  ask_user_submit: Изпращане
+  ask_user_next: Напред
+ai_tools:
+  items: Записи
+  files: Файлове
+  folders: Папки
+  flows: Автоматизирани процеси
+  trigger-flow: Задействане на процес
+  operations: Операции
+  schema: Схема
+  collections: Колекции
+  fields: Полета
 mcp_prompts_collection_schema:
   messages_role_user: Потребител
 expired: Просрочен
@@ -1515,7 +1468,6 @@ continue_label: Продължаване
 continue_as: >-
   {name} в момента е оторизиран. Ако разпознавате профила, изберете бутона за продължаване.
 editing_role: 'Роля - {role}'
-creating_webhook: Създаване на уеб-кука
 default_label: По подразбиране
 delete_label: Изтриване
 delete_are_you_sure: >-
@@ -1636,8 +1588,10 @@ interfaces:
     all_opened: Всички са отворени
     accordion_mode: Акордионен режим
     max_one_section_open: До 1 отворена секция
+  group-tabs:
+    fill_width: Изпълване по ширина
   presentation-links:
-    links: Връзки
+    presentation-links: Бутони
     style: Стил
     primary: Главен
     link: Връзки
@@ -1949,11 +1903,13 @@ interfaces:
     value_securely_saved: Стойността е запазена подсигурено
     generate: Генериране на токен
     regenerate: Регенериране на токен
-    generate_success_copy: Поради мерки за сигурност, след запазване и напускане на тази страница, токенът няма да бъде достъпен за повторно показване. Уверете се, че сте го записали странично.
     remove_token: Изтриване на токен
   system-raw-editor:
     system-raw-editor: Редактор в суров вид
     description: Позволява въвеждане на сурови стойности или mustache шаблони
+  header:
+    header: Хедър
+    links: Връзки
 displays:
   translations:
     translations: Преводи
@@ -2257,11 +2213,9 @@ triggers:
 a_flow_uuid: Избор на процес за задействане...
 any_string_or_json: Всякакъв низ или JSON...
 item_payload_placeholder: Това трябва да е JSON документа, който ще се използва при актуализирането на полетата на записа...
-operation_variables_note: Данните от операцията са достъпни чрез променливи като **{'{'}{'{'}$last{'}'}{'}'}**, **{'{'}{'{'}$trigger{'}'}{'}'}** и **{'{'}{'{'}$accountability{'}'}{'}'}**, или за достъп до предишната операция чрез **{'{'}{'{'}operation_key{'}'}{'}'}**.'
 operations:
   condition:
     name: Условие
-    description: Маршрутизиране на процес базирано на If / Else логика
   exec:
     name: Изпълняване на скрипт
     description: Изпълняване на потребителски код за промяна на съдържанието
@@ -2345,7 +2299,6 @@ operations:
     description: Промяна на JSON съдържанието на процеса
   trigger:
     name: Задействане на процес
-    description: Подаване на данните към друг процес
     flows: Автоматизирани процеси
     flow: Процес
     data: Данни
@@ -2399,3 +2352,4 @@ search_flow: Поток на търсене...
 percent: Процент
 show_password: Показване на паролата
 hide_password: Скриване на паролата
+set_to_now: Сегашно време

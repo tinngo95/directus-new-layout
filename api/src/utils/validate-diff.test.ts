@@ -1,5 +1,3 @@
-import { describe, expect, test } from 'vitest';
-import type { Collection } from '../types/collection.js';
 import type {
 	Snapshot,
 	SnapshotCollection,
@@ -10,6 +8,8 @@ import type {
 	SnapshotSystemField,
 	SnapshotWithHash,
 } from '@directus/types';
+import { describe, expect, test } from 'vitest';
+import type { Collection } from '../types/collection.js';
 import { validateApplyDiff } from './validate-diff.js';
 
 test('should fail on invalid diff schema', () => {
@@ -30,6 +30,17 @@ test('should fail on invalid hash', () => {
 	expect(() => validateApplyDiff(diff, snapshot)).toThrowError(
 		"Provided hash does not match the current instance's schema hash",
 	);
+});
+
+test('should bypass hash validation when force option is true', () => {
+	const diff = {
+		hash: 'abc',
+		diff: { collections: [{ collection: 'test', diff: [] }], fields: [], systemFields: [], relations: [] },
+	} as SnapshotDiffWithHash;
+
+	const snapshot = { hash: 'xyz' } as SnapshotWithHash;
+
+	expect(() => validateApplyDiff(diff, snapshot, true)).not.toThrowError();
 });
 
 describe('should throw accurate error', () => {

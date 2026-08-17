@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { keyMap, systemKeys } from '@/composables/use-shortcut';
+import { keyMap, systemKeys } from '@directus/composables';
 import slugify from '@sindresorhus/slugify';
 import { isNil, omit } from 'lodash';
 import { computed, ref, useAttrs } from 'vue';
 import { useI18n } from 'vue-i18n';
+import VIcon from './v-icon/v-icon.vue';
 
 defineOptions({ inheritAttrs: false });
 
@@ -355,10 +356,10 @@ function useInlineWarning() {
 					@keydown.enter="$emit('keydown:enter', $event)"
 				/>
 			</slot>
-			<v-icon v-if="inlineWarning" v-tooltip="inlineWarning" name="warning" class="inline-warning" />
+			<VIcon v-if="!nonEditable && inlineWarning" v-tooltip="inlineWarning" name="warning" class="inline-warning" />
 			<span v-if="suffix" class="suffix">{{ suffix }}</span>
 			<span v-if="type === 'number' && !hideArrows && !nonEditable">
-				<v-icon
+				<VIcon
 					:class="{ disabled: !isStepUpAllowed }"
 					name="keyboard_arrow_up"
 					class="step-up"
@@ -367,7 +368,7 @@ function useInlineWarning() {
 					:disabled="!isStepUpAllowed"
 					@click="stepUp"
 				/>
-				<v-icon
+				<VIcon
 					:class="{ disabled: !isStepDownAllowed }"
 					name="keyboard_arrow_down"
 					class="step-down"
@@ -411,7 +412,7 @@ function useInlineWarning() {
 	block-size: var(--theme--form--field--input--height);
 
 	.prepend-outer {
-		margin-inline-end: 8px;
+		margin-inline-end: 0.4375rem;
 	}
 
 	.input {
@@ -432,15 +433,15 @@ function useInlineWarning() {
 		box-shadow: var(--theme--form--field--input--box-shadow);
 
 		.prepend {
-			margin-inline-end: 8px;
+			margin-inline-end: 0.4375rem;
 		}
 
 		.step-up {
-			margin-block-end: -8px;
+			margin-block-end: -0.4375rem;
 		}
 
 		.step-down {
-			margin-block-start: -8px;
+			margin-block-start: -0.4375rem;
 		}
 
 		.step-up,
@@ -458,9 +459,9 @@ function useInlineWarning() {
 			}
 
 			&.disabled {
-				--arrow-color: var(--v-input-border-color);
+				--arrow-color: var(--theme--foreground-subdued);
 
-				cursor: auto;
+				cursor: not-allowed;
 			}
 		}
 
@@ -498,13 +499,13 @@ function useInlineWarning() {
 
 		.append {
 			flex-shrink: 0;
-			margin-inline-start: 8px;
+			margin-inline-start: 0.4375rem;
 		}
 	}
 
 	input {
 		flex-grow: 1;
-		inline-size: 20px; /* allows flex to grow/shrink to allow for slots */
+		inline-size: 1.125rem; /* allows flex to grow/shrink to allow for slots */
 		block-size: 100%;
 		padding: var(--theme--form--field--input--padding);
 		padding-inline: 0;
@@ -535,10 +536,10 @@ function useInlineWarning() {
 	}
 
 	&.small {
-		block-size: 38px;
+		block-size: 2.125rem;
 
 		.input {
-			padding: 8px 12px;
+			padding: 0.4375rem 0.6875rem;
 		}
 	}
 
@@ -554,7 +555,7 @@ function useInlineWarning() {
 		cursor: pointer;
 
 		&.disabled {
-			cursor: auto;
+			cursor: not-allowed;
 		}
 
 		input {
@@ -573,7 +574,7 @@ function useInlineWarning() {
 		}
 
 		.append-outer {
-			margin-inline-start: 8px;
+			margin-inline-start: 0.4375rem;
 		}
 	}
 
@@ -585,7 +586,15 @@ function useInlineWarning() {
 	.inline-warning {
 		--v-icon-color: var(--theme--warning);
 
-		margin-inline-end: 8px;
+		margin-inline-end: 0.4375rem;
+	}
+
+	&.disabled .inline-warning {
+		--v-icon-color: var(--theme--foreground-subdued);
+
+		&:hover {
+			--v-icon-color: var(--theme--warning);
+		}
 	}
 }
 </style>

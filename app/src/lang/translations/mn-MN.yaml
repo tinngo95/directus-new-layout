@@ -134,7 +134,6 @@ create_policy: Бодлого үүсгэх
 create_user: Хэрэглэгч үүсгэх
 message: Зурвас
 delete_panel: Хавтан устгах
-create_webhook: Webhook үүсгэх
 create_custom_translation: Тохируулгат орчуулга үүсгэх
 edit_custom_translation: Тохируулгат орчуулгыг засах
 no_custom_translations: Тохируулгат орчуулга байхгүй байна
@@ -341,9 +340,9 @@ geometry:
 theme_auto: Автомат (Системийн тохиргоо)
 theme_light: Өдрийн горим
 theme_dark: Шөнийн горим
-theme_directus_default: Directus өгөгдмөл
-theme_directus_minimal: Directus минимал
-theme_directus_colormatch: Directus өнгөний зохицол
+theme_axis_default: Directus өгөгдмөл
+theme_axis_minimal: Directus минимал
+theme_axis_colormatch: Directus өнгөний зохицол
 not_available_for_type: Энэ төрөлд боломжгүй
 create_translations: Орчуулга үүсгэх
 auto_refresh: Автоматаар шинэчлэх
@@ -439,6 +438,7 @@ confirm_revert_body: Энэ нь оролтыг сонгосон төлөв рү
 display: Харагдах байдал
 settings_update_success: Тохиргоо шинэчлэгдлээ
 title: Гарчиг
+subtitle: Дэд гарчиг
 revision_delta_created: Үүссэн
 revision_delta_created_externally: Гадна үүссэн
 revision_delta_updated: '1 талбар шинэчлэгдсэн | {count} талбаруудыг шинэчиллээ'
@@ -465,6 +465,8 @@ related_collection: Хамааралтай бүрдэл
 related_collections: Хамааралтай бүрдлүүд
 translations_collection: Орчуулгын бүрдлүүд
 languages_collection: Хэлний бүрдлүүд
+translations_preview_collections: Бүрдлүүд
+translations_preview_fields: Талбарууд
 import_data_input_placeholder: CSV эсвэл JSON...
 import_data_button: Импортлож эхлэх
 import_data_indeterminate: Өгөгдлийг импортлож байна...
@@ -628,10 +630,6 @@ file_count: 'Файл байхгүй | Нэг файл | {count} файлууд'
 no_files_copy: Энд файл байхгүй байна.
 user_count: 'Хэрэглэгч байхгүй | Нэг хэрэглэгч | {count} хэрэглэгчид'
 no_users_copy: Ийм үүрэгтэй хэрэглэгч одоогоор байхгүй байна.
-webhooks_count: 'Вэбхүүк байхгүй | Нэг вэбхүүк | {count} вэбхүүкүүд'
-webhooks_deprecation_notice: |
-  Вэбхүүк ашиглагдахаа больсон бөгөөд цаашид ашиглахгүй байхыг сануулж байна. Оронд нь **Урсгалууд**-ыг [Вэбхүүк / URL үйлдлийн хүсэлт]-тэй хамт ашиглана уу. (https://docs.directus.io/app/flows/operations.html#webhook-request-url).
-no_webhooks_copy: Вэбхүүк одоогоор тохируулагдаагүй байна. Доорх хэсгээс үүсгэнэ үү.
 no_notifications: Мэдэгдэл байхгүй
 no_notifications_copy: Танд одоогоор мэдэгдэл байхгүй байна!
 activity_log: Үйл ажиллагааны бүртгэл
@@ -642,7 +640,6 @@ no_collections: Бүрдэл байхгүй байна
 create_collection: Бүрдэл үүсгэх
 no_collections_copy_admin: Бүрдэл одоогоор үүсгэгдээгүй байна. Доорх товчлуурыг дарж үүсгэнэ үү.
 no_collections_copy: Бүрдэл одоогоор үүсгэгдээгүй байна. Тухайн системийн админтай холбогдоно уу.
-relationship_not_setup: Харилцаа нь зөв тохируулагдаагүй байна
 no_singleton_relations: Синглтонтой харгалзах харилцаа дэмжигддэггүй
 display_template_not_setup: Харагдах байдлын загвар буруу тохируулагдсан байна
 collection_field_not_setup: Бүрдлийн талбар буруу тохируулагдсан байна
@@ -662,7 +659,6 @@ action: Үйлдэл
 ip_address: IP хаяг
 user_agent: Хэрэглэгчийн агент
 origin: Эх
-webhooks: Вэбхүүкүүд
 decimals: Аравтын бутархай
 value_decimals: Аравтын бутархайн утга
 min_value: Хамгийн бага утга
@@ -746,7 +742,6 @@ errors:
   VALUE_OUT_OF_RANGE: Утга нь хязгаарыг давсан байна
   VALUE_TOO_LONG: Утга нь хэт урт байна
 security: Аюулгүй байдал
-value_hashed: Утгыг найдвартай хэш хийсэн
 bookmark_name: Тэмдэглэгээний нэр...
 create_bookmark: Тэмдэглэгээ үүсгэх
 edit_bookmark: Тэмдэглэгээ засах
@@ -762,7 +757,6 @@ unexpected_error_copy: Гэнэтийн алдаа гарсан байна. Да
 copy_details: Дэлгэрэнгүй мэдээллийг хуулах
 no_app_access: Апп хандалт байхгүй
 no_app_access_copy: Энэ хэрэглэгч админ апп хэрэглэх зөвшөөрөлгүй байна.
-password_reset_sent: Та бүртгэлтэй бол бид тань руу нууц үг сэргээх аюулгүй холбоос илгээлээ
 password_reset_successful: Нууц үгийг амжилттай сэргээгдлээ
 back: Буцах
 filter: Шүүлтүүр
@@ -922,10 +916,8 @@ label: Шошго
 flows: Урсгалууд
 flow: Урсгал
 select_a_flow: Урсгал сонгох
-run_flow_confirm: Энэ урсгалыг ажиллуулахыг хүсэж байна уу?
 run_flow_on_current_collection: Энэ бүрдэл дээр урсгал ажиллуулах
 run_flow_on_current: Энэ оруулга дээр урсгал ажиллуулах
-run_flow_on_current_edited_confirm: Энэ оруулга нь урсгалаар шинэчлэгдсэн байж магадагүй, та ажиллуулахдаа итгэлтэй байна уу?
 run_flow_on_selected: Нэг эсвэл хэд хэдэн оруулгыг эхлээд сонгоно уу | Нэг сонгосон оруулга дээр урсгалыг ажиллуулах | {n} сонгосон оруулгууд дээр урсгал ажиллуулах
 run_flow: Урсгал ажиллуулах
 field_name_placeholder: Талбарын нэрийг оруулна уу...
@@ -965,6 +957,15 @@ operation_key_unique_error: Үйлдлийн түлхүүрүүд нь Урсг�
 operation_handle_resolve: 'Шийдэх: Нэмэх бол товшино уу, эсвэл замыг өөрчлөх бол чирнэ үү'
 operation_handle_reject: 'Татгалзах: Нэмэх бол товшино уу эсвэл замыг өөрчлөх бол чирнэ үү'
 insights: Аналитик
+deployment:
+  provider:
+    settings:
+      delete_confirm: Энэ үйлдлийг буцаах боломжгүй. Та үргэлжлүүлэхийг хүсч байна уу?
+    run:
+      cancel_confirm: Энэ үйлдлийг буцаах боломжгүй. Та үргэлжлүүлэхийг хүсч байна уу?
+      log_all: Бүх лог түвшингүүд
+  target_value:
+    preview: Урьдчилан харах
 dashboard: Хянах самбар
 panel: Самбар
 panel_options: Самбарын тохиргоо
@@ -1111,7 +1112,6 @@ settings_roles: Хэрэглэгчийн үүргүүд
 settings_permissions: Хандах бодлогууд
 settings_project: Тохиргоо
 settings_appearance: Харагдах байдал
-settings_webhooks: Вэбхүүкүүд
 settings_flows: Урсгалууд
 settings_system_logs: Системийн логууд
 settings_presets: Тэмдэглэгээнүүд
@@ -1139,48 +1139,6 @@ discard_changes_copy: Хийсэн бүх өөрчлөлтүүдийг цуцл�
 show_x_axis: X тэнхлэгийг харах
 show_y_axis: Y тэнхлэгийг харах
 keep_editing: Засвар үргэлжлүүлэх
-page_help_collections_overview: '**Бүрдлийн тойм** - Таны хандах боломжтой бүх бүрдлийн жагсаалт.'
-page_help_collections_collection: >-
-  **Оруулгуудыг харах** — Таны хандах эрхтэй {collection} доторх бүх оруулгуудын жагсаалт. Хурдан хандахын тулд өөрийн хэрэгцээнд нийцүүлэн бүтэц, шүүлтүүр, эрэмбэлэл зэргийг тохируулж, тэмдэглэлийг өөр өөр тохиргоонд хадгалаарай.
-page_help_collections_item: >-
-  **Оруулгын дэлгэрэнгүй** — Энэ оруулгыг харах болон удирдах маягт. Хажуу цэс нь засваруудын бүрэн түүх, оруулсан сэтгэгдлүүдийг агуулна.
-page_help_activity_collection: >-
-  **Үйл ажиллагааг харах** — Хэрэглэгчийн бүх систем болон контент үйл ажиллагааны дэлгэрэнгүй жагсаалт.
-page_help_docs_global: >-
-  **Гарын авлагыг харах** — Энэ төслийн хувилбар болон схемд тусгайлан тохируулсан гарын авлагууд.
-page_help_files_collection: >-
-  **Файлын сан** — Энэ төсөлд харгалзах бүх файлын жагсаалт. Хурдан хандахын тулд өөрийн хэрэгцээнд нийцүүлэн бүтэц, шүүлтүүр, эрэмбэлэл зэргийг тохируулж, тэмдэглэлийг өөр өөр тохиргоонд хадгалаарай.
-page_help_files_item: >-
-  **Файлын дэлгэрэнгүй** — Файлын мета өгөгдлийг удирдах, анхны файлуудыг засварлах болон хандалтын тохиргоог шинэчлэх маягт.
-page_help_settings_project: "**Тохиргоо** — Төслийн глобал тохируулга."
-page_help_settings_appearance: "**Харагдах байдал** — Төслийн харагдах байдал болон загварын тохируулга."
-page_help_settings_extensions: '**Хэрэгсэл** — Төсөлд зориулан суулгасан хэрэгслүүд.'
-page_help_settings_datamodel_collections: >-
-  **Өгөгдлийн загвар: Бүрдлүүд** — Бүх боломжит бүрдлийн жагсаалт. Үүнд харагдах болон нуусан системийн бүрдлүүд, мөн нэмж болох удирдлагагүй мэдээллийн сангийн хүснэгтүүд орно.
-page_help_settings_datamodel_fields: >-
-  **Өгөгдлийн загвар: Бүрдэл** — Бүрдэл болон түүний талбаруудыг удирдах маягт.
-page_help_settings_system_logs: '**Системийн логууд** — Системийн бүртгэлийн шууд дамжуулалтад хандах.'
-page_help_settings_policies_collection: '**Бодлогуудыг харах** — Төсөлд харгалзах бүх бодлогуудын жагсаалт.'
-page_help_settings_roles_collection: '**Үүргүүдийг харах** — Төсөлд харгалзах бүх хэрэглэгчийн үүргүүдийн жагсаалт.'
-page_help_settings_roles_item: "**Үүргийн дэлгэрэнгүй** — Үүргийн эрхүүд болон бусад тохиргоог удирдах."
-page_help_settings_presets_collection: >-
-  **Урьдчилсан тохиргоог харах** — Төсөлд харгалзах бүх урьдчилсан тохиргооны жагсаалт. Үүнд: хэрэглэгч, үүрэг болон глобал тэмдэглэл, цаашлаад өгөгдмөл харагдац байна.
-page_help_settings_presets_item: >-
-  **Урьдчилсан тохиргооны дэлгэрэнгүй** — Тэмдэглэл болон өгөгдмөл бүрдлийн урьдчилсан тохиргоог удирдах маягт.
-page_help_settings_webhooks_collection: '**Вэбхүүкүүдийг харах** — Төсөлд харгалзах бүх вэбхүүкүүдийн жагсаалт.'
-page_help_settings_webhooks_item: '**Вэбхүүкийн дэлгэрэнгүй** — Төслийн вэбхүүкийг үүсгэх болон удирдах маягт.'
-page_help_settings_flows_collection: '**Урсгалуудыг харах** — Төсөлд харгалзах бүх урсгалуудын жагсаалт.'
-page_help_settings_flows_item: '**Урсгалын дэлгэрэнгүй** — Нэг эсвэл хэд хэдэн үйлдэл удирдах ажлын талбар.'
-page_help_settings_translations_collection: '**Тохируулгат орчуулгуудыг харах** — Төсөлд харгалзах бүх тохируулгат орчуулгуудын жагсаалт.'
-page_help_settings_translations_item: '**Тохируулгат орчуулгын дэлгэрэнгүй** — Оруулгыг харах болон удирдах маягт.'
-page_help_users_collection: '**Хэрэглэгчийн лавлах** — Төсөлд харгалзах бүх системийн хэрэглэгчдийн жагсаалт.'
-page_help_users_item: >-
-  **Хэрэглэгчийн дэлгэрэнгүй** — Өөрийн бүртгэлийн мэдээллийг удирдах болон бусад хэрэглэгчдийн дэлгэрэнгүй мэдээллийг авах.
-page_help_insights_overview: '**Аналитик* — Таны хандаж болох хянах самбруудын жагсаалт.'
-page_help_insights_dashboard: '**Хянах самбар** — Нэг эсвэл хэд хэдэн самбар удирдах ажлын талбар'
-page_help_marketplace_account: '**Бүртгэл* — Нийтэлсэн хэрэгслийн нийтлэгч эсвэл засварлагч.'
-page_help_marketplace_registry: '**Бүртгэл* — Directus нэмэлт хэрэгсэлд байрлах боломжтой хэрэгслүүд.'
-page_help_marketplace_extension: '**Хэрэгсэл** — Directus нэмэлт хэрэгсэл дэх хэрэгсэл.'
 activity_feed: Үйл ажиллагааны хангамж
 add_new: Шинээр нэмэх
 create_new: Шинээр үүсгэх
@@ -1208,36 +1166,34 @@ content: Контент
 singleton: Синглтон
 singleton_label: Нэг объект гэж үзэх
 system_fields_locked: Системийн талбарууд түгжигдсэн бөгөөд засах боломжгүй болсон байна
-directus_collection:
-  directus_access: Хавсралтын бодлого
-  directus_activity: Бүх үйл явдлын лог бүртгэл
-  directus_collections: Нэмэлт бүрдлийн тохируулга болон мета өгөгдөл
-  directus_comments: Оруулгуудын сэтгэгдэл
-  directus_dashboards: Аналитик модулийн хянах самбарууд
-  directus_fields: Нэмэлт талбарын тохируулга болон мета өгөгдөл
-  directus_files: Бүх удирддаг файлуудын мета өгөгдөл
-  directus_flows: Автоматжуулсан процессууд
-  directus_folders: Файлуудад зориулсан виртуал лавлахыг хангадаг
-  directus_migrations: Өгөгдлийн сангийн ямар хувилбарыг ашиглаж байгаа
-  directus_notifications: Хэрэглэгчдэд мэдэгдлийг илгээлээ
-  directus_operations: Урсгалд ажилладаг үйлдлүүд
-  directus_panels: Аналитик хянах самбарт харгалзах бие даасан самбарууд
-  directus_permissions: Бодлого бүрийн хандах эрхүүд
-  directus_policies: Хандалтын хяналтын бодлого
-  directus_presets: Бүрдлийн өгөгдмөлүүд болон тэмдэглэлүүдийн урьдчилан тохиргоо
-  directus_relations: Харилцааны тохируулга болон мета өгөгдөл
-  directus_revisions: Бүх үйл ажиллагааны өгөгдлийн хормын хувилбарууд
-  directus_roles: Системийн хэрэглэгчдэд зориулсан зөвшөөрлийн бүлгүүд
-  directus_sessions: Хэрэглэгчийн сесс мэдээлэл
-  directus_settings: Төслийн тохируулга
-  directus_shares: Гаднаас хуваалцсан зүйлсийг хянадаг
-  directus_users: Платформд зориулсан системийн хэрэглэгчид
-  directus_webhooks: Үйл явдалд суурилсан HTTP хүсэлтийн тохиргоо
-  directus_translations: Тохируулгат орчуулгууд
-  directus_versions: Оруулгуудын контент хувилбарууд
-  directus_extensions: Хэрэгслүүдийн тохируулга
+axis_collection:
+  axis_access: Хавсралтын бодлого
+  axis_activity: Бүх үйл явдлын лог бүртгэл
+  axis_collections: Нэмэлт бүрдлийн тохируулга болон мета өгөгдөл
+  axis_comments: Оруулгуудын сэтгэгдэл
+  axis_dashboards: Аналитик модулийн хянах самбарууд
+  axis_fields: Нэмэлт талбарын тохируулга болон мета өгөгдөл
+  axis_files: Бүх удирддаг файлуудын мета өгөгдөл
+  axis_folders: Файлуудад зориулсан виртуал лавлахыг хангадаг
+  axis_migrations: Өгөгдлийн сангийн ямар хувилбарыг ашиглаж байгаа
+  axis_notifications: Хэрэглэгчдэд мэдэгдлийг илгээлээ
+  axis_operations: Урсгалд ажилладаг үйлдлүүд
+  axis_panels: Аналитик хянах самбарт харгалзах бие даасан самбарууд
+  axis_permissions: Бодлого бүрийн хандах эрхүүд
+  axis_policies: Хандалтын хяналтын бодлого
+  axis_presets: Бүрдлийн өгөгдмөлүүд болон тэмдэглэлүүдийн урьдчилан тохиргоо
+  axis_relations: Харилцааны тохируулга болон мета өгөгдөл
+  axis_revisions: Бүх үйл ажиллагааны өгөгдлийн хормын хувилбарууд
+  axis_roles: Системийн хэрэглэгчдэд зориулсан зөвшөөрлийн бүлгүүд
+  axis_sessions: Хэрэглэгчийн сесс мэдээлэл
+  axis_settings: Төслийн тохируулга
+  axis_shares: Гаднаас хуваалцсан зүйлсийг хянадаг
+  axis_users: Платформд зориулсан системийн хэрэглэгчид
+  axis_translations: Тохируулгат орчуулгууд
+  axis_versions: Оруулгуудын контент хувилбарууд
+  axis_extensions: Хэрэгслүүдийн тохируулга
 fields:
-  directus_activity:
+  axis_activity:
     item: Оруулгын гол түлхүүр
     action: Үйлдэл
     collection: Бүрдэл
@@ -1248,7 +1204,7 @@ fields:
     origin: Эх
     ip: IP хаяг
     revisions: Хяналтууд
-  directus_collections:
+  axis_collections:
     collection: Бүрдэл
     icon: Таних тэмдэг
     note: Тэмдэглэл
@@ -1265,7 +1221,7 @@ fields:
     versioning: Хувилбарын удирдлага
     archive_field: Талбар архивлах
     item_duplication_fields: Оруулгын давхардлын талбарууд
-  directus_files:
+  axis_files:
     $thumbnail: Өнгөц зураг
     title: Гарчиг
     description: Тайлбар
@@ -1291,7 +1247,7 @@ fields:
     duration: Хугацаа
     focal_point_x: X координат
     focal_point_y: Y координат
-  directus_users:
+  axis_users:
     first_name: Нэр
     last_name: Овог
     email: Цахим шуудан
@@ -1324,7 +1280,7 @@ fields:
     theme_dark: Шөнийн загвар
     theme_light_overrides: Өдрийн загварын тохируулга
     theme_dark_overrides: Шөнийн загварын тохируулга
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -1380,7 +1336,8 @@ fields:
     public_registration_email_filter_note: Зөвхөн уг шүүлтүүрт нийцэх цахим шууданг бүртгэх боломжтой.
     public_registration_verify_email: Цахим шуудан баталгаажуулах
     public_registration_verify_email_note: Бүртгүүлж буй хэрэглэгч рүү нэвтрэхийн өмнө баталгаажуулах холбоос дээр дарахыг хүссэн имэйл илгээнэ.
-  directus_shares:
+    ai_header_name: Толгой
+  axis_shares:
     name: Нэр
     role: Үүрэг
     password: Нууц үг
@@ -1388,7 +1345,7 @@ fields:
     date_end: Дуусах огноо
     max_uses: Ашиглалтын дээд тоо
     times_used: Ашигласан тоо
-  directus_fields:
+  axis_fields:
     collection: Бүрдлийн нэр
     icon: Бүрдлийн таних тэмдэг
     note: Тэмдэглэл
@@ -1396,34 +1353,22 @@ fields:
     singleton: Синглтон
     translation: Талбарын нэрний орчуулга
     display_template: Загвар
-  directus_roles:
+  axis_roles:
     name: Үүргийн нэр
     icon: Үүргийн таних тэмдэг
     description: Тайлбар
     users: Үүрэгт харгалзах хэрэглэгчид
     parent: Эцэг үүрэг
     children: Хүүхэд үүрэг
-  directus_policies:
+  axis_policies:
     name: Бодлогын нэр
     description: Тайлбар
     app_access: Апп хандалт
     admin_access: Админ хандалт
     ip_access: IP хандалт
     enforce_tfa: 2FA шаардах
-  directus_webhooks:
-    name: Нэр
-    method: Арга
-    status: Статус
-    data: Өгөгдөл
-    header: Толгой
-    value: Утга
-    headers: Хүсэлтийн толгой
-    data_label: Үйл явдлын өгөгдлийг илгээх
-    triggers: Өдөөгчид
-    actions: Үйлдлүүд
-    collections: Бүрдлүүд
 field_options:
-  directus_settings:
+  axis_settings:
     project_name_placeholder: Миний төсөл...
     project_color_note: Нэвтрэх, таних тэмдгийн ар дэвсгэр
     project_logo_note: Цагаан 40x40 SVG/PNG
@@ -1453,12 +1398,12 @@ field_options:
     basemaps_style: Mapbox хэв маяг
     files_divider_title: Файл болон өнгөц зургууд
     overrides_divider_title: Апп үл хэрэгсэнэ
-  directus_activity:
+  axis_activity:
     login: Нэвтрэх
     create: Үүсгэх
     update: Шинэчлэх
     delete: Устгах
-  directus_collections:
+  axis_collections:
     track_activity_revisions: Үйл ажиллагаа болон засваруудыг хянах
     only_track_activity: Зөвхөн үйл ажиллагааг хянах
     do_not_track_anything: Юу ч хянахгүй байх
@@ -1484,7 +1429,7 @@ field_options:
     preview_divider: Урьдчилан үзэх
     content_versioning_divider: Контентийн хувилбар
     enable_versioning: Хувилбарлалтыг идэвхжүүлэх
-  directus_files:
+  axis_files:
     title: Дахин давтагдашгүй гарчиг...
     description: Нэмэлт тайлбар...
     location: Нэмэлт байршил...
@@ -1492,13 +1437,13 @@ field_options:
     focal_point_divider: Төв цэг
     filename_disk: Хадгалах диск дээрх нэр...
     filename_download: Татаж авах нэр...
-  directus_policies:
+  axis_policies:
     name: Энэ бодлогын дахин давтагдашгүй нэр...
     description: Энэ бодлогын тайлбар...
     ip_access: Зөвшөөрөгдсөн IP хаяг, IP муж, CIDR блокуудыг нэмнэ үү. Бүгдийг зөвшөөрөх бол хоосон орхино уу...
     enforce_tfa: Хоёр давхар баталгаажуулалтыг шаардах
     assigned_to: Хуваарилагдсан
-  directus_roles:
+  axis_roles:
     name: Энэ үүргийн дахин давтагдашгүй нэр...
     description: Энэ үүргийн тайлбар...
     fields:
@@ -1511,7 +1456,7 @@ field_options:
     children_note: Энэ үүргийн зөвшөөрлийг өвлөсөн үүрлэсэн хүүхэд үүрэг
     collections_name: Бүрдлүүд
     collections_addLabel: Бүрдэл нэмэх...
-  directus_users:
+  axis_users:
     preferences_divider: Тусгай тохиргоо
     dropdown_auto: Автомат (Системийн тохиргоо)
     dropdown_light: Өдрийн горим
@@ -1523,19 +1468,6 @@ field_options:
     status_dropdown_suspended: Түдгэлзүүлсэн
     status_dropdown_archived: Архивласан
     token: Аюулгүй хандалтын токенг оруулах...
-  directus_webhooks:
-    status_options_active: Идэвхтэй
-    status_options_inactive: Идэвхгүй
-    data_label: Үйл явдлын өгөгдлийг илгээх
-    triggers_divider: Өдөөгчид
-    actions_create: Үүсгэх
-    actions_update: Шинэчлэх
-    actions_delete: Устгах
-    actions_login: Нэвтрэх
-    headers:
-      header: Толгой
-      value: Утга
-      add: Толгой нэмэх
 no_fields_in_collection: '"{collection}"-д одоогоор талбар байхгүй байна'
 no_value: Утга байхгүй
 do_nothing: Юу ч хийхгүй
@@ -1557,11 +1489,32 @@ live_preview:
   new_window: Шинэ цонхонд нээх
   close_window: Дэлгэц хуваах горимд нээх
   toggle_3d: 3D солих
+  display_options: Харагдах байдлын тохиргоо
 shares: Хуваалцсан
 unlimited_usage: Хязгааргүй хэрэглээ
 uses_left: Ашиглалт үлдсэнгүй | Нэг ашиглалт үлдсэн | {n} ашиглалт үлдсэн
 no_shares: Хуваалцсан зүйл байхгүй
 new_share: Шинэ хуваалцал
+ai:
+  input: Оролт
+  unknown: Үл мэдэгдэх
+  items: Оруулгууд
+  content: Контент
+  settings: Тохиргоо
+  tool_approval:
+    disabled: Идэвхгүй
+  ask_user_submit: Батлах
+  ask_user_next: Дараагийн
+ai_tools:
+  items: Оруулгууд
+  files: Файлууд
+  folders: Хавтсууд
+  flows: Урсгалууд
+  trigger-flow: Урсгал өдөөх
+  operations: Үйлдлүүд
+  schema: Схем
+  collections: Бүрдлүүд
+  fields: Талбарууд
 mcp_prompts_collection_schema:
   messages_role_user: Хэрэглэгч
 expired: Хугацаа дууссан
@@ -1598,7 +1551,6 @@ editing_role: 'Үүрэг {role}'
 editing_policy: 'Бодлого {policy}'
 no_permissions: Эрх байхгүй
 permission_add_collection: Бүрдэл нэмэх
-creating_webhook: Вебхүүк үүсгэж байна
 default_label: Өгөгдмөл
 delete_label: Устгах
 delete_are_you_sure: >-
@@ -1729,8 +1681,10 @@ interfaces:
     all_opened: Бүгд нээгдсэн
     accordion_mode: Аккордеон горим
     max_one_section_open: Ихдээ 1 нээлттэй хэсэг
+  group-tabs:
+    fill_width: Өргөн дүүрэн
   presentation-links:
-    links: Холбоосууд
+    presentation-links: Товчлуур
     style: Хэв маяг
     primary: Үндсэн
     link: Холбоосууд
@@ -2044,7 +1998,6 @@ interfaces:
     value_securely_saved: Утгыг аюулгүй хадгалсан
     generate: Токен үүсгэх
     regenerate: Токен дахин үүсгэх
-    generate_success_copy: Дээрх токеныг хуулж авч, нөөцлөнө үү. Аюулгүй байдлын үүднээс та энэ хуудсыг орхисны дараагаар токеныг дахин харах боломжгүй болно.
     remove_token: Токен устгах
   system-raw-editor:
     system-raw-editor: Raw засварлагч
@@ -2052,6 +2005,9 @@ interfaces:
   input-password:
     input-password: Нууц үг оруулах
     description: Утгыг нуух боломжтой нууц үгийн талбар
+  header:
+    header: Толгой
+    links: Холбоосууд
 displays:
   translations:
     translations: Орчуулгууд
@@ -2355,11 +2311,9 @@ triggers:
 a_flow_uuid: Өдөөгдөх урсгалыг сонгоно уу...
 any_string_or_json: Ямар ч тэмдэгтэн мөр эсвэл JSON...
 item_payload_placeholder: Энэ бол оруулгын талбарын утгыг шинэчлэхэд хэрэглэгддэг JSON юм...
-operation_variables_note: Та урсгалын өгөгдөлд **{'{'}{'{'}$last{'}'}{'}'}**, **{'{'}{'{'}$trigger{'}'}{'}'}** болон **{'{'}{'{'}$accountability{'}'}{'}'}** хувьсагчуудаар хандах, эсвэл өмнөх үйлдлийг ашиглаж болно **{'{'}{'{'}operation_key{'}'}{'}'}**.'
 operations:
   condition:
     name: Нөхцөл
-    description: If/Else логик дээр суурилсан урсгалын процесс
   exec:
     name: Скрипт ажиллуулах
     description: Чингэлэгийг өөрчлөх дурын кодыг ажиллуулах
@@ -2443,7 +2397,6 @@ operations:
     description: Урсгалын JSON чингэлэгийг өөрчлөх
   trigger:
     name: Урсгал өдөөх
-    description: Энэ өгөгдлийг өөр урсгал руу дамжуулах
     flows: Урсгалууд
     flow: Урсгал
     data: Өгөгдөл
@@ -2497,3 +2450,4 @@ search_flow: Урсгал хайх...
 percent: Хувь
 show_password: Нууц үг харуулах
 hide_password: Нууц үг нуух
+set_to_now: Одоогоор тохируулах

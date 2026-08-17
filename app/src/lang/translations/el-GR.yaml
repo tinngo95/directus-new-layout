@@ -120,7 +120,6 @@ create_role: Δημιουργία ρόλου
 create_user: Δημιουργία Χρήστη
 message: Μήνυμα
 delete_panel: Διαγραφή Πίνακα
-create_webhook: Δημιουργία Webhook
 create_custom_translation: Δημιουργία Προσαρμοσμένης Μετάφρασης
 edit_custom_translation: Επεξεργασία Προσαρμοσμένης Μετάφρασης
 no_custom_translations: Καμία Προσαρμοσμένη Μετάφραση
@@ -239,8 +238,10 @@ length: Μήκος
 unique: Μοναδικό
 notifications: Ειδοποιήσεις
 title: Τίτλος
+subtitle: Υπότιτλος
 download_page_as_csv: 'Λήψη σελίδας ως CSV'
 leave_comment: Άφηστε ένα σχόλιο...
+translations_preview_collections: Συλλογές
 import_data_input_placeholder: CSV ή JSON...
 import_data_button: Έναρξη εισαγωγής
 import_data_indeterminate: Εισαγωγή Δεδομένων...
@@ -310,6 +311,12 @@ delete: Διαγραφή
 flows: Ροές
 flow_name: Όνομα
 insights: Στατιστικά
+deployment:
+  provider:
+    settings:
+      delete_confirm: Αυτή η ενέργεια είναι μόνιμη και δεν μπορεί να αναιρεθεί. Είστε σίγουροι ότι θα θέλατε να προχωρήσετε;
+    run:
+      cancel_confirm: Αυτή η ενέργεια είναι μόνιμη και δεν μπορεί να αναιρεθεί. Είστε σίγουροι ότι θα θέλατε να προχωρήσετε;
 width: Πλάτος
 height: Ύψος
 wysiwyg_options:
@@ -327,8 +334,6 @@ settings_flows: Ροές
 settings_presets: Σελιδοδείκτες
 layout: Διάταξη
 discard_changes: Ακύρωση αλλαγών
-page_help_collections_collection: >-
-  **Εξερεύνηση αντικειμένων** — Εμφανίζει όλα τα {collection} αντικείμενα στα οποία έχετε πρόσβαση. Προσαρμόστε τη διάταξη, τα φίλτρα και τη διαλογή για να προσαρμόσετε την προβολή σας, και ακόμη και να αποθηκεύσετε σελιδοδείκτες αυτών των διαφορετικών διαμορφώσεων για γρήγορη πρόσβαση.
 add_new: Προσθήκη νέου
 all: Όλα
 batch_delete_confirm: >-
@@ -337,10 +342,10 @@ cancel: Ακύρωση
 collection: Συλλογή
 collections: Συλλογές
 content: Περιεχόμενο
-directus_collection:
-  directus_translations: Προσαρμοσμένες μεταφράσεις
+axis_collection:
+  axis_translations: Προσαρμοσμένες μεταφράσεις
 fields:
-  directus_activity:
+  axis_activity:
     item: Στοιχείο Πρωτεύον Κλειδί
     action: Ενέργεια
     collection: Συλλογή
@@ -349,12 +354,12 @@ fields:
     comment: Σχόλιο
     user_agent: Πράκτορας χρήστη
     ip: Διεύθυνση IP
-  directus_collections:
+  axis_collections:
     collection: Συλλογή
     icon: Εικονίδιο
     note: Σημείωση
     hidden: Κρυφό
-  directus_files:
+  axis_files:
     title: Τίτλος
     description: Περιγραφή
     tags: Ετικέτες
@@ -369,7 +374,7 @@ fields:
     uploaded_on: Μεταφορτώθηκε στις
     height: Ύψος
     duration: Διάρκεια
-  directus_users:
+  axis_users:
     first_name: Όνομα
     last_name: Επώνυμο
     email: Ηλεκτρονικό ταχυδρομείο
@@ -383,48 +388,48 @@ fields:
     tfa_secret: Έλεγχος ταυτότητας δυο παραγόντων
     status: Κατάσταση
     role: Ρόλος
-  directus_settings:
+  axis_settings:
     project_name: Όνομα Έργου
     module_bar: Γραμμή Ενθεμάτων
-  directus_shares:
+  axis_shares:
     name: Όνομα
     role: Ρόλος
     password: Κωδικός
-  directus_fields:
+  axis_fields:
     note: Σημείωση
     hidden: Κρυφό
     translation: Μεταφράσεις Ονόματος Πεδίου
-  directus_roles:
+  axis_roles:
     name: Όνομα Ρόλου
     description: Περιγραφή
-  directus_policies:
+  axis_policies:
     description: Περιγραφή
-  directus_webhooks:
-    name: Όνομα
-    status: Κατάσταση
-    value: Τιμή
-    collections: Συλλογές
 field_options:
-  directus_activity:
+  axis_activity:
     create: Δημιουργία
     update: Ενημέρωση
     delete: Διαγραφή
-  directus_collections:
+  axis_collections:
     language: Γλώσσα
     translation: Μετάφραση
     archive_divider: Αρχειοθέτηση
-  directus_roles:
+  axis_roles:
     fields:
       icon_name: Εικονίδιο
       name_name: Όνομα
     collections_name: Συλλογές
-  directus_webhooks:
-    actions_create: Δημιουργία
-    actions_update: Ενημέρωση
-    actions_delete: Διαγραφή
-    headers:
-      value: Τιμή
 comment: Σχόλιο
+ai:
+  unknown: Άγνωστο
+  content: Περιεχόμενο
+  settings: Ρυθμίσεις
+  ask_user_submit: Υποβολή
+  ask_user_next: Επόμενο
+ai_tools:
+  files: Αρχεία
+  flows: Ροές
+  operations: Λειτουργίες
+  collections: Συλλογές
 continue_label: Συνέχεια
 continue_as: >-
   Ο χρήστης {name} είναι επί του παρόντος πιστοποιημένος. Αν αναγνωρίζετε αυτόν τον λογαριασμό, πατήστε συνέχεια.
@@ -470,6 +475,8 @@ table: Πίνακας
 interfaces:
   filter:
     all: Όλα
+  group-tabs:
+    fill_width: Πλήρες Πλάτος
   presentation-links:
     primary: Κυρίως
   system-collection:
@@ -520,6 +527,9 @@ layouts:
   map:
     cluster_options: Επιλογές ομαδοποίησης
 both: Και τα δύο
+triggers:
+  webhook:
+    method: Μέθοδος
 operations:
   json-web-token:
     options: Επιλογές
@@ -528,8 +538,9 @@ operations:
   notification:
     message: Μήνυμα
     subject: Θέμα
+  request:
+    method: Μέθοδος
   trigger:
-    description: Πέρασμα δεδομένων σε άλλη ροή
     flows: Ροές
     flow: Ροή
     data: Δεδομένα

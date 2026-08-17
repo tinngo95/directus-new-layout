@@ -66,7 +66,6 @@ create_panel: สร้างแผงควบคุม
 create_role: สร้างบทบาท
 create_user: สร้างผู้ใช้งาน
 message: ข้อความ
-create_webhook: สร้างเว็บฮุก
 invite_users: เชิญชวนผู้ใช้งาน
 invite: เชิญชวน
 email_already_invited: อีเมล "{email}" ได้รับเชิญแล้ว
@@ -266,6 +265,7 @@ confirm_revert_body: นี่จะเป็นการย้อนกลั�
 display: การแสดงผล
 settings_update_success: ปรับปรุงการตั้งค่าเรียบร้อยแล้ว
 title: ตำแหน่ง
+subtitle: คำบรรยาย
 revision_delta_created: สร้างแล้ว
 revision_delta_created_externally: ถูกสร้างจากภายนอก
 revision_delta_updated: 'อัพเดทแล้ว 1 ฟิลด์ | อัพเดทแล้ว {count} ฟิลด์'
@@ -287,6 +287,7 @@ related_collection: คอลเลกชันที่เกี่ยวข้
 related_collections: คอลเลกชันที่เกี่ยวข้อง
 translations_collection: การแปลตาราง
 languages_collection: คอลเลกชันภาษา
+translations_preview_collections: คอลเลกชัน
 import_data_input_placeholder: CSV หรือ JSON
 import_data_button: เริ่มการนำเข้า
 import_data_indeterminate: กำลังนำเข้าข้อมูล...
@@ -417,8 +418,6 @@ file_count: 'ไม่มีไฟล์ | 1 ไฟล์ | {count} ไฟล์
 no_files_copy: ไม่มีไฟล์ที่นี่
 user_count: 'ไม่มีผู้ใช้ | ผู้ใช้ 1 คน | ผู้ใช้ {count} คน'
 no_users_copy: ยังไม่มีผู้ใช้ในบทบาท
-webhooks_count: 'ไม่มี webhook | มี 1 webhook | มี {count} webhook'
-no_webhooks_copy: ยังไม่มีการกำหนดค่าเว็บฮุค เริ่มต้นด้วยการสร้างด้านล่าง
 no_notifications: ไม่มีการแจ้งเตือน
 activity_log: รายงานกิจกรรม
 all_items: รายการทั้งหมด
@@ -428,7 +427,6 @@ no_collections: ไม่มีคอลเลกชัน
 create_collection: สร้างคอลเลกชัน
 no_collections_copy_admin: ยังไม่มีคอลเลกชันใดๆ คลิ๊กที่ปุ่มด้านล่างเพื่อสร้าง
 no_collections_copy: ยังไม่มีคอลเลกชันใดๆ กรุณาติดต่อผู้ดูแลระบบ
-relationship_not_setup: ความสัมพันธ์ยังไม่ถูกตั้งค่าให้ถูกต้อง
 display_template_not_setup: การตั้งค่าของการแสดงผลไม่ถูกต้อง
 collection_field_not_setup: การตั้งค่าของฟิลด์ยังไม่ถูกต้อง
 select_a_collection: เลือกคอลเลกชัน
@@ -444,7 +442,6 @@ activity_item: ฟีดกิจกรรม
 action: ดำเนินการ
 ip_address: หมายเลขไอพี
 user_agent: ตัวแทนของผู้ใช้
-webhooks: Webhooks
 decimals: เลขฐานสิบ
 min_value: ค่าต่ำสุด
 max_value: ค่าสูงสุด
@@ -502,7 +499,6 @@ errors:
   UNKNOWN: พบข้อผิดพลาดบางอย่างที่ไม่คาดคิด
   USER_SUSPENDED: ผู้ใช้ถูกระงับ
 security: ความปลอดภัย
-value_hashed: ข้อมูลถูกเข้ารหัสไว้อย่างปลอดภัย
 bookmark_name: ชื่อบุ๊กมาร์ก...
 create_bookmark: สร้างบุ๊กมาร์ก
 edit_bookmark: แก้ไขบุ๊กมาร์ก
@@ -645,6 +641,14 @@ flow_name: ชื่อ
 flow_tracking_activity: ติดตามกิจกรรมเท่านั้น
 flow_tracking_null: อย่าติดตามอะไรเลย
 code: โค้ด
+deployment:
+  provider:
+    settings:
+      delete_confirm: การกระทำนี้ถาวร และไม่สามรถย้อนกลับได้ คุณยังต้องการจะทำต่อหรือไม่?
+    run:
+      cancel_confirm: การกระทำนี้ถาวร และไม่สามรถย้อนกลับได้ คุณยังต้องการจะทำต่อหรือไม่?
+  target_value:
+    preview: ดูตัวอย่าง
 dashboard: แดชบอร์ด
 panel: แพแนล
 panel_options: ตัวเลือกแพแนล
@@ -743,7 +747,6 @@ editing_in_batch: 'กำลังแก้ไข {count} ไอเท็ม'
 no_options_available: ไม่มีตัวเลือกให้ใช้
 settings_data_model: รูปแบบข้อมูล
 settings_project: การตั้งค่า
-settings_webhooks: Webhooks
 settings_presets: บุ๊กมาร์ก
 settings_translations: การแปลภาษา
 one_or_more_options_are_missing: ไม่พบตัวเลือกรายการ
@@ -764,32 +767,6 @@ discard_changes: ยกเลิกการเปลี่ยนแปลง
 discard_all_changes: ยกเลิกการเปลี่ยนแปลงทั้งหมด
 discard_changes_copy: แน่ใจไหมว่าต้องการละทิ้งการเปลี่ยนแปลงทั้งหมด?
 keep_editing: แก้ไขต่อไป
-page_help_collections_collection: >-
-  **รายการที่เรียกดู** — รายการของ {collection} ที่คุณเรียกดู สามารถปรับแต่งเค้าโครง, การกรอง, และการเรียงเพื่อปรับแต่งมุมมองในแบบที่ต้องการ, และสามารถสร้างเป็นบุ๊คมาร์กเพื่อเข้าถึงการตั้งค่าเหล่านี้ได้อย่างรวดเร็ว
-page_help_collections_item: >-
-  **รายละเอียดรายการ** — คือรูปแบบของการมองเห็นและจัดการรายการนี้ พื้นที่ด้านข้างนี้จะแสดงทั้งประวัติการแก้ไขและความเห็นทั้งหมด
-page_help_activity_collection: >-
-  **เรียกดูกิจกรรม** — รายการกิจกรรมทั้งหมดของผู้ใช้และเนื้อหาต่างๆ ในระบบ
-page_help_docs_global: >-
-  **ภาพรวมเอกสาร** — เอกสารที่ถูกสร้างขึ้นสำหรับเวอร์ชั่นและสคีมาของโครงการโดยเฉพาะ
-page_help_files_collection: >-
-  **ไฟล์ไลบรารี** — แสดงทุกไฟล์ที่ถูกอัพโหลดมาที่โปรเจ็คนี้ สามารถแก้ไขเค้าโครง, การกรอง, และการเรียงลำดับให้สอดคล้องกับมุมมองที่ต้องการ และบันทึกเป็นบุ๊คมาร์กของการตั้งค่าแต่ละแบบเพื่อความรวดเร็วในการเข้าถึงได้
-page_help_files_item: >-
-  **รายละเอียดไฟล์** — ฟอร์มสำหรับการจัดการ metadata ของไฟล์, แก้ไขไฟล์ต้นแบบ และปรับปรุงการตั้งค่าการเข้าถึง
-page_help_settings_datamodel_collections: >-
-  **คอลเลกชัน** — แสดงทุกคอลเลกชัน รวมถึงคอลเลกชันที่ซ่อน คอลเลกชันของระบบ และตารางในฐานข้อมูลที่ถูกเพิ่มเข้ามาภายหลัง
-page_help_settings_datamodel_fields: >-
-  **คอลเลกชัน** — ฟอร์มสำหรับการจัดการคอลเลกชันและฟิลด์ต่างๆ
-page_help_settings_roles_item: "**รายละเอียดบทบาท** — จัดการบทบาทของสิทธิ์และการตั้งค่าต่างๆ"
-page_help_settings_presets_collection: >-
-  **เรียกดูการตั้งค่าล่วงหน้า** — แสดงการตั้งค่าล่วงหน้าทั้งหมดในโปรเจ็ค รวมถึงการตั้งค่าล่วงหน้าของผู้ใช้ บทบาท บุ๊คมาร์ก และรูปแบบการมองเห็น
-page_help_settings_presets_item: >-
-  **รายละเอียดการตั้งค่าล่วงหน้า** — ฟอร์มสำหรับการจัดการบุ๊๕มาร์ก และการตั้งค่าล่วงหน้าของคอลเลกชัน
-page_help_settings_webhooks_collection: '**เรียกดู Webhooks** — รายการของ webhook ในโปรเจ็ค'
-page_help_settings_webhooks_item: '**รายละเอียดของ webhook** — ฟอร์มสำหรับสร้างและจัดการ webhook'
-page_help_users_collection: '**ข้อมูลผู้ใช้** — แสดงผู้ใช้ในระบบทั้งหมดของโปรเจ็ค'
-page_help_users_item: >-
-  **รายละเอียดผู้ใช้** — จัดการข้อมูลของผู้ใช้ หรือดูรายละเอียดของผู้ใช้คนอื่น
 activity_feed: ฟีดกิจกรรม
 add_new: เพิ่มใหม่
 create_new: สร้างใหม่
@@ -806,7 +783,7 @@ singleton: Singleton
 singleton_label: ทำเสมือนว่ามีออปเจ็คเดียว
 system_fields_locked: ฟิลด์ระบบถูกล็อคและไม่สามารถแก้ไขได้
 fields:
-  directus_activity:
+  axis_activity:
     item: คีย์หลัก
     action: ดำเนินการ
     collection: คอลเลกชัน
@@ -816,7 +793,7 @@ fields:
     user_agent: ตัวแทนของผู้ใช้
     ip: หมายเลขไอพี
     revisions: ประวัติการปรับปรุง
-  directus_collections:
+  axis_collections:
     collection: คอลเลกชัน
     icon: ไอคอน
     note: หมายเหตุ
@@ -830,7 +807,7 @@ fields:
     unarchive_value: ยกเลิกการเก็บค่า
     sort_field: เรียงฟิลด์
     accountability: การติดตามกิจกรรมและการแก้ไข
-  directus_files:
+  axis_files:
     $thumbnail: รูปขนาดย่อ
     title: ตำแหน่ง
     description: รายละเอียด
@@ -854,7 +831,7 @@ fields:
     height: สูง
     charset: 'ชุดอักขระ:'
     duration: ระยะเวลา
-  directus_users:
+  axis_users:
     first_name: ชื่อ
     last_name: นามสกุล
     email: อีเมล
@@ -877,7 +854,7 @@ fields:
     provider: ผู้ให้บริการ
     last_page: หน้าสุดท้าย
     last_access: การเข้าถึงล่าสุด
-  directus_settings:
+  axis_settings:
     jpg: JPEG
     png: PNG
     webP: WebP
@@ -895,11 +872,12 @@ fields:
     storage_default_folder: โฟลเดอร์เริ่มต้น
     custom_css: CSS ที่กำหนดเอง
     module_bar: โมดูลบาร์
-  directus_shares:
+    ai_header_name: เฮดเดอร์
+  axis_shares:
     name: ชื่อ
     role: บทบาท
     password: รหัสผ่าน
-  directus_fields:
+  axis_fields:
     collection: ชื่อคอลเลกชัน
     icon: ไอคอนของคอลเลกชัน
     note: หมายเหตุ
@@ -907,31 +885,22 @@ fields:
     singleton: Singleton
     translation: คำแปลชื่อฟิลด์
     display_template: แม่แบบ
-  directus_roles:
+  axis_roles:
     name: ชื่อบทบาท
     icon: ไอคอนของบทบาท
     description: รายละเอียด
     users: ผู้ใช้ในบทบาทนี้
-  directus_policies:
+  axis_policies:
     description: รายละเอียด
-  directus_webhooks:
-    name: ชื่อ
-    method: เมธอด
-    status: สถานะ
-    data: ข้อมูล
-    header: เฮดเดอร์
-    value: ค่า
-    headers: รีเควส เฮดเดอร์
-    collections: คอลเลกชัน
 field_options:
-  directus_settings:
+  axis_settings:
     security_divider_title: ความปลอดภัย
-  directus_activity:
+  axis_activity:
     login: เข้าสู่ระบบ
     create: สร้าง
     update: แก้ไข
     delete: ลบ
-  directus_collections:
+  axis_collections:
     track_activity_revisions: ติดตามกิจกรรมและการแก้ไข
     only_track_activity: ติดตามกิจกรรมเท่านั้น
     do_not_track_anything: อย่าติดตามอะไรเลย
@@ -945,30 +914,20 @@ field_options:
     archive_field_placeholder: เลือกฟิลด์
     sort_divider: เรียง
     preview_divider: ดูตัวอย่าง
-  directus_roles:
+  axis_roles:
     fields:
       icon_name: ไอคอน
       name_name: ชื่อ
       name_placeholder: ป้อนชื่อเรื่อง
     collections_name: คอลเลกชัน
     collections_addLabel: เพิ่มคอลเลกชัน
-  directus_users:
+  axis_users:
     preferences_divider: การตั้งค่าผู้ใช้
     status_dropdown_draft: ฉบับร่าง
     status_dropdown_active: เปิดใช้งาน
     status_dropdown_suspended: ระงับชั่วคราว
     status_dropdown_archived: เก็บถาวร
     token: ระบุโทเค็นความปลอดภัย
-  directus_webhooks:
-    status_options_active: เปิดใช้งาน
-    status_options_inactive: ไม่ใช้งาน
-    actions_create: สร้าง
-    actions_update: แก้ไข
-    actions_delete: ลบ
-    actions_login: เข้าสู่ระบบ
-    headers:
-      header: เฮดเดอร์
-      value: ค่า
 no_fields_in_collection: 'ยังไม่มีฟิลด์ใน {collection}'
 no_value: ไม่มีค่า
 do_nothing: ไม่ต้องทำอะไร
@@ -982,6 +941,20 @@ inline: แบบอินไลน์
 comment: ความคิดเห็น
 live_preview:
   new_window: เปิดในหน้าต่างใหม่
+ai:
+  input: Input
+  items: รายการ
+  content: เนื้อหา
+  settings: การตั้งค่า
+  tool_approval:
+    disabled: ปิดใช้งาน
+  ask_user_submit: ส่งข้อมูล
+  ask_user_next: ถัดไป
+ai_tools:
+  items: รายการ
+  files: ไฟล์
+  schema: เค้าโครง
+  collections: คอลเลกชัน
 mcp_prompts_collection_schema:
   messages_role_user: ผู้ใช้
 relational_triggers: ทริกเกอร์เชิงสัมพันธ์
@@ -996,7 +969,6 @@ continue_label: ดำเนินการต่อ
 continue_as: >-
   บัญชี {name} ถูกยืนยันตัวตนแล้ว ถ้าเป็นบัญชีของคุณ คลิ๊กที่นี่เพื่อเข้าสู่ระบบ
 editing_role: 'บทบาท {role}'
-creating_webhook: สร้าง webhook
 default_label: ค่าเริ่มต้น
 delete_label: ลบ
 delete_are_you_sure: >-
@@ -1066,8 +1038,10 @@ interfaces:
     and: และ
   group-accordion:
     start: เริ่มต้น
+  group-tabs:
+    fill_width: กว้างเติมเต็ม
   presentation-links:
-    links: ลิงค์
+    presentation-links: ปุ่ม
     style: สไตล์
     primary: หลัก
     link: ลิงค์
@@ -1291,6 +1265,9 @@ interfaces:
     rate: ' ให้คะแนน'
   system-token:
     system-token: โทเค็น
+  header:
+    header: เฮดเดอร์
+    links: ลิงค์
 displays:
   translations:
     translations: การแปลภาษา
@@ -1480,3 +1457,4 @@ fonts:
   bold: ตัวหนา
   italic: ตัวเอียง
   auto: อัตโนมัติ
+set_to_now: ตั้งค่าเป็นตอนนี้
