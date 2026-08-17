@@ -80,7 +80,7 @@ properties:
     nullable: true
     properties:
       id:
-        description: Unique identifier for the field in the `directus_fields` collection.
+        description: Unique identifier for the field in the `axis_fields` collection.
         example: 3
         type: integer
       collection:

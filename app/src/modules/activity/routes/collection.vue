@@ -13,7 +13,7 @@ defineProps<{
 	primaryKey?: string;
 }>();
 
-const { layout, layoutOptions, layoutQuery, filter, search } = usePreset(ref('directus_activity'));
+const { layout, layoutOptions, layoutQuery, filter, search } = usePreset(ref('axis_activity'));
 
 const { layoutWrapper } = useLayout(layout);
 
@@ -33,7 +33,7 @@ const roleFilter = ref<Filter | null>(null);
 		:filter-system="roleFilter"
 		:search="search"
 		show-select="none"
-		collection="directus_activity"
+		collection="axis_activity"
 	>
 		<private-view
 			:title="$t('activity_feed')"
@@ -51,7 +51,7 @@ const roleFilter = ref<Filter | null>(null);
 			</template>
 
 			<template #actions>
-				<search-input v-model="search" v-model:filter="filter" collection="directus_activity" />
+				<search-input v-model="search" v-model:filter="filter" collection="axis_activity" />
 			</template>
 
 			<template #navigation>

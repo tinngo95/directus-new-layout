@@ -5,14 +5,14 @@ import { version } from 'directus/version';
 
 export class SettingsService extends ItemsService {
 	constructor(options: AbstractServiceOptions) {
-		super('directus_settings', options);
+		super('axis_settings', options);
 	}
 
 	async setOwner(data: OwnerInformation) {
-		const { project_id } = await this.knex.select('project_id').from('directus_settings').first();
+		const { project_id } = await this.knex.select('project_id').from('axis_settings').first();
 
 		sendReport({ ...data, project_id, version }).catch(async () => {
-			await this.knex.update('project_status', 'pending').from('directus_settings');
+			await this.knex.update('project_status', 'pending').from('axis_settings');
 		});
 
 		return await this.upsertSingleton({

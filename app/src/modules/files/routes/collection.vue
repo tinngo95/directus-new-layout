@@ -46,7 +46,7 @@ const selection = ref<Item[]>([]);
 
 const userStore = useUserStore();
 
-const { layout, layoutOptions, layoutQuery, filter, search, resetPreset } = usePreset(ref('directus_files'));
+const { layout, layoutOptions, layoutQuery, filter, search, resetPreset } = usePreset(ref('axis_files'));
 
 const currentLayout = useExtension('layout', layout);
 
@@ -87,9 +87,9 @@ const {
 	updateAllowed: batchEditAllowed,
 	deleteAllowed: batchDeleteAllowed,
 	createAllowed,
-} = useCollectionPermissions('directus_files');
+} = useCollectionPermissions('axis_files');
 
-const { createAllowed: createFolderAllowed } = useCollectionPermissions('directus_folders');
+const { createAllowed: createFolderAllowed } = useCollectionPermissions('axis_folders');
 
 function useBatch() {
 	const confirmDelete = ref(false);
@@ -371,7 +371,7 @@ function useFileUpload() {
 		:filter-user="filter"
 		:filter-system="folderFilter"
 		:search="search"
-		collection="directus_files"
+		collection="axis_files"
 		:reset-preset="resetPreset"
 	>
 		<private-view
@@ -395,7 +395,7 @@ function useFileUpload() {
 			</template>
 
 			<template #actions>
-				<search-input v-model="search" v-model:filter="filter" collection="directus_files" />
+				<search-input v-model="search" v-model:filter="filter" collection="axis_files" />
 
 				<add-folder :parent="folder" :disabled="createFolderAllowed !== true" />
 
@@ -536,7 +536,7 @@ function useFileUpload() {
 			<drawer-batch
 				v-model:active="batchEditActive"
 				:primary-keys="selection"
-				collection="directus_files"
+				collection="axis_files"
 				@refresh="refresh"
 			/>
 
@@ -549,7 +549,7 @@ function useFileUpload() {
 				</layout-sidebar-detail>
 				<component :is="`layout-sidebar-${layout}`" v-bind="layoutState" />
 				<export-sidebar-detail
-					collection="directus_files"
+					collection="axis_files"
 					:layout-query="layoutQuery"
 					:filter="mergeFilters(filter, folderFilter)"
 					:search="search"

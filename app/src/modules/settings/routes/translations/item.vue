@@ -37,7 +37,7 @@ const {
 	primaryKeyField,
 	isSingleton,
 	accountabilityScope,
-} = useCollection('directus_translations');
+} = useCollection('axis_translations');
 
 const {
 	isNew,
@@ -53,7 +53,7 @@ const {
 	saveAsCopy,
 	refresh,
 	validationErrors,
-} = useItem(ref('directus_translations'), primaryKey);
+} = useItem(ref('axis_translations'), primaryKey);
 
 const isSavable = computed(() => {
 	if (hasEdits.value === true) return true;
@@ -303,7 +303,7 @@ async function revert(values: Record<string, any>) {
 		</template>
 
 		<template #navigation>
-			<SettingsNavigation current-collection="directus_translations" />
+			<SettingsNavigation current-collection="axis_translations" />
 		</template>
 
 		<v-form
@@ -312,7 +312,7 @@ async function revert(values: Record<string, any>) {
 			:autofocus="isNew"
 			:loading="loading"
 			:initial-values="item"
-			collection="directus_translations"
+			collection="axis_translations"
 			:primary-key="internalPrimaryKey"
 			:validation-errors="validationErrors"
 		/>
@@ -338,15 +338,15 @@ async function revert(values: Record<string, any>) {
 				<revisions-sidebar-detail
 					v-if="accountabilityScope === 'all'"
 					ref="revisionsSidebarDetailRef"
-					collection="directus_translations"
+					collection="axis_translations"
 					:primary-key="internalPrimaryKey"
 					:scope="accountabilityScope"
 					@revert="revert"
 				/>
-				<comments-sidebar-detail collection="directus_translations" :primary-key="internalPrimaryKey" />
+				<comments-sidebar-detail collection="axis_translations" :primary-key="internalPrimaryKey" />
 				<flow-sidebar-detail
 					location="item"
-					collection="directus_translations"
+					collection="axis_translations"
 					:primary-key="internalPrimaryKey"
 					:has-edits="hasEdits"
 					@refresh="refresh"

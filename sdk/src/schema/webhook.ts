@@ -2,7 +2,7 @@ import type { MergeCoreCollection } from '../index.js';
 
 export type DirectusWebhook<Schema = any> = MergeCoreCollection<
 	Schema,
-	'directus_webhooks',
+	'axis_webhooks',
 	{
 		id: number;
 		name: string;

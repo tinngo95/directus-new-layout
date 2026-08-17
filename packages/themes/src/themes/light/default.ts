@@ -2,7 +2,7 @@ import { defineTheme } from '../../utils/define-theme.js';
 
 export default defineTheme({
 	id: 'Directus Default',
-	name: '$t:theme_directus_default',
+	name: '$t:theme_axis_default',
 	appearance: 'light',
 	rules: {
 		borderRadius: '6px',

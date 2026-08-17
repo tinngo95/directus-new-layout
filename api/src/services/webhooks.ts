@@ -12,7 +12,7 @@ export class WebhooksService extends ItemsService<Webhook> {
 	errorDeprecation: DirectusError;
 
 	constructor(options: AbstractServiceOptions) {
-		super('directus_webhooks', options);
+		super('axis_webhooks', options);
 		this.messenger = useBus();
 
 		this.errorDeprecation = new (createError(

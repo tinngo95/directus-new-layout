@@ -13,7 +13,7 @@ import SettingsNavigation from '../../../components/navigation.vue';
 import PresetsInfoSidebarDetail from './components/presets-info-sidebar-detail.vue';
 
 const layout = ref('tabular');
-const collection = ref('directus_presets');
+const collection = ref('axis_presets');
 
 const { layoutOptions, layoutQuery, filter, search, refreshInterval } = usePreset(collection);
 

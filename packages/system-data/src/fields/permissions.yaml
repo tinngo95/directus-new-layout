@@ -1,5 +1,4 @@
-# directus_permissions isn't surfaced in the app
-table: directus_permissions
+table: axis_permissions
 
 fields:
   - field: permissions

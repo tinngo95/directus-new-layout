@@ -1,4 +1,4 @@
-table: directus_collections
+table: axis_collections
 
 defaults:
   collection: null
@@ -11,106 +11,106 @@ defaults:
   accountability: 'all'
 
 data:
-  - collection: directus_access
+  - collection: axis_access
     icon: admin_panel_settings
-    note: $t:directus_collection.directus_access
+    note: $t:axis_collection.axis_access
     display_template: '{{ policy.name }}'
     sort_field: sort
 
-  - collection: directus_activity
-    note: $t:directus_collection.directus_activity
+  - collection: axis_activity
+    note: $t:axis_collection.axis_activity
     accountability: null
 
-  - collection: directus_collections
+  - collection: axis_collections
     icon: database
-    note: $t:directus_collection.directus_collections
+    note: $t:axis_collection.axis_collections
 
-  - collection: directus_comments
-    note: $t:directus_collection.directus_comments
+  - collection: axis_comments
+    note: $t:axis_collection.axis_comments
 
-  - collection: directus_fields
+  - collection: axis_fields
     icon: input
-    note: $t:directus_collection.directus_fields
+    note: $t:axis_collection.axis_fields
 
-  - collection: directus_files
+  - collection: axis_files
     icon: folder
-    note: $t:directus_collection.directus_files
+    note: $t:axis_collection.axis_files
     display_template: '{{ $thumbnail }} {{ title }}'
 
-  - collection: directus_folders
-    note: $t:directus_collection.directus_folders
+  - collection: axis_folders
+    note: $t:axis_collection.axis_folders
     display_template: '{{ name }}'
 
-  - collection: directus_migrations
-    note: $t:directus_collection.directus_migrations
+  - collection: axis_migrations
+    note: $t:axis_collection.axis_migrations
 
-  - collection: directus_permissions
+  - collection: axis_permissions
     icon: admin_panel_settings
-    note: $t:directus_collection.directus_permissions
+    note: $t:axis_collection.axis_permissions
 
-  - collection: directus_policies
+  - collection: axis_policies
     icon: admin_panel_settings
-    note: $t:directus_collection.directus_policies
+    note: $t:axis_collection.axis_policies
 
-  - collection: directus_presets
+  - collection: axis_presets
     icon: bookmark
-    note: $t:directus_collection.directus_presets
+    note: $t:axis_collection.axis_presets
     accountability: null
 
-  - collection: directus_relations
+  - collection: axis_relations
     icon: merge_type
-    note: $t:directus_collection.directus_relations
+    note: $t:axis_collection.axis_relations
 
-  - collection: directus_revisions
-    note: $t:directus_collection.directus_revisions
+  - collection: axis_revisions
+    note: $t:axis_collection.axis_revisions
     accountability: null
 
-  - collection: directus_roles
+  - collection: axis_roles
     icon: supervised_user_circle
-    note: $t:directus_collection.directus_roles
+    note: $t:axis_collection.axis_roles
 
-  - collection: directus_sessions
-    note: $t:directus_collection.directus_sessions
+  - collection: axis_sessions
+    note: $t:axis_collection.axis_sessions
 
-  - collection: directus_settings
+  - collection: axis_settings
     singleton: true
-    note: $t:directus_collection.directus_settings
+    note: $t:axis_collection.axis_settings
 
-  - collection: directus_users
+  - collection: axis_users
     archive_field: status
     archive_value: archived
     unarchive_value: draft
     icon: people_alt
-    note: $t:directus_collection.directus_users
+    note: $t:axis_collection.axis_users
     display_template: '{{ first_name }} {{ last_name }}'
 
-  - collection: directus_webhooks
-    note: $t:directus_collection.directus_webhooks
+  - collection: axis_webhooks
+    note: $t:axis_collection.axis_webhooks
 
-  - collection: directus_dashboards
-    note: $t:directus_collection.directus_dashboards
+  - collection: axis_dashboards
+    note: $t:axis_collection.axis_dashboards
 
-  - collection: directus_panels
-    note: $t:directus_collection.directus_panels
+  - collection: axis_panels
+    note: $t:axis_collection.axis_panels
 
-  - collection: directus_notifications
-    note: $t:directus_collection.directus_notifications
+  - collection: axis_notifications
+    note: $t:axis_collection.axis_notifications
 
-  - collection: directus_shares
+  - collection: axis_shares
     icon: share
-    note: $t:directus_collection.directus_shares
+    note: $t:axis_collection.axis_shares
 
-  - collection: directus_flows
-    note: $t:directus_collection.directus_flows
+  - collection: axis_flows
+    note: $t:axis_collection.axis_flows
 
-  - collection: directus_operations
-    note: $t:directus_collection.directus_operations
+  - collection: axis_operations
+    note: $t:axis_collection.axis_operations
 
-  - collection: directus_translations
-    note: $t:directus_collection.directus_translations
+  - collection: axis_translations
+    note: $t:axis_collection.axis_translations
 
-  - collection: directus_versions
-    note: $t:directus_collection.directus_versions
+  - collection: axis_versions
+    note: $t:axis_collection.axis_versions
 
-  - collection: directus_extensions
-    note: $t:directus_collection.directus_extensions
+  - collection: axis_extensions
+    note: $t:axis_collection.axis_extensions

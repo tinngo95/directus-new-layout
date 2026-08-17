@@ -38,15 +38,15 @@ export type CollectionTypes = {
  * These should be ignored in the context of GraphQL, and/or are replaced by a custom resolver (for non-standard structures)
  */
 export const SYSTEM_DENY_LIST = [
-	'directus_collections',
-	'directus_fields',
-	'directus_relations',
-	'directus_migrations',
-	'directus_sessions',
-	'directus_extensions',
+	'axis_collections',
+	'axis_fields',
+	'axis_relations',
+	'axis_migrations',
+	'axis_sessions',
+	'axis_extensions',
 ];
 
-export const READ_ONLY = ['directus_activity', 'directus_revisions'];
+export const READ_ONLY = ['axis_activity', 'axis_revisions'];
 
 const env = useEnv();
 const semaphore = new Semaphore((env['GRAPHQL_SCHEMA_GENERATION_MAX_CONCURRENT'] as number) ?? 5);

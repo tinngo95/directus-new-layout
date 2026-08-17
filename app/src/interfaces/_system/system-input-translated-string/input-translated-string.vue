@@ -220,7 +220,7 @@ const newTranslationDefaults = computed(() => {
 
 		<drawer-item
 			v-model:active="isCustomTranslationDrawerOpen"
-			collection="directus_translations"
+			collection="axis_translations"
 			primary-key="+"
 			:edits="newTranslationDefaults"
 			@input="create"

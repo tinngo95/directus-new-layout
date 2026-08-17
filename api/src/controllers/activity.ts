@@ -8,7 +8,7 @@ import asyncHandler from '../utils/async-handler.js';
 
 const router = express.Router();
 
-router.use(useCollection('directus_activity'));
+router.use(useCollection('axis_activity'));
 
 const readHandler = asyncHandler(async (req, res, next) => {
 	const service = new ActivityService({
@@ -31,7 +31,7 @@ const readHandler = asyncHandler(async (req, res, next) => {
 		result = await service.readByQuery(req.sanitizedQuery);
 	}
 
-	const meta = await metaService.getMetaForQuery('directus_activity', req.sanitizedQuery);
+	const meta = await metaService.getMetaForQuery('axis_activity', req.sanitizedQuery);
 
 	res.locals['payload'] = {
 		data: result,

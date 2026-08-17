@@ -19,7 +19,7 @@ const { primaryKey } = toRefs(props);
 const revisionsSidebarDetailRef = ref<InstanceType<typeof RevisionsSidebarDetail> | null>(null);
 
 const { isNew, edits, item, loading, remove, deleting, validationErrors } = useItem(
-	ref('directus_webhooks'),
+	ref('axis_webhooks'),
 	primaryKey,
 );
 
@@ -89,7 +89,7 @@ async function deleteAndQuit() {
 			v-model="edits"
 			:loading="loading"
 			:initial-values="item"
-			collection="directus_webhooks"
+			collection="axis_webhooks"
 			:primary-key="primaryKey"
 			:validation-errors="validationErrors"
 		/>
@@ -101,7 +101,7 @@ async function deleteAndQuit() {
 			<revisions-sidebar-detail
 				v-if="isNew === false"
 				ref="revisionsSidebarDetailRef"
-				collection="directus_webhooks"
+				collection="axis_webhooks"
 				:primary-key="primaryKey"
 			/>
 		</template>

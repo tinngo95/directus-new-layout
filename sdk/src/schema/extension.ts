@@ -4,7 +4,7 @@ export type DirectusExtension<Schema = any> = {
 	name: string;
 	bundle: string | null;
 	schema: ExtensionSchema | null;
-	meta: MergeCoreCollection<Schema, 'directus_extensions', { enabled: boolean }>;
+	meta: MergeCoreCollection<Schema, 'axis_extensions', { enabled: boolean }>;
 };
 
 export type ExtensionSchema = {

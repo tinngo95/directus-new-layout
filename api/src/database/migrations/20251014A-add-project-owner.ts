@@ -6,7 +6,7 @@ import { getSchema } from '../../utils/get-schema.js';
 import { email } from 'zod';
 
 export async function up(knex: Knex): Promise<void> {
-	await knex.schema.alterTable('directus_settings', (table) => {
+	await knex.schema.alterTable('axis_settings', (table) => {
 		table.string('project_owner');
 		table.string('project_usage');
 		table.string('org_name');
@@ -34,7 +34,7 @@ export async function down(knex: Knex): Promise<void> {
 
 	const acceptedTerms: boolean = toBoolean(env['ACCEPT_TERMS']);
 
-	await knex.schema.alterTable('directus_settings', (table) => {
+	await knex.schema.alterTable('axis_settings', (table) => {
 		table.dropColumn('project_owner');
 		table.dropColumn('project_usage');
 		table.dropColumn('org_name');

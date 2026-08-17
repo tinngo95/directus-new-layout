@@ -1,25 +1,25 @@
 # NOTE: Activity/collections/fields/presets/relations/revisions will have an extra hardcoded filter
 # to filter out collections you don't have read access
 
-- collection: directus_activity
+- collection: axis_activity
   action: read
   permissions:
     user:
       _eq: $CURRENT_USER
 
-- collection: directus_comments
+- collection: axis_comments
   action: read
   permissions:
     user_created:
       _eq: $CURRENT_USER
 
-- collection: directus_comments
+- collection: axis_comments
   action: create
   validation:
     comment:
       _nnull: true
 
-- collection: directus_comments
+- collection: axis_comments
   action: update
   permissions:
     user_created:
@@ -27,13 +27,13 @@
   fields:
     - comment
 
-- collection: directus_comments
+- collection: axis_comments
   action: delete
   permissions:
     user_created:
       _eq: $CURRENT_USER
 
-- collection: directus_presets
+- collection: axis_presets
   action: read
   permissions:
     _or:
@@ -51,13 +51,13 @@
           - role:
               _null: true
 
-- collection: directus_presets
+- collection: axis_presets
   action: create
   validation:
     user:
       _eq: $CURRENT_USER
 
-- collection: directus_presets
+- collection: axis_presets
   action: update
   permissions:
     user:
@@ -66,31 +66,31 @@
     user:
       _eq: $CURRENT_USER
 
-- collection: directus_presets
+- collection: axis_presets
   action: delete
   permissions:
     user:
       _eq: $CURRENT_USER
 
-- collection: directus_roles
+- collection: axis_roles
   action: read
   permissions:
     id:
       _in: $CURRENT_ROLES
 
-- collection: directus_settings
+- collection: axis_settings
   action: read
 
-- collection: directus_translations
+- collection: axis_translations
   action: read
 
-- collection: directus_notifications
+- collection: axis_notifications
   action: read
   permissions:
     recipient:
       _eq: $CURRENT_USER
 
-- collection: directus_notifications
+- collection: axis_notifications
   action: update
   permissions:
     recipient:
@@ -98,13 +98,13 @@
   fields:
     - status
 
-- collection: directus_shares
+- collection: axis_shares
   action: read
   permissions:
     user_created:
       _eq: $CURRENT_USER
 
-- collection: directus_users
+- collection: axis_users
   action: read
   permissions:
     id:

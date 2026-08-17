@@ -49,7 +49,7 @@ const editorjsRef = ref<EditorJS>();
 const editorjsIsReady = ref(false);
 const uploaderComponentElement = ref<HTMLElement>();
 const editorElement = ref<HTMLElement>();
-const haveFilesAccess = Boolean(collectionStore.getCollection('directus_files'));
+const haveFilesAccess = Boolean(collectionStore.getCollection('axis_files'));
 const haveValuesChanged = ref(false);
 const router = useRouter();
 

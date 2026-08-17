@@ -26,7 +26,7 @@ import { deepMapWithSchema } from '../utils/versioning/deep-map-with-schema.js';
 
 export class VersionsService extends ItemsService<ContentVersion> {
 	constructor(options: AbstractServiceOptions) {
-		super('directus_versions', options);
+		super('axis_versions', options);
 	}
 
 	private async validateCreateData(data: Partial<Item>): Promise<void> {

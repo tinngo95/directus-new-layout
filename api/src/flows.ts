@@ -424,7 +424,7 @@ class FlowManager {
 			const activity = await activityService.createOne({
 				action: Action.RUN,
 				user: accountability?.user ?? null,
-				collection: 'directus_flows',
+				collection: 'axis_flows',
 				ip: accountability?.ip ?? null,
 				user_agent: accountability?.userAgent ?? null,
 				origin: accountability?.origin ?? null,
@@ -439,7 +439,7 @@ class FlowManager {
 
 				await revisionsService.createOne({
 					activity: activity,
-					collection: 'directus_flows',
+					collection: 'axis_flows',
 					item: flow.id,
 					data: {
 						steps: steps.map((step) => redactObject(step, { values: this.envs }, getRedactedString)),

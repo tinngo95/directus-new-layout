@@ -537,8 +537,8 @@ export function useItem<T extends Item>(
 
 	function setItemValueToResponse(response: AxiosResponse) {
 		if (
-			(isSystemCollection(collection.value) && collection.value !== 'directus_collections') ||
-			(collection.value === 'directus_collections' && isSystemCollection(response.data.data.collection ?? ''))
+			(isSystemCollection(collection.value) && collection.value !== 'axis_collections') ||
+			(collection.value === 'axis_collections' && isSystemCollection(response.data.data.collection ?? ''))
 		) {
 			response.data.data = translate(response.data.data);
 		}

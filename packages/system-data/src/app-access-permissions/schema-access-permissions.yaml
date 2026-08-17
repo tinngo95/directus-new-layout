@@ -1,14 +1,14 @@
 # NOTE: Activity/collections/fields/presets/relations/revisions will have an extra hardcoded filter
 # to filter out collections you don't have read access
 
-- collection: directus_collections
+- collection: axis_collections
   action: read
 
-- collection: directus_fields
+- collection: axis_fields
   action: read
 
-- collection: directus_relations
+- collection: axis_relations
   action: read
 
-- collection: directus_translations
+- collection: axis_translations
   action: read

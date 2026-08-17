@@ -28,7 +28,7 @@ const { primaryKey } = toRefs(props);
 const revisionsSidebarDetailRef = ref<InstanceType<typeof RevisionsSidebarDetail> | null>(null);
 
 const { edits, hasEdits, item, saving, loading, save, remove, deleting, validationErrors } = useItem<Role>(
-	ref('directus_roles'),
+	ref('axis_roles'),
 	primaryKey,
 	{
 		deep: { users: { _limit: 0 } },
@@ -186,7 +186,7 @@ function discardAndStay() {
 		<div class="content">
 			<v-form
 				v-model="edits"
-				collection="directus_roles"
+				collection="axis_roles"
 				:primary-key="primaryKey"
 				:loading
 				:initial-values="item"
@@ -196,7 +196,7 @@ function discardAndStay() {
 
 		<template #sidebar>
 			<role-info-sidebar-detail :role="item" />
-			<revisions-sidebar-detail ref="revisionsSidebarDetailRef" collection="directus_roles" :primary-key="primaryKey" />
+			<revisions-sidebar-detail ref="revisionsSidebarDetailRef" collection="axis_roles" :primary-key="primaryKey" />
 		</template>
 
 		<v-dialog v-model="confirmLeave" @esc="confirmLeave = false" @apply="discardAndLeave">

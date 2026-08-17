@@ -20,13 +20,13 @@ export async function fetchGlobalAccessForQuery(
 
 	const accessRows = await query
 		.select<AccessRow[]>(
-			'directus_policies.admin_access',
-			'directus_policies.app_access',
-			'directus_policies.ip_access',
+			'axis_policies.admin_access',
+			'axis_policies.app_access',
+			'axis_policies.ip_access',
 		)
-		.from('directus_access')
+		.from('axis_access')
 		// @NOTE: `where` clause comes from the caller
-		.leftJoin('directus_policies', 'directus_policies.id', 'directus_access.policy');
+		.leftJoin('axis_policies', 'axis_policies.id', 'axis_access.policy');
 
 	// Additively merge access permissions
 	for (const { admin_access, app_access, ip_access } of accessRows) {

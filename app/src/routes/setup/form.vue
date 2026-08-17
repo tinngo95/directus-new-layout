@@ -86,7 +86,7 @@ const fields = useFormFields(props.register, value, initialValues);
 							:href="`https://directus.io/bsl?utm_source=self_hosted&utm_medium=product&utm_campaign=2025_10_kyc&utm_term=${info.version}&utm_content=${utmLocation}_bsl_1.1_link`"
 							target="_blank"
 						>
-							{{ $t('directus_bsl') }}
+							{{ $t('axis_bsl') }}
 						</a>
 					</template>
 					<template #privacyPolicy>
@@ -108,7 +108,7 @@ const fields = useFormFields(props.register, value, initialValues);
 						:href="`https://directus.io/bsl?utm_source=self_hosted&utm_medium=product&utm_campaign=2025_10_kyc&utm_term=${info.version}&utm_content=bsl_1.1_link`"
 						target="_blank"
 					>
-						{{ $t('directus_bsl') }}
+						{{ $t('axis_bsl') }}
 					</a>
 				</template>
 				<template #privacyPolicy>

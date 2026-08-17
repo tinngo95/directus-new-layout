@@ -1,4 +1,4 @@
-table: directus_notifications
+table: axis_notifications
 
 fields:
   - field: id

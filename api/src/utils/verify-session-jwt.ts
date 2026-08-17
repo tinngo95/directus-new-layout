@@ -12,7 +12,7 @@ export async function verifySessionJWT(payload: DirectusTokenPayload) {
 
 	const session = await database
 		.select(1)
-		.from('directus_sessions')
+		.from('axis_sessions')
 		.where({
 			token: payload['session'],
 			user: payload['id'] || null,

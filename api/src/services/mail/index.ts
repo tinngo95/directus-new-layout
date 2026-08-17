@@ -128,7 +128,7 @@ export class MailService {
 	async getDefaultTemplateData() {
 		const projectInfo = await this.knex
 			.select(['project_name', 'project_logo', 'project_color', 'project_url'])
-			.from('directus_settings')
+			.from('axis_settings')
 			.first();
 
 		return {

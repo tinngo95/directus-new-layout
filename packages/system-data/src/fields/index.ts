@@ -38,7 +38,7 @@ export function hasSystemIndex(collection: string, field: string): boolean {
 }
 
 export function isSystemField(collection: string, field: string): boolean {
-	if (!collection.startsWith('directus_')) return false;
+	if (!collection.startsWith('axis_')) return false;
 
 	return Boolean(systemFieldRows.find((fieldMeta) => fieldMeta.collection === collection && fieldMeta.field === field));
 }

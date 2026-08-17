@@ -25,7 +25,7 @@ const checkFileAccess = asyncHandler(async (req, _res, next) => {
 		await validateAccess(
 			{
 				action,
-				collection: 'directus_files',
+				collection: 'axis_files',
 				accountability: req.accountability,
 			},
 			{

@@ -1,4 +1,4 @@
-table: directus_roles
+table: axis_roles
 
 fields:
   - field: id
@@ -11,7 +11,7 @@ fields:
     required: true
     interface: input
     options:
-      placeholder: $t:field_options.directus_roles.name
+      placeholder: $t:field_options.axis_roles.name
     width: half
     display: formatted-value
     display_options:
@@ -25,7 +25,7 @@ fields:
   - field: description
     interface: input
     options:
-      placeholder: $t:field_options.directus_roles.description
+      placeholder: $t:field_options.axis_roles.description
     width: full
     display: formatted-value
     display_options:
@@ -33,7 +33,7 @@ fields:
 
   - field: parent
     interface: select-dropdown-m2o
-    note: $t:field_options.directus_roles.parent_note
+    note: $t:field_options.axis_roles.parent_note
     options:
       template: '{{ name }}'
       filter:
@@ -49,7 +49,7 @@ fields:
   - field: children
     hidden: true
     interface: list-o2m-tree-view
-    note: $t:field_options.directus_roles.children_note
+    note: $t:field_options.axis_roles.children_note
     special:
       - o2m
     options:

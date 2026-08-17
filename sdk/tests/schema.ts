@@ -7,7 +7,7 @@ export type TestSchema = {
 	// junction collections
 	collection_a_b_m2m: CollectionAB_Many[];
 	collection_a_b_m2a: CollectionAB_Any[];
-	// directus_users: object; // workaround
+	// axis_users: object; // workaround
 };
 
 // Collection A

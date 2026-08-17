@@ -195,7 +195,7 @@ const isSavable = computed(() => {
 });
 
 const { updateAllowed: updateVersionsAllowed } = useItemPermissions(
-	'directus_versions',
+	'axis_versions',
 	computed(() => currentVersion.value?.id ?? null),
 	computed(() => !currentVersion.value),
 );

@@ -2,114 +2,114 @@ import { Permission } from '@directus/types';
 
 export const appRecommendedPermissions: Partial<Permission>[] = [
 	{
-		collection: 'directus_comments',
+		collection: 'axis_comments',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_files',
+		collection: 'axis_files',
 		action: 'create',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_files',
+		collection: 'axis_files',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_files',
+		collection: 'axis_files',
 		action: 'update',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_files',
+		collection: 'axis_files',
 		action: 'delete',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_dashboards',
+		collection: 'axis_dashboards',
 		action: 'create',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_dashboards',
+		collection: 'axis_dashboards',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_dashboards',
+		collection: 'axis_dashboards',
 		action: 'update',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_dashboards',
+		collection: 'axis_dashboards',
 		action: 'delete',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_panels',
+		collection: 'axis_panels',
 		action: 'create',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_panels',
+		collection: 'axis_panels',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_panels',
+		collection: 'axis_panels',
 		action: 'update',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_panels',
+		collection: 'axis_panels',
 		action: 'delete',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_folders',
+		collection: 'axis_folders',
 		action: 'create',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_folders',
+		collection: 'axis_folders',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_folders',
+		collection: 'axis_folders',
 		action: 'update',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_folders',
+		collection: 'axis_folders',
 		action: 'delete',
 		permissions: {},
 	},
 	{
-		collection: 'directus_users',
+		collection: 'axis_users',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_users',
+		collection: 'axis_users',
 		action: 'update',
 		permissions: {
 			id: {
@@ -135,13 +135,13 @@ export const appRecommendedPermissions: Partial<Permission>[] = [
 		],
 	},
 	{
-		collection: 'directus_roles',
+		collection: 'axis_roles',
 		action: 'read',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_shares',
+		collection: 'axis_shares',
 		action: 'read',
 		permissions: {
 			_or: [
@@ -161,13 +161,13 @@ export const appRecommendedPermissions: Partial<Permission>[] = [
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_shares',
+		collection: 'axis_shares',
 		action: 'create',
 		permissions: {},
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_shares',
+		collection: 'axis_shares',
 		action: 'update',
 		permissions: {
 			user_created: {
@@ -177,7 +177,7 @@ export const appRecommendedPermissions: Partial<Permission>[] = [
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_shares',
+		collection: 'axis_shares',
 		action: 'delete',
 		permissions: {
 			user_created: {
@@ -187,7 +187,7 @@ export const appRecommendedPermissions: Partial<Permission>[] = [
 		fields: ['*'],
 	},
 	{
-		collection: 'directus_flows',
+		collection: 'axis_flows',
 		action: 'read',
 		permissions: {
 			trigger: {
@@ -202,5 +202,5 @@ export const editablePermissionActions = ['create', 'read', 'update', 'delete', 
 export type EditablePermissionsAction = (typeof editablePermissionActions)[number];
 
 export const disabledActions: Record<string, EditablePermissionsAction[]> = {
-	directus_extensions: ['create', 'delete'],
+	axis_extensions: ['create', 'delete'],
 };

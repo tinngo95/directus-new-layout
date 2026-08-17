@@ -52,7 +52,7 @@ import { inject } from 'vue';
  *
  *     const hasCreatePermission = computed(() => {
  *       const permissionsStore = stores.usePermissionsStore();
- *       return permissionsStore.hasPermission('directus_files', 'create');
+ *       return permissionsStore.hasPermission('axis_files', 'create');
  *     });
  *
  *     return { isAdmin, hasCreatePermission };

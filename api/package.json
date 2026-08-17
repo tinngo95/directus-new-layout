@@ -59,8 +59,9 @@
 	],
 	"scripts": {
 		"build": "rimraf ./dist && tsc --project tsconfig.prod.json && copyfiles \"src/**/*.{yaml,liquid,md}\" -u 1 dist",
-		"cli": "NODE_ENV=development SERVE_APP=false tsx src/cli/run.ts",
-		"dev": "NODE_ENV=development SERVE_APP=true tsx watch --ignore extensions --clear-screen=false src/start.ts",
+		"cli": "cross-env NODE_ENV=development SERVE_APP=false tsx src/cli/run.ts",
+		"dev": "cross-env NODE_ENV=development SERVE_APP=true tsx watch --ignore extensions --clear-screen=false src/start.ts",
+		"dev:win": "powershell -NoExit -Command \"$env:NODE_ENV='development'; $env:SERVE_APP='true'; & node $PSScriptRoot/../node_modules/.pnpm/tsx@4.20.6/node_modules/tsx/dist/cli.mjs src/start.ts\"",
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage"

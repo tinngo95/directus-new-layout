@@ -38,7 +38,7 @@ const serverStore = useServerStore();
 const { primaryKey } = toRefs(props);
 const { breadcrumb } = useBreadcrumb();
 
-const { info: collectionInfo } = useCollection('directus_users');
+const { info: collectionInfo } = useCollection('axis_users');
 
 const revisionsSidebarDetail = ref<InstanceType<typeof RevisionsSidebarDetail> | null>(null);
 
@@ -60,7 +60,7 @@ const {
 	validationErrors,
 	refresh,
 } = useItem<User>(
-	ref('directus_users'),
+	ref('axis_users'),
 	primaryKey,
 	props.primaryKey !== '+'
 		? {
@@ -453,11 +453,11 @@ function revert(values: Record<string, any>) {
 			<revisions-sidebar-detail
 				v-if="isNew === false && revisionsAllowed"
 				ref="revisionsSidebarDetail"
-				collection="directus_users"
+				collection="axis_users"
 				:primary-key="primaryKey"
 				@revert="revert"
 			/>
-			<comments-sidebar-detail v-if="isNew === false" collection="directus_users" :primary-key="primaryKey" />
+			<comments-sidebar-detail v-if="isNew === false" collection="axis_users" :primary-key="primaryKey" />
 		</template>
 	</private-view>
 </template>

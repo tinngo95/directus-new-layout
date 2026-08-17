@@ -279,7 +279,7 @@ async function copy(id: string) {
 		</template>
 
 		<drawer-item
-			collection="directus_shares"
+			collection="axis_shares"
 			:primary-key="shareToEdit"
 			:active="!!shareToEdit"
 			@update:active="unselect"

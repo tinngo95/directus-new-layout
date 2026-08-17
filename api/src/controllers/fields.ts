@@ -14,7 +14,7 @@ import { isSystemField } from '@directus/system-data';
 
 const router = Router();
 
-router.use(useCollection('directus_fields'));
+router.use(useCollection('axis_fields'));
 
 router.get(
 	'/',

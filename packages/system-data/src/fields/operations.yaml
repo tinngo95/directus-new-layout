@@ -1,4 +1,4 @@
-table: directus_operations
+table: axis_operations
 
 fields:
   - field: id

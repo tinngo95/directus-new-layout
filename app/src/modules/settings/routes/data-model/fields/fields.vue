@@ -24,7 +24,7 @@ const { collection } = toRefs(props);
 const collectionsStore = useCollectionsStore();
 const fieldsStore = useFieldsStore();
 
-const { edits, item, saving, loading, save, remove, deleting } = useItem(ref('directus_collections'), collection);
+const { edits, item, saving, loading, save, remove, deleting } = useItem(ref('axis_collections'), collection);
 
 const hasEdits = computed<boolean>(() => {
 	if (!edits.value.meta) return false;
@@ -138,7 +138,7 @@ function discardAndLeave() {
 
 			<v-form
 				v-model="edits.meta"
-				collection="directus_collections"
+				collection="axis_collections"
 				:loading="loading"
 				:initial-values="item?.meta"
 				:primary-key="collection"

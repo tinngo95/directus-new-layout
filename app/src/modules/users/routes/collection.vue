@@ -32,7 +32,7 @@ const userStore = useUserStore();
 const layoutRef = ref();
 const selection = ref<string[]>([]);
 
-const { layout, layoutOptions, layoutQuery, filter, search, resetPreset } = usePreset(ref('directus_users'));
+const { layout, layoutOptions, layoutQuery, filter, search, resetPreset } = usePreset(ref('axis_users'));
 const { addNewLink } = useLinks();
 
 const currentLayout = useExtension('layout', layout);
@@ -61,9 +61,9 @@ const {
 	createAllowed,
 	updateAllowed: batchEditAllowed,
 	deleteAllowed: batchDeleteAllowed,
-} = useCollectionPermissions('directus_users');
+} = useCollectionPermissions('axis_users');
 
-const { readAllowed: rolesReadAllowed } = useCollectionPermissions('directus_roles');
+const { readAllowed: rolesReadAllowed } = useCollectionPermissions('axis_roles');
 
 const canInviteUsers = computed(() => {
 	if (serverStore.auth.disableDefault === true) return false;
@@ -179,7 +179,7 @@ function clearFilters() {
 		:filter-user="filter"
 		:filter-system="roleFilter"
 		:search="search"
-		collection="directus_users"
+		collection="axis_users"
 		:reset-preset="resetPreset"
 	>
 		<private-view
@@ -202,7 +202,7 @@ function clearFilters() {
 			</template>
 
 			<template #actions>
-				<search-input v-model="search" v-model:filter="filter" collection="directus_users" />
+				<search-input v-model="search" v-model:filter="filter" collection="axis_users" />
 
 				<v-dialog v-if="selection.length > 0" v-model="confirmDelete" @esc="confirmDelete = false" @apply="batchDelete">
 					<template #activator="{ on }">
@@ -310,7 +310,7 @@ function clearFilters() {
 			<drawer-batch
 				v-model:active="batchEditActive"
 				:primary-keys="selection"
-				collection="directus_users"
+				collection="axis_users"
 				@refresh="refresh"
 			/>
 
@@ -323,7 +323,7 @@ function clearFilters() {
 				</layout-sidebar-detail>
 				<component :is="`layout-sidebar-${layout}`" v-bind="layoutState" />
 				<export-sidebar-detail
-					collection="directus_users"
+					collection="axis_users"
 					:layout-query="layoutQuery"
 					:filter="mergeFilters(filter, roleFilter)"
 					:search="search"

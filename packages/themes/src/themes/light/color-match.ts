@@ -2,7 +2,7 @@ import { defineTheme } from '../../utils/define-theme.js';
 
 export default defineTheme({
 	id: 'Directus Color Match',
-	name: '$t:theme_directus_colormatch',
+	name: '$t:theme_axis_colormatch',
 	appearance: 'light',
 	rules: {
 		background: 'color-mix(in srgb, #FFFFFF, var(--theme--primary) 7%)',

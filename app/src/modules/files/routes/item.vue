@@ -48,7 +48,7 @@ const {
 	saveAsCopy,
 	refresh,
 	validationErrors,
-} = useItem<File>(ref('directus_files'), primaryKey);
+} = useItem<File>(ref('axis_files'), primaryKey);
 
 const {
 	collectionPermissions: { createAllowed, revisionsAllowed },
@@ -393,11 +393,11 @@ function revert(values: Record<string, any>) {
 			<revisions-sidebar-detail
 				v-if="isNew === false && revisionsAllowed"
 				ref="revisionsSidebarDetailRef"
-				collection="directus_files"
+				collection="axis_files"
 				:primary-key="primaryKey"
 				@revert="revert"
 			/>
-			<comments-sidebar-detail v-if="isNew === false" collection="directus_files" :primary-key="primaryKey" />
+			<comments-sidebar-detail v-if="isNew === false" collection="axis_files" :primary-key="primaryKey" />
 		</template>
 	</private-view>
 </template>

@@ -15,7 +15,7 @@ const props = withDefaults(
 		filter?: Filter;
 	}>(),
 	{
-		collection: 'directus_files',
+		collection: 'axis_files',
 	},
 );
 

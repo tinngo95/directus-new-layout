@@ -27,7 +27,7 @@ import type { ReadStream } from 'node:fs';
 const router = express.Router();
 const env = useEnv();
 
-router.use(useCollection('directus_extensions'));
+router.use(useCollection('axis_extensions'));
 
 router.get(
 	'/',

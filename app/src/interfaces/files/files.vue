@@ -213,7 +213,7 @@ function onSelect(selected: (string | number)[] | null) {
 }
 
 const downloadName = computed(() => {
-	if (relatedPrimaryKey.value === null || relationInfo.value?.relatedCollection.collection !== 'directus_files') return;
+	if (relatedPrimaryKey.value === null || relationInfo.value?.relatedCollection.collection !== 'axis_files') return;
 	const junctionField = relationInfo.value.junctionField.field;
 	const relationPkField = relationInfo.value.relatedPrimaryKeyField.field;
 
@@ -223,7 +223,7 @@ const downloadName = computed(() => {
 });
 
 const downloadUrl = computed(() => {
-	if (relatedPrimaryKey.value === null || relationInfo.value?.relatedCollection.collection !== 'directus_files') return;
+	if (relatedPrimaryKey.value === null || relationInfo.value?.relatedCollection.collection !== 'axis_files') return;
 	return getAssetUrl(String(relatedPrimaryKey.value), { isDownload: true });
 });
 
@@ -409,7 +409,7 @@ const allowDrag = computed(
 		>
 			<template #actions>
 				<v-button
-					v-if="currentlyEditing !== '+' && relationInfo.relatedCollection.collection === 'directus_files'"
+					v-if="currentlyEditing !== '+' && relationInfo.relatedCollection.collection === 'axis_files'"
 					secondary
 					rounded
 					icon

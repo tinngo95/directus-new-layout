@@ -34,7 +34,7 @@ const { loading, errors, data, saving, hasEdits, refreshIntervals, variables } =
 
 const zoomToFit = ref(false);
 
-const { updateAllowed } = useItemPermissions('directus_panels', props.primaryKey, false);
+const { updateAllowed } = useItemPermissions('axis_panels', props.primaryKey, false);
 
 const now = new Date();
 
@@ -284,7 +284,7 @@ const refreshInterval = computed({
 				<div v-md="$t('page_help_insights_dashboard')" class="page-description" />
 			</sidebar-detail>
 
-			<comments-sidebar-detail :key="primaryKey" collection="directus_dashboards" :primary-key="primaryKey" />
+			<comments-sidebar-detail :key="primaryKey" collection="axis_dashboards" :primary-key="primaryKey" />
 
 			<refresh-sidebar-detail v-model="refreshInterval" @refresh="insightsStore.refresh(primaryKey)" />
 		</template>

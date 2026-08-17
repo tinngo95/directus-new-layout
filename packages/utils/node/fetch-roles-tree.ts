@@ -17,7 +17,7 @@ export async function fetchRolesTree(start: string | null, context: { knex: Knex
 	while (parent) {
 		const role: { id: string; parent: string | null } | undefined = await knex
 			.select('id', 'parent')
-			.from('directus_roles')
+			.from('axis_roles')
 			.where({ id: parent })
 			.first();
 

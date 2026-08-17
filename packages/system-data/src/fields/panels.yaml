@@ -1,4 +1,4 @@
-table: directus_panels
+table: axis_panels
 
 fields:
   - field: id

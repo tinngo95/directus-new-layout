@@ -1,4 +1,4 @@
-table: directus_translations
+table: axis_translations
 
 fields:
   - field: id

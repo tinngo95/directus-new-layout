@@ -1,4 +1,4 @@
-table: directus_policies
+table: axis_policies
 
 fields:
   - field: id
@@ -21,7 +21,7 @@ fields:
   - field: description
     interface: input
     options:
-      placeholder: $t:field_options.directus_policies.description
+      placeholder: $t:field_options.axis_policies.description
     width: full
     display: formatted-value
     display_options:
@@ -47,13 +47,13 @@ fields:
   - field: ip_access
     interface: tags
     options:
-      placeholder: $t:field_options.directus_policies.ip_access
+      placeholder: $t:field_options.axis_policies.ip_access
     special:
       - cast-csv
     width: full
 
   - field: enforce_tfa
-    note: $t:field_options.directus_policies.enforce_tfa
+    note: $t:field_options.axis_policies.enforce_tfa
     interface: boolean
     special:
       - cast-boolean
@@ -62,7 +62,7 @@ fields:
   - field: assigned_to_divider
     interface: presentation-divider
     options:
-      title: $t:field_options.directus_policies.assigned_to
+      title: $t:field_options.axis_policies.assigned_to
     special:
       - alias
       - no-data

@@ -14,7 +14,7 @@ import FlowDrawer from './flow-drawer.vue';
 
 const { t } = useI18n();
 
-const { createAllowed } = useCollectionPermissions('directus_flows');
+const { createAllowed } = useCollectionPermissions('axis_flows');
 
 const confirmDelete = ref<FlowRaw | null>(null);
 const deletingFlow = ref(false);

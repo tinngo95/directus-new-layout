@@ -19,7 +19,7 @@ export function useVersions(collection: Ref<string>, isSingleton: Ref<boolean>, 
 	const saveVersionLoading = ref(false);
 	const validationErrors = ref<any[]>([]);
 
-	const { readAllowed: readVersionsAllowed } = useCollectionPermissions('directus_versions');
+	const { readAllowed: readVersionsAllowed } = useCollectionPermissions('axis_versions');
 
 	const queryVersion = useRouteQuery<string | null>('version', null, {
 		transform: (value) => (Array.isArray(value) ? value[0] : value),

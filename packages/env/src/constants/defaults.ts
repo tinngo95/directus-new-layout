@@ -50,12 +50,12 @@ export const DEFAULTS = {
 	EMAIL_VERIFICATION_TOKEN_TTL: '7d',
 
 	REFRESH_TOKEN_TTL: '7d',
-	REFRESH_TOKEN_COOKIE_NAME: 'directus_refresh_token',
+	REFRESH_TOKEN_COOKIE_NAME: 'axis_refresh_token',
 	REFRESH_TOKEN_COOKIE_SECURE: false,
 	REFRESH_TOKEN_COOKIE_SAME_SITE: 'lax',
 
 	SESSION_COOKIE_TTL: '1d',
-	SESSION_COOKIE_NAME: 'directus_session_token',
+	SESSION_COOKIE_NAME: 'axis_session_token',
 	SESSION_COOKIE_SECURE: false,
 	SESSION_COOKIE_SAME_SITE: 'lax',
 	SESSION_REFRESH_GRACE_PERIOD: '10s',
@@ -81,7 +81,7 @@ export const DEFAULTS = {
 	CACHE_TTL: '5m',
 	CACHE_NAMESPACE: 'system-cache',
 	CACHE_AUTO_PURGE: false,
-	CACHE_AUTO_PURGE_IGNORE_LIST: 'directus_activity,directus_presets',
+	CACHE_AUTO_PURGE_IGNORE_LIST: 'axis_activity,axis_presets',
 	CACHE_CONTROL_S_MAXAGE: '0',
 	CACHE_SCHEMA: true,
 	CACHE_SCHEMA_MAX_ITERATIONS: 100,
@@ -185,7 +185,7 @@ export const DEFAULTS = {
 	METRICS_ENABLED: false,
 	METRICS_SERVICES: 'database,cache,redis,storage',
 	METRICS_SCHEDULE: '*/1 * * * *',
-	METRICS_NAME_PREFIX: 'directus_',
+	METRICS_NAME_PREFIX: 'axis_',
 
 	FILES_MIME_TYPE_ALLOW_LIST: '*/*',
 

@@ -1,21 +1,21 @@
-table: directus_extensions
+table: axis_extensions
 
 fields:
-  - collection: directus_extensions
+  - collection: axis_extensions
     field: id
     special:
       - uuid
 
-  - collection: directus_extensions
+  - collection: axis_extensions
     field: folder
 
-  - collection: directus_extensions
+  - collection: axis_extensions
     field: source
 
-  - collection: directus_extensions
+  - collection: axis_extensions
     field: bundle
 
-  - collection: directus_extensions
+  - collection: axis_extensions
     field: enabled
     special:
       - cast-boolean

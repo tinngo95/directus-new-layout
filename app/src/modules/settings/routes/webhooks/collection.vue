@@ -15,7 +15,7 @@ type Item = {
 const layoutRef = ref();
 const selection = ref<Item[]>([]);
 
-const { layout, layoutOptions, layoutQuery, filter, search } = usePreset(ref('directus_webhooks'));
+const { layout, layoutOptions, layoutQuery, filter, search } = usePreset(ref('axis_webhooks'));
 const { confirmDelete, deleting, batchDelete } = useBatchDelete();
 
 const { layoutWrapper } = useLayout(layout);
@@ -69,7 +69,7 @@ function clearFilters() {
 		v-model:layout-query="layoutQuery"
 		:filter="filter"
 		:search="search"
-		collection="directus_webhooks"
+		collection="axis_webhooks"
 	>
 		<private-view
 			:title="$t('webhooks')"
@@ -89,7 +89,7 @@ function clearFilters() {
 			</template>
 
 			<template #actions>
-				<search-input v-model="search" collection="directus_webhooks" />
+				<search-input v-model="search" collection="axis_webhooks" />
 
 				<v-dialog v-if="selection.length > 0" v-model="confirmDelete" @esc="confirmDelete = false" @apply="batchDelete">
 					<template #activator="{ on }">

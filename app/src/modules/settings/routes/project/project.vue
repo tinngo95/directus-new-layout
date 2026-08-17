@@ -15,7 +15,7 @@ const router = useRouter();
 const settingsStore = useSettingsStore();
 const serverStore = useServerStore();
 
-const { fields: allFields } = useCollection('directus_settings');
+const { fields: allFields } = useCollection('axis_settings');
 
 const EXCLUDED_GROUPS: string[] = ['theming_group', 'ai_group'] as const;
 

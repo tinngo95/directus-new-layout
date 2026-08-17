@@ -10,7 +10,7 @@ import { sanitizeQuery } from '../utils/sanitize-query.js';
 
 const router = express.Router();
 
-router.use(useCollection('directus_webhooks'));
+router.use(useCollection('axis_webhooks'));
 
 router.post(
 	'/',
