@@ -1,40 +1,82 @@
 #!/usr/bin/env pwsh
 
-Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "  Directus Development Server" -ForegroundColor Cyan
-Write-Host "========================================" -ForegroundColor Cyan
-Write-Host ""
-
-# Get project root
 $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$apiDir = Join-Path $projectRoot "api"
+$nodeDir = Join-Path $projectRoot '.tools\node-v22.23.2-win-x64'
+$nodeExe = Join-Path $nodeDir 'node.exe'
+$port = 8055
+$databaseName = 'directus'
 
-# Check and start database
-Write-Host "[1/3] Checking Docker database..." -ForegroundColor Yellow
-$postgresRunning = docker ps --filter "name=directus-postgres-1" --filter "status=running" -q
-if (-not $postgresRunning) {
-    Write-Host "  Starting PostgreSQL database..." -ForegroundColor Cyan
-    docker compose up -d postgres
-    Start-Sleep -Seconds 3
+if (-not (Test-Path $nodeExe)) {
+	throw "Node 22 portable was not found at $nodeExe"
 }
-Write-Host "  OK - Database ready" -ForegroundColor Green
 
-# Setup environment
-Write-Host "[2/3] Setting up environment..." -ForegroundColor Yellow
+$listeners = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
+
+foreach ($serverPid in @($listeners | Select-Object -ExpandProperty OwningProcess -Unique)) {
+	$process = Get-CimInstance Win32_Process -Filter "ProcessId=$serverPid"
+
+	if ($process.CommandLine -match 'directus-long') {
+		Write-Host "Stopping the existing Axis process on port $port (PID $serverPid)..." -ForegroundColor Yellow
+		Stop-Process -Id $serverPid -Force
+	} else {
+		throw "Port $port is already used by an unrelated process (PID $serverPid)."
+	}
+}
+
+$postgresRunning = docker ps --filter 'name=directus-postgres-1' --filter 'status=running' -q
+
+if (-not $postgresRunning) {
+	docker compose up -d postgres
+}
+
+$env:Path = "$nodeDir;$env:Path"
 $env:NODE_ENV = 'development'
 $env:SERVE_APP = 'true'
-Write-Host "  OK - Environment ready" -ForegroundColor Green
 
-# Start server
-Write-Host "[3/3] Starting Directus server..." -ForegroundColor Yellow
-Write-Host ""
-Write-Host "Starting server at http://localhost:8055" -ForegroundColor Cyan
-Write-Host "Admin Email: admin@directus.io" -ForegroundColor Cyan
-Write-Host "Admin Password: admin" -ForegroundColor Cyan
-Write-Host ""
+$postgresReady = $false
 
-Push-Location $apiDir
-& node "$projectRoot\node_modules\.pnpm\tsx@4.20.6\node_modules\tsx\dist\cli.mjs" src/start.ts
-Pop-Location
+for ($attempt = 0; $attempt -lt 30; $attempt++) {
+	docker exec directus-postgres-1 pg_isready -U postgres -d postgres *> $null
 
+	if ($LASTEXITCODE -eq 0) {
+		$postgresReady = $true
+		break
+	}
 
+	Start-Sleep -Seconds 1
+}
+
+if (-not $postgresReady) {
+	throw 'PostgreSQL did not become ready in time.'
+}
+
+$databaseExists = docker exec directus-postgres-1 psql -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$databaseName'"
+
+if ($databaseExists.Trim() -ne '1') {
+	Write-Host "Creating database $databaseName..." -ForegroundColor Yellow
+	docker exec directus-postgres-1 createdb -U postgres $databaseName
+}
+
+$systemTablesExist = docker exec directus-postgres-1 psql -U postgres -d $databaseName -tAc "SELECT to_regclass('public.directus_users') IS NOT NULL"
+
+Write-Host 'Directus 11.17.4 Axis branch' -ForegroundColor Cyan
+Write-Host 'URL: http://localhost:8055/admin' -ForegroundColor Cyan
+Write-Host 'Email: admin@directus.io' -ForegroundColor Cyan
+Write-Host 'Password: admin' -ForegroundColor Cyan
+
+Push-Location (Join-Path $projectRoot 'api')
+
+try {
+	if ($systemTablesExist.Trim() -ne 't') {
+		Write-Host 'Bootstrapping Directus database...' -ForegroundColor Yellow
+		& (Join-Path $nodeDir 'pnpm.cmd') exec tsx src/cli/run.ts bootstrap
+
+		if ($LASTEXITCODE -ne 0) {
+			throw 'Directus database bootstrap failed.'
+		}
+	}
+
+	& (Join-Path $nodeDir 'pnpm.cmd') exec tsx src/start.ts
+} finally {
+	Pop-Location
+}
