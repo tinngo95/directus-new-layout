@@ -129,35 +129,10 @@ const links = computed<Link[][]>(() => [
 
 			<VDivider v-if="index !== links.length - 1" :key="index" />
 		</template>
-
-		<VListItem href="https://github.com/directus/directus/releases" class="version">
-			<VListItemIcon><VIcon name="directus" /></VListItemIcon>
-			<VListItemContent>
-				<VTextOverflow class="version" :text="`Directus ${info.version}`" />
-			</VListItemContent>
-		</VListItem>
 	</VList>
 </template>
 
 <style scoped>
-.version .v-icon {
-	color: var(--theme--foreground-subdued);
-	transition: color var(--fast) var(--transition);
-}
-
-.version :deep(.v-text-overflow) {
-	color: var(--theme--foreground-subdued);
-	transition: color var(--fast) var(--transition);
-}
-
-.version:hover .v-icon {
-	color: var(--theme--foreground-accent);
-}
-
-.version:hover :deep(.v-text-overflow) {
-	color: var(--theme--foreground-accent);
-}
-
 .label {
 	display: flex;
 	align-items: center;

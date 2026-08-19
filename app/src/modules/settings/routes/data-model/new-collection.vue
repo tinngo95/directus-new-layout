@@ -5,6 +5,7 @@ import { reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import api from '@/api';
+import VButton from '@/components/v-button.vue';
 import VCheckbox from '@/components/v-checkbox.vue';
 import VDivider from '@/components/v-divider.vue';
 import VDrawer from '@/components/v-drawer.vue';
@@ -22,7 +23,6 @@ import { useFieldsStore } from '@/stores/fields';
 import { useRelationsStore } from '@/stores/relations';
 import { notify } from '@/utils/notify';
 import { unexpectedError } from '@/utils/unexpected-error';
-import { PrivateViewHeaderBarActionButton } from '@/views/private';
 
 const defaultSystemFields = {
 	status: {
@@ -501,22 +501,19 @@ function onApply() {
 			</VTabItem>
 		</VTabsItems>
 
-		<template #actions>
-			<PrivateViewHeaderBarActionButton
+		<template #actions:primary>
+			<VButton
 				v-if="currentTab[0] === 'collection_setup'"
-				v-tooltip.bottom="$t('next')"
 				:disabled="!collectionName || collectionName.length === 0"
-				icon="arrow_forward"
+				small
 				@click="currentTab = ['optional_system_fields']"
-			/>
+			>
+				{{ $t('next') }}
+			</VButton>
 
-			<PrivateViewHeaderBarActionButton
-				v-if="currentTab[0] === 'optional_system_fields'"
-				v-tooltip.bottom="$t('finish_setup')"
-				:loading="saving"
-				icon="check"
-				@click="save"
-			/>
+			<VButton v-if="currentTab[0] === 'optional_system_fields'" :loading="saving" small @click="save">
+				{{ $t('finish_setup') }}
+			</VButton>
 		</template>
 	</VDrawer>
 </template>
@@ -557,8 +554,10 @@ function onApply() {
 }
 
 .content {
-	padding: var(--content-padding);
-	padding-block-end: var(--content-padding);
+	--new-collection-content-padding: calc(var(--content-padding) + 1.5rem);
+
+	padding: var(--new-collection-content-padding);
+	padding-block-end: var(--new-collection-content-padding);
 }
 
 .v-notice {

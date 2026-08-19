@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PrivateViewNavFooter from './private-view-nav-footer.vue';
 import PrivateViewNavProjectName from './private-view-nav-project-name.vue';
 
 // id attribute for accessibility linking doesn’t work on the top-level element
@@ -12,6 +13,8 @@ defineProps<{ id?: string }>();
 		<div :id class="module-nav-content">
 			<slot name="navigation" />
 		</div>
+
+		<PrivateViewNavFooter />
 	</aside>
 </template>
 
@@ -20,9 +23,10 @@ defineProps<{ id?: string }>();
 	block-size: 100%;
 	inline-size: 100%;
 	position: relative;
-	display: block;
+	display: flex;
+	flex-direction: column;
 	font-size: 0.8125rem;
-	background: var(--theme--navigation--background);
+	background: var(--theme--background-subdued);
 }
 
 .module-nav-content {
@@ -35,12 +39,14 @@ defineProps<{ id?: string }>();
 	--v-list-item-background-color: var(--theme--navigation--list--background);
 	--v-list-item-background-color-hover: var(--theme--navigation--list--background-hover);
 	--v-list-item-background-color-active: var(--theme--navigation--list--background-active);
-	--v-divider-color: var(--theme--navigation--list--divider--border-color);
-	--v-divider-thickness: var(--theme--navigation--list--divider--border-width);
+	--v-divider-color: var(--theme--border-color-accent);
+	--v-divider-thickness: 1px;
 	--project-header-height: 3.375rem;
 
-	block-size: calc(100% - var(--project-header-height));
+	flex: 1;
+	min-block-size: 0;
 	overflow: hidden auto;
-	border-inline-end: var(--theme--navigation--border-width) solid var(--theme--navigation--border-color);
+
+	/* The border is rendered by the main split panel. */
 }
 </style>

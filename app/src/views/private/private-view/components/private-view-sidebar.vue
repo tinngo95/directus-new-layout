@@ -25,17 +25,18 @@ const sidebarStore = useSidebarStore();
 
 <style scoped>
 .sidebar {
+	--theme--sidebar--background: var(--theme--background);
+	--theme--sidebar--section--toggle--background: var(--theme--background);
+	--theme--sidebar--section--toggle--border-color: var(--theme--border-color-subdued);
+	--theme--sidebar--section--toggle--foreground: var(--theme--foreground-accent);
+
 	inline-size: 100%;
 	block-size: 100%;
 	position: relative;
 	overflow: hidden;
-	background-color: var(--theme--sidebar--background);
+	background-color: var(--theme--background);
+	border-inline-start: 1px solid var(--theme--border-color-accent);
 	font-family: var(--theme--sidebar--font-family);
-	border-inline-start: var(--theme--sidebar--border-width) solid var(--theme--sidebar--border-color);
-	min-inline-size: 15.75rem;
-
-	/* Explicitly render the border outside of the width of the bar itself */
-	box-sizing: content-box;
 }
 
 .accordion-root {

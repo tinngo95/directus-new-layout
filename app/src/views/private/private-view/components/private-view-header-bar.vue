@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { useBreakpoints } from '@vueuse/core';
 import { computed } from 'vue';
 import { useNavBarStore } from '../stores/nav-bar';
 import { useSidebarStore } from '../stores/sidebar';
+import PrivateViewHeaderBarActionButton from './private-view-header-bar-action-button.vue';
 import PrivateViewHeaderBarActions from './private-view-header-bar-actions.vue';
 import PrivateViewHeaderBarIcon from './private-view-header-bar-icon.vue';
 import VIcon from '@/components/v-icon/v-icon.vue';
 import VTextOverflow from '@/components/v-text-overflow.vue';
-import { BREAKPOINTS } from '@/constants';
 
 const props = defineProps<{
 	title?: string;
@@ -22,19 +21,12 @@ const props = defineProps<{
 const navBarStore = useNavBarStore();
 const sidebarStore = useSidebarStore();
 
-const breakpoints = useBreakpoints(BREAKPOINTS);
-const isMobile = breakpoints.smallerOrEqual('sm');
-
 const showNavToggle = computed(() => {
 	if (props.inlineNav) {
 		return navBarStore.collapsed;
 	}
 
 	return true;
-});
-
-const showSidebarToggle = computed(() => {
-	return !sidebarStore.collapsed || isMobile.value;
 });
 </script>
 
@@ -83,13 +75,11 @@ const showSidebarToggle = computed(() => {
 
 			<div class="spacer" />
 
-			<VIcon
-				v-if="showSidebarToggle"
+			<PrivateViewHeaderBarActionButton
 				v-tooltip.bottom="$t('toggle_sidebar')"
 				class="sidebar-toggle"
-				small
-				:name="sidebarStore.collapsed ? 'right_panel_open' : 'right_panel_close'"
-				clickable
+				:icon="sidebarStore.collapsed ? 'right_panel_open' : 'right_panel_close'"
+				variant="ghost"
 				@click="sidebarStore.toggle"
 			/>
 		</div>
@@ -106,22 +96,32 @@ const showSidebarToggle = computed(() => {
 @use '@/styles/mixins';
 
 .header-bar {
-	position: sticky;
-	inset-block-start: 0;
-	inset-inline-start: 0;
+	--separator-size: 1.5rem;
+	--separator-border: 1px solid var(--theme--border-color-accent);
+
+	position: relative;
 	z-index: 5;
-	background-color: var(--theme--header--background);
+	background-color: transparent;
 	inline-size: 100%;
 	padding-inline: var(--content-padding);
 	box-shadow: none;
-	border-block-end: var(--theme--header--border-width) solid var(--theme--header--border-color);
+	border-block-end: none;
 	block-size: var(--header-bar-height);
+	flex-shrink: 0;
 	grid-template-rows: repeat(2, 1fr);
 
+	&:not(:has(.nav-toggle))::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 0;
+		block-size: var(--separator-size);
+		border-inline-end: var(--separator-border);
+		transform: translateY(-50%);
+	}
+
 	&.shadow {
-		z-index: 7;
-		box-shadow: var(--theme--header--box-shadow);
-		transition: box-shadow var(--fast) var(--transition);
+		box-shadow: none;
 	}
 
 	@media (width > 22.5rem) {
@@ -150,6 +150,10 @@ const showSidebarToggle = computed(() => {
 	}
 }
 
+.title-outer-prepend:not(:empty) {
+	margin-inline-end: -0.25rem;
+}
+
 :is(.title-outer-prepend, .title-outer-append):empty {
 	display: contents;
 }
@@ -163,7 +167,10 @@ const showSidebarToggle = computed(() => {
 	display: flex;
 
 	&:deep(.type-title) {
-		line-height: 1.2;
+		color: var(--theme--foreground);
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.5;
 		max-inline-size: 100%;
 
 		.render-template img,
@@ -175,13 +182,7 @@ const showSidebarToggle = computed(() => {
 }
 
 .headline {
-	--v-breadcrumb-color: var(--theme--header--headline--foreground);
-
-	font-weight: 600;
-	font-size: 0.6875rem;
-	line-height: 1;
-	white-space: nowrap;
-	font-family: var(--theme--header--headline--font-family);
+	display: none;
 }
 
 .spacer {

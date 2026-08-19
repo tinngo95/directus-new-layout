@@ -169,7 +169,7 @@ async function downloadSnapshot() {
 				<template #activator="{ on }">
 					<PrivateViewHeaderBarActionButton
 						v-tooltip.bottom="$t('create_folder')"
-						secondary
+						variant="ghost"
 						icon="create_new_folder"
 						@click="on"
 					/>
@@ -180,6 +180,7 @@ async function downloadSnapshot() {
 				v-tooltip.bottom="$t('create_collection')"
 				:to="{ name: 'settings-add-new' }"
 				icon="add"
+				:label="$t('create')"
 			/>
 		</template>
 

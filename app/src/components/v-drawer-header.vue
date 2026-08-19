@@ -4,17 +4,17 @@ import VButton from '@/components/v-button.vue';
 import VIcon from '@/components/v-icon/v-icon.vue';
 import VTextOverflow from '@/components/v-text-overflow.vue';
 import PrivateViewHeaderBarActions from '@/views/private/private-view/components/private-view-header-bar-actions.vue';
-import PrivateViewHeaderBarIcon from '@/views/private/private-view/components/private-view-header-bar-icon.vue';
 
 withDefaults(
 	defineProps<{
 		title?: string;
-		shadow?: boolean;
 		icon?: string;
 		iconColor?: string;
+		hasSidebar?: boolean;
+		cancelable?: boolean;
 	}>(),
 	{
-		shadow: false,
+		cancelable: true,
 	},
 );
 
@@ -24,32 +24,15 @@ defineEmits<{
 </script>
 
 <template>
-	<header class="header-bar" :class="{ shadow }">
-		<div class="primary">
-			<VButton
-				v-tooltip.bottom="`${$t('cancel')} (${translateShortcut(['esc'])})`"
-				class="cancel-button"
-				rounded
-				icon
-				secondary
-				exact
-				small
-				@click="$emit('cancel')"
-			>
-				<VIcon name="close" small />
-			</VButton>
-
-			<PrivateViewHeaderBarIcon v-if="icon" class="header-icon" :icon :icon-color />
-
+	<header class="header-bar" :class="{ 'has-sidebar': hasSidebar }">
+		<div class="cell start">
 			<div class="title-outer-prepend">
-				<slot name="title-outer:prepend" />
+				<VIcon v-if="icon" class="title-icon" :name="icon" :color="iconColor" />
+
+				<slot v-else name="title-outer:prepend" />
 			</div>
 
 			<div class="title-container">
-				<div class="headline">
-					<slot name="headline" />
-				</div>
-
 				<div class="title">
 					<slot name="title">
 						<slot name="title:prepend" />
@@ -66,14 +49,26 @@ defineEmits<{
 			<div class="title-outer-append">
 				<slot name="title-outer:append" />
 			</div>
-
-			<div class="spacer" />
 		</div>
-		<PrivateViewHeaderBarActions>
-			<template #prepend><slot name="actions:prepend" /></template>
-			<slot name="actions" />
-			<template #append><slot name="actions:append" /></template>
-		</PrivateViewHeaderBarActions>
+
+		<div class="cell end">
+			<PrivateViewHeaderBarActions>
+				<template #prepend><slot name="actions:prepend" /></template>
+				<slot name="actions" />
+				<slot name="actions:primary" />
+			</PrivateViewHeaderBarActions>
+
+			<VButton
+				v-if="cancelable"
+				v-tooltip.bottom="`${$t('cancel')} (${translateShortcut(['esc'])})`"
+				class="close-button"
+				icon
+				small
+				@click="$emit('cancel')"
+			>
+				<VIcon name="close" small />
+			</VButton>
+		</div>
 	</header>
 </template>
 
@@ -81,46 +76,38 @@ defineEmits<{
 @use '@/styles/mixins';
 
 .header-bar {
-	position: sticky;
-	inset-block-start: 0;
-	inset-inline-start: 0;
-	z-index: 5;
-	background-color: var(--theme--header--background);
-	inline-size: 100%;
-	padding-inline: var(--content-padding);
-	box-shadow: none;
-	border-block-end: var(--theme--header--border-width) solid var(--theme--header--border-color);
-	block-size: var(--header-bar-height);
-	grid-template-rows: repeat(2, 1fr);
-
-	&.shadow {
-		box-shadow: var(--theme--header--box-shadow);
-		transition: box-shadow var(--fast) var(--transition);
-	}
-
-	@media (width > 22.5rem) {
-		display: flex;
-		align-items: center;
-		gap: 0.6875rem;
-	}
-}
-
-.primary {
+	position: relative;
 	display: flex;
 	align-items: center;
-	gap: 0.6875rem;
-	padding-block: 0.6875rem;
+	gap: var(--header-bar-gap);
+	inline-size: 100%;
+	block-size: var(--header-bar-height);
+	padding-inline: var(--content-padding);
+	background-color: var(--theme--background-subdued);
 
-	@media (width > 22.5rem) {
-		display: contents;
+	/* background is set on .v-drawer, border is set on .main */
+
+	&.has-sidebar {
+		@include mixins.breakpoint-up('lg') {
+			padding-inline-start: 1.125rem;
+		}
 	}
 }
 
-.icon {
-	display: none;
+.cell {
+	position: relative;
+	display: flex;
+	align-items: center;
+	block-size: var(--header-bar-height);
 
-	@include mixins.breakpoint-up('sm') {
-		display: flex;
+	&.start {
+		flex-grow: 1;
+		min-inline-size: 0;
+	}
+
+	&.end {
+		flex-shrink: 0;
+		max-inline-size: calc(100vw - var(--sidebar-collapsed-width) - var(--content-padding) * 2 - var(--header-bar-gap));
 	}
 }
 
@@ -128,49 +115,75 @@ defineEmits<{
 	display: contents;
 }
 
+.title-outer-prepend {
+	display: flex;
+	align-items: center;
+	align-self: center;
+	margin-inline-end: 0.25rem;
+
+	.header-bar:not(.has-sidebar) & {
+		@include mixins.breakpoint-up('sm') {
+			position: absolute;
+			inset-inline-end: 100%;
+		}
+	}
+
+	.header-bar.has-sidebar & {
+		@include mixins.breakpoint-between('sm', 'lg') {
+			position: absolute;
+			inset-inline-end: 100%;
+		}
+	}
+}
+
+.title-outer-append {
+	margin-inline-start: 0.5rem;
+}
+
+.close-button {
+	--v-button-background-color: transparent;
+	--v-button-background-color-hover: var(--theme--background-accent);
+	--v-button-color: var(--theme--foreground);
+
+	margin-inline-start: 0.25rem;
+	flex-shrink: 0;
+}
+
+.cell.end :deep(.button.small:not(.icon)) {
+	--v-button-min-width: 5.5rem;
+
+	padding-inline: 0.875rem;
+}
+
+.title-icon {
+	--v-icon-color: var(--theme--primary);
+	flex-shrink: 0;
+}
+
 .title-container {
 	position: relative;
+	display: flex;
+	align-items: center;
+	align-self: center;
 	overflow: hidden;
 }
 
 .title {
 	display: flex;
+	align-items: center;
+	position: relative;
+	inset-block-start: 0.25rem;
 
 	&:deep(.type-title) {
-		line-height: 1.2;
+		--title-block-size: 1.375rem;
+
+		font-family: var(--theme--header--title--font-family);
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--theme--foreground-accent);
 		max-inline-size: 100%;
-		block-size: 1.375rem;
-	}
-}
-
-.headline {
-	--v-breadcrumb-color: var(--theme--header--headline--foreground);
-
-	font-weight: 600;
-	font-size: 0.6875rem;
-	line-height: 1;
-	white-space: nowrap;
-	font-family: var(--theme--header--headline--font-family);
-}
-
-.spacer {
-	flex-basis: 0;
-	flex-grow: 1;
-}
-
-.cancel-button {
-	display: block;
-
-	@media (width >= 54rem) {
-		display: none;
-	}
-}
-
-.header-icon {
-	display: none;
-
-	@media (width >= 54rem) {
-		display: flex;
+		block-size: var(--title-block-size);
+		line-height: var(--title-block-size);
 	}
 }
 </style>

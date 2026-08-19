@@ -2,7 +2,7 @@
 import { useElementSize } from '@directus/composables';
 import { Filter } from '@directus/types';
 import { isObject } from 'lodash';
-import { computed, inject, onMounted, ref, Ref, watch } from 'vue';
+import { computed, inject, nextTick, onMounted, ref, Ref, watch } from 'vue';
 import TransitionExpand from '@/components/transition/expand.vue';
 import VBadge from '@/components/v-badge.vue';
 import VIcon from '@/components/v-icon/v-icon.vue';
@@ -96,8 +96,8 @@ function onClickOutside(event: { path?: HTMLElement[]; composedPath?: () => HTML
 }
 
 function activate() {
-	if (!active.value) input.value?.focus();
 	active.value = true;
+	nextTick(() => input.value?.focus());
 }
 
 function toggleFilter() {
@@ -166,7 +166,7 @@ function emitValue() {
 			@click="activate"
 			@focusout="onFocusOut"
 		>
-			<VIcon small name="search" class="icon-search" :disabled :clickable="!active" @click="input?.focus()" />
+			<VIcon name="search" class="icon-search" :disabled />
 			<input
 				ref="input"
 				:value="modelValue"
@@ -247,8 +247,8 @@ function emitValue() {
 .search-input {
 	--button-size: 2rem;
 	--search-input-size: calc(var(--button-size) - var(--theme--border-width) * 2);
-	--search-input-radius: calc(var(--button-size) / 2);
-	--icon-size: 1rem;
+	--search-input-radius: var(--theme--border-radius);
+	--icon-size: var(--icon-size-default, 1.5rem);
 	--icon-search-padding-left: 0.375rem; // visually center in closed filter
 	--icon-search-padding-right: 0.25rem;
 	--icon-filter-margin-right: 0.4375rem;
@@ -260,7 +260,7 @@ function emitValue() {
 	min-block-size: var(--search-input-size);
 	max-inline-size: calc(100% - var(--theme--border-width) * 2);
 	overflow: hidden;
-	border: var(--theme--border-width) solid var(--theme--form--field--input--border-color);
+	border: var(--theme--border-width) solid transparent;
 	border-radius: var(--search-input-radius);
 	transition:
 		inline-size var(--slow) var(--transition),
@@ -313,7 +313,7 @@ function emitValue() {
 
 	.icon-search,
 	.icon-filter {
-		--v-icon-color-hover: var(--theme--primary);
+		--v-icon-color-hover: var(--theme--foreground-accent);
 
 		&:focus-visible {
 			border-radius: 50%;
@@ -336,9 +336,25 @@ function emitValue() {
 		margin-inline-end: var(--icon-filter-margin-right);
 	}
 
-	&:focus-within,
-	&:not(.disabled):not(.active):hover {
-		border-color: var(--theme--form--field--input--border-color-hover);
+	&:not(.active):not(.has-content):not(.filter-active):not(.show-filter) {
+		box-sizing: border-box;
+		justify-content: center;
+		inline-size: var(--button-size);
+		min-block-size: var(--button-size);
+		cursor: pointer;
+
+		input,
+		.spacer {
+			display: none;
+		}
+
+		.icon-search {
+			margin: 0;
+		}
+	}
+
+	&:not(.disabled):not(.active):not(.has-content):hover {
+		background-color: var(--theme--background-accent);
 	}
 
 	&.has-content {
